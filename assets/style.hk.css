@@ -1288,7 +1288,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .chat-pvp[hidden]{display:none}
 .chat-pvp a{color:var(--navy-3)}
 .foot-priv{text-wrap:pretty}.pv-chat{display:block;margin-top:.45em}
-.foot-copy{margin:14px 0 0;font-size:14px;opacity:.85}
+.foot-copy{margin:18px 0 0;font-size:13.5px;line-height:1.6;opacity:.78}
 .foot-copy a{color:inherit;text-decoration:underline}
 .chat-box{position:fixed;right:18px;bottom:18px;z-index:140;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -20px rgba(8,14,28,.6);overflow:hidden}
 .chat-box[hidden]{display:none}
