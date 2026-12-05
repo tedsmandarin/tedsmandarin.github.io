@@ -57,7 +57,7 @@
     text.split("\n").forEach(function (line, i) { if (i) m.appendChild(document.createElement("br")); linkify(m, line.replace(/\*\*/g, "")); });
     if (sources && sources.length) {
       var s = el("div", "chat-src", T.src);
-      sources.forEach(function (o, i) { var a = el("a", "", (o.title || "").split(" · ").pop().slice(0, 28) || "link"); a.href = o.url; if (i) s.appendChild(document.createTextNode(" · ")); s.appendChild(a); });
+      sources.forEach(function (o, i) { var a = el("a", "", (o.title || "").split(" · ").pop().replace(/\s*\((policy|TWU faculty profile)\)\s*$/, "").slice(0, 44) || "link"); a.href = o.url; if (i) s.appendChild(document.createTextNode(" · ")); s.appendChild(a); });
       m.appendChild(s);
     }
     log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
