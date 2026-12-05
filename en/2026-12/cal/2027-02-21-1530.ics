@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TEDS Mandarin Newsletter//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-2027-02-21-1530@teds-mandarin
+DTSTAMP:20261205T035439Z
+DTSTART:20270221T223000Z
+DTEND:20270221T233000Z
+SUMMARY:Theology Sunday: Burnaby Canaan Church (in person)
+LOCATION:Burnaby Canaan Church\, 7540 6th Street\, Burnaby\, BC V3N 3M
+ 1
+DESCRIPTION:Times are Vancouver time and are shown in your own time zo
+ ne. Details: https://tedsmandarin.github.io/en/2026-12/#events
+URL:https://tedsmandarin.github.io/en/2026-12/#events
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Theology Sunday: Burnaby Canaan Church (in person)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

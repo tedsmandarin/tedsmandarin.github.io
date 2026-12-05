@@ -1,0 +1,23 @@
+const V='teds-1796442879';
+const SHELL=['./','assets/style.css','assets/site.js','assets/logo-nav.png','assets/favicon.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+  if(/\.(ics|pdf)$/.test(u.pathname))return;
+  const isHtml=r.mode==='navigate'||(r.headers.get('accept')||'').includes('text/html');
+  if(isHtml){
+    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(r,c));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./'))));
+    return;
+  }
+  if(u.origin===location.origin&&/\.(css|js)$/.test(u.pathname)){
+    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(r,c));return res}).catch(()=>caches.match(r)));
+    return;
+  }
+  if(u.origin===location.origin){
+    e.respondWith(caches.match(r).then(m=>{
+      const n=fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque')){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>m);
+      return m||n;
+    }));
+  }
+});

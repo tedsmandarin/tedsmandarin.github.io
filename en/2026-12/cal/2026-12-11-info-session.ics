@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TEDS Mandarin Newsletter//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-2026-12-11-info-session@teds-mandarin
+DTSTAMP:20261205T035439Z
+DTSTART:20261212T000000Z
+DTEND:20261212T010000Z
+SUMMARY:TEDS Mandarin Theology Program Information Session (Online)
+DESCRIPTION:An introduction to the MDiv\, MACS\, ThM\, and non-degree 
+ Mandarin courses.\nTimes are Vancouver time and are shown in your own
+  time zone. Details: https://tedsmandarin.github.io/en/2026-12/#event
+ s
+URL:https://tedsmandarin.github.io/en/2026-12/#events
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:TEDS Mandarin Theology Program Information Session (Online
+ )
+END:VALARM
+END:VEVENT
+END:VCALENDAR
