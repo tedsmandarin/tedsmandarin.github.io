@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TEDS Mandarin Newsletter//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-2027-01-16-1400@teds-mandarin
+DTSTAMP:20261205T035439Z
+DTSTART:20270116T210000Z
+DTEND:20270116T230000Z
+SUMMARY:Ordination Service for Dr. Jian Wu (in person and online)
+LOCATION:Trinity Western University Richmond Campus\, Room 401\, 2027I
+ n person: Pacific Grace Mandarin Church\, 380 Hythe Ave\, Burnaby\, B
+ C V5B 3H9
+DESCRIPTION:Times are Vancouver time and are shown in your own time zo
+ ne. Details: https://tedsmandarin.github.io/en/2026-12/#events
+URL:https://tedsmandarin.github.io/en/2026-12/#events
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Ordination Service for Dr. Jian Wu (in person and online)
+END:VALARM
+END:VEVENT
+END:VCALENDAR
