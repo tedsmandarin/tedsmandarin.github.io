@@ -1324,3 +1324,14 @@ h1,h2,h3,h4{text-wrap:balance}
   html.chat-open .bnav,html.chat-open .a2hs,html.chat-open .fs-ctl,html.chat-open .top,html.chat-open .toc-fab{display:none!important}
 }
 @media print{.chat-fab,.chat-box{display:none!important}}
+
+/* ---------- footer legal block: one reading order (disclaimer, privacy, copyright), one size, readable contrast ---------- */
+.foot-legal{margin-top:8px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);max-width:none}
+.foot-legal .foot-last{margin:0 0 14px;max-width:46em;font-size:16px;line-height:1.75;color:#e6ebf5}
+.foot-legal .foot-priv{margin:0;max-width:46em;font-size:14.5px;line-height:1.8;color:#b9c4db;opacity:1}
+.foot-legal .pv-chat{display:block;margin-top:.5em}
+.foot-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.foot-legal .foot-copy{margin:0;font-size:14px;line-height:1.6;color:#b9c4db;opacity:1}
+.foot-legal .foot-top{margin:0;font-size:14px;line-height:1.6;text-align:right;opacity:1}
+.foot-legal .foot-top a{color:var(--gold);text-decoration:none;padding:6px 0;display:inline-block}
+.foot-legal .foot-top a:hover{color:#fff;text-decoration:underline}
