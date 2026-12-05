@@ -1335,3 +1335,14 @@ h1,h2,h3,h4{text-wrap:balance}
 .foot-legal .foot-top{margin:0;font-size:14px;line-height:1.6;text-align:right;opacity:1}
 .foot-legal .foot-top a{color:var(--gold);text-decoration:none;padding:6px 0;display:inline-block}
 .foot-legal .foot-top a:hover{color:#fff;text-decoration:underline}
+
+/* footer legal block v2: two labelled columns (about / privacy), shared type scale, copyright bar below */
+.foot-legal .legal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px 64px;margin:0}
+.foot-legal .legal-col h2{font:700 14px var(--sans);letter-spacing:.12em;color:var(--gold);margin:0 0 10px}
+.foot-legal .legal-col p{margin:0;font-size:15px;line-height:1.85;color:#cdd5e6;max-width:34em;text-wrap:pretty;opacity:1}
+.foot-legal .legal-col .foot-last{margin:0;font-size:15px;color:#cdd5e6}
+.foot-legal .legal-col a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;word-break:normal}
+.foot-legal .foot-priv{font-size:15px;color:#cdd5e6}
+.foot-legal .pv-chat{display:block;margin-top:.6em}
+.foot-bar{margin-top:28px}
+@media (max-width:860px){.foot-legal .legal-grid{grid-template-columns:1fr;gap:22px}}
