@@ -529,6 +529,13 @@ footer .foot-brand img{height:auto;width:min(420px,100%);margin:0 0 14px -4px}
 footer .foot-brand p{margin:0 0 2px;font-size:17px;color:#fff}
 footer .foot-brand .foot-sub{font-size:15px;color:#c4cde0}
 .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:36px 0 10px;padding-top:32px;border-top:1px solid rgba(255,255,255,.18)}
+.foot-rel{margin:0 0 10px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.foot-rel h2{font:700 15px var(--sans);letter-spacing:.1em;color:var(--gold);margin:0 0 12px}
+.foot-rel ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+.foot-rel li{font-size:16px;line-height:1.7;margin:0 0 8px;break-inside:avoid}
+.foot-rel a{color:#fff;text-decoration-color:rgba(255,255,255,.4)}
+.foot-rel a:hover{color:var(--gold)}
+@media (max-width:640px){.foot-rel ul{columns:1}}
 .foot-grid h2{font:700 15px var(--sans);letter-spacing:.1em;color:var(--gold);margin:0 0 12px}
 .foot-grid p,.foot-grid li,.foot-grid address{font-size:16px;line-height:1.7;margin:0 0 12px;color:#e6ebf5;font-style:normal}
 .foot-grid span{font-size:14.5px;color:#aeb9d0}
