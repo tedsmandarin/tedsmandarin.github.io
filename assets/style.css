@@ -1212,3 +1212,12 @@ footer a[href="#top"]{display:inline-block;padding:6px 0}
 .nw{white-space:nowrap}
 h1,h2,h3,h4{text-wrap:balance}
 .card p,.notice p{text-wrap:pretty}
+
+.crumbs{max-width:760px;margin:0 0 18px;font:500 14px/1.5 var(--sans)}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0}
+.crumbs li+li::before{content:"›";margin:0 .55em;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--navy);text-decoration:underline}
+.crumbs [aria-current]{color:var(--navy)}
+.crumbs-bar{max-width:1120px;margin:0 auto;padding:12px 24px;background:#fff}
+@media print{.crumbs{display:none}}
