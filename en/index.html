@@ -113,7 +113,7 @@
         </ul>
       </div>
     </div>
-    <p class="foot-priv">Privacy: this website has no accounts, collects no personal data, and uses no advertising or tracking.</p>
+    <p class="foot-priv">Privacy: this website has no accounts, collects no personal data, and uses no advertising or tracking. The optional “Ask the Program” assistant sends your question to Cloudflare’s AI service to generate an answer; this site does not store it. Please do not enter personal information.</p>
     <p class="foot-sub foot-last">This site is run by the Mandarin Program and is not the official Trinity Western University website; for official information, please refer to the <a href="https://www.twu.ca/academics/trinity-evangelical-divinity-school" target="_blank" rel="noopener">TEDS website</a>.</p>
     <p class="foot-top"><a href="#top" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></p>
   </div>
@@ -122,5 +122,5 @@
 <div class="a2hs" role="region" aria-label="Add the Program to your home screen and open it like an app" hidden><p>Add the Program to your home screen and open it like an app</p><a class="a2-go" href="install/">How to</a><button type="button" class="a2-x" aria-label="Close">×</button></div>
 <script>(function(){var p=location.pathname,n=document.querySelector(".bnav");if(n){var m=p.match(/\/\d{4}-\d{2}\//);var k=m?"issue":/\/downloads\//.test(p)?"apply":"";var e=k&&n.querySelector("[data-k="+k+"]");if(e)e.setAttribute("aria-current","page")}var b=document.querySelector(".a2hs");if(!b)return;var st=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;var home=/^\/(hk\/|en\/)?$/.test(p);var gone=0;try{gone=localStorage.getItem("a2hs-x")}catch(x){}var dp=null;window.addEventListener("beforeinstallprompt",function(ev){ev.preventDefault();dp=ev;var g=b.querySelector(".a2-go");g.textContent="Install";g.removeAttribute("href");g.setAttribute("role","button");g.addEventListener("click",function(){dp.prompt();b.hidden=true})});if(!st&&home&&!gone&&window.innerWidth<=760)setTimeout(function(){b.hidden=false},4000);b.querySelector(".a2-x").addEventListener("click",function(){b.hidden=true;try{localStorage.setItem("a2hs-x","1")}catch(x){}})})()</script>
 <script src="../assets/site.en.js?v=8ec1ac3d" defer></script>
-</body>
+<script>window.TEDS_CHAT={api:"https://teds-mandarin-chat.tedsmandarin.workers.dev/chat"}</script><script src="../assets/chat.js" defer></script></body>
 </html>
