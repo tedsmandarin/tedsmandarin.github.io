@@ -37,6 +37,7 @@
   if(ft&&'IntersectionObserver' in window)new IntersectionObserver(function(es){document.documentElement.classList.toggle('at-foot',es[0].isIntersecting)},{threshold:0}).observe(ft);
   // back-to-top
   var top=document.querySelector('.top');
+  if(!top){top=document.createElement('button');top.className='top';top.type='button';top.textContent='\u2191';top.setAttribute('aria-label',document.documentElement.lang.toLowerCase().indexOf('en')===0?'Back to top':'\u56de\u5230\u9876\u90e8');top.addEventListener('click',function(){window.scrollTo({top:0})});document.body.appendChild(top)}
   if(top)addEventListener('scroll',function(){top.classList.toggle('show',scrollY>900)},{passive:true});
   // jump-to-bottom button (every page)
   var en=document.documentElement.lang.toLowerCase().indexOf('en')===0,bot=document.createElement('button');
