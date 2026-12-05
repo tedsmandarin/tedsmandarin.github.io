@@ -1052,7 +1052,7 @@ html[lang="en"] .hero.slim#home h1{white-space:nowrap;font-size:clamp(19px,5.4vw
 .nav .wrap{gap:14px}
 /* memo box: each option its own card, each award its own row */
 .memo-note>ul.bullets{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:26px}
-.memo-note>ul.bullets>li{position:relative;background:#fff;border:1px solid #e6d9b8;border-top:4px solid var(--gold);border-radius:14px;padding:16px 18px 14px}
+.memo-note>ul.bullets>li{position:relative;background:#fff;border:1px solid #e6d9b8;border-radius:14px;padding:16px 18px 14px}
 .memo-note>ul.bullets>li:last-child{border-top-color:var(--navy)}
 .memo-note>ul.bullets>li+li::before{content:"或";position:absolute;left:50%;top:-24px;transform:translate(-50%,-50%);background:var(--navy);color:#fff;font:700 13px/1 var(--sans);padding:5px 14px;border-radius:99px}
 html[lang="en"] .memo-note>ul.bullets>li+li::before{content:"or"}
@@ -1064,7 +1064,7 @@ html[lang="en"] .memo-note>ul.bullets>li+li::before{content:"or"}
 .memo-note>ul.bullets>li:last-child .copy-row{background:#fbf6e8;border:1px solid #eadfc2;border-radius:10px;padding:8px 14px;margin:10px 0 8px}
 /* giving FAQ: three small cards */
 .gcards{display:grid;gap:18px;margin-top:6px}
-.gc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:16px 20px 14px;box-shadow:0 10px 26px -22px rgba(19,38,74,.5)}
+.gc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px 14px;box-shadow:0 10px 26px -22px rgba(19,38,74,.5)}
 .gc:nth-child(2){border-top-color:var(--gold)}
 .gc:nth-child(3){border-top-color:#8aa0c6}
 .gc h4{font:700 19px/1.4 var(--sans);color:var(--navy);margin:0 0 8px}
@@ -1244,3 +1244,8 @@ h1,h2,h3,h4{text-wrap:balance}
 
 @media (max-width:760px){.paths{padding-bottom:64px}}
 @media (max-width:860px){.ha-frame img{width:min(190px,48vw)}.hero.slim#home .wrap{gap:26px;padding-bottom:120px}}
+
+/* type hierarchy: give question / sub-headings a clear step above the body text */
+.faq h3{font-size:clamp(20px,2.3vw,23px)}
+.faq h4,.contact .card h4,.listcard h4,.pub h4,.course h4,.rows h4{font-size:20.5px;color:var(--navy)}
+.callout h4{font-size:22px}
