@@ -6,31 +6,41 @@
   var L = (document.documentElement.lang || "zh").toLowerCase();
   var lang = L.indexOf("en") === 0 ? "en" : L.indexOf("zh-hant") === 0 ? "hk" : "zh";
   var T = {
-    zh: { fab: "问问中文部", title: "中文部问答助手", close: "关闭", ph: "输入问题，例如：学杂费是多少？", send: "发送", think: "正在查找网站内容…", src: "来源：",
-          note: "AI 回答，仅供参考，请以官方网站为准。只回答本网站上有的内容。请勿输入个人资料。", hi: "你好！我可以回答本网站上有的内容，比如课程、招生、学杂费、奖助学金和奉献。",
+    zh: { fab: "三一AI小助手", title: "三一AI小助手", close: "关闭", ph: "输入问题，例如：学杂费是多少？", send: "发送", think: "正在查找网站内容…", src: "来源：",
+          note: "AI 回答，仅供参考，请以官方网站为准。只回答本网站上有的内容。请勿输入个人资料。", hi: "你好，我是三一AI小助手。我可以回答本网站上有的内容，比如课程、招生、学杂费、奖助学金和奉献。",
+          pv: "隐私", pvt: "本助手不保存对话，也不收集个人资料。您输入的问题会发送到 Cloudflare 的 AI 服务生成回答，请勿输入个人资料。", pvl: "完整隐私说明", copy: "© 2026 三一神学院中文部。版权所有。",
           err: "暂时无法回答，请稍后再试，或发邮件到 mandarin.teds@twu.ca。", ex: ["学杂费是多少？", "怎样申请入学？", "可以全线上修读吗？", "有哪些奖助学金？"] },
-    hk: { fab: "問問中文部", title: "中文部問答助手", close: "關閉", ph: "輸入問題，例如：學雜費是多少？", send: "發送", think: "正在查找網站內容…", src: "來源：",
-          note: "AI 回答，僅供參考，請以官方網站為準。只回答本網站上有的內容。請勿輸入個人資料。", hi: "你好！我可以回答本網站上有的內容，例如課程、招生、學雜費、獎助學金和奉獻。",
+    hk: { fab: "三一AI小助手", title: "三一AI小助手", close: "關閉", ph: "輸入問題，例如：學雜費是多少？", send: "發送", think: "正在查找網站內容…", src: "來源：",
+          note: "AI 回答，僅供參考，請以官方網站為準。只回答本網站上有的內容。請勿輸入個人資料。", hi: "你好，我是三一AI小助手。我可以回答本網站上有的內容，例如課程、招生、學雜費、獎助學金和奉獻。",
+          pv: "隱私", pvt: "本助手不儲存對話，也不收集個人資料。您輸入的問題會傳送到 Cloudflare 的 AI 服務生成回答，請勿輸入個人資料。", pvl: "完整隱私說明", copy: "© 2026 三一神學院中文部。版權所有。",
           err: "暫時無法回答，請稍後再試，或電郵到 mandarin.teds@twu.ca。", ex: ["學雜費是多少？", "怎樣申請入學？", "可以全線上修讀嗎？", "有哪些獎助學金？"] },
-    en: { fab: "Ask the Program", title: "Program Assistant", close: "Close", ph: "Type a question, e.g. How much is tuition?", send: "Send", think: "Looking through the website…", src: "Sources: ",
-          note: "AI answers are for reference only; please confirm on the official website. It only answers from this site. Please do not enter personal information.", hi: "Hello! I can answer questions using what is on this website: courses, admissions, tuition, scholarships and giving.",
+    en: { fab: "TEDS AI Assistant", title: "TEDS AI Assistant", close: "Close", ph: "Type a question, e.g. How much is tuition?", send: "Send", think: "Looking through the website…", src: "Sources: ",
+          note: "AI answers are for reference only; please confirm on the official website. It only answers from this site. Please do not enter personal information.", hi: "Hello, I am the TEDS AI Assistant. I can answer questions using what is on this website: courses, admissions, tuition, scholarships and giving.",
+          pv: "Privacy", pvt: "This assistant does not store conversations or collect personal data. Your question is sent to Cloudflare's AI service to generate the answer. Please do not enter personal information.", pvl: "Full privacy notice", copy: "© 2026 TEDS Mandarin Theology Program. All rights reserved.",
           err: "Sorry, I can't answer right now. Please try again later or email mandarin.teds@twu.ca.", ex: ["How much is tuition?", "How do I apply?", "Can I study fully online?", "Which scholarships are there?"] }
   }[lang];
 
   var hist = [], busy = false, open = false;
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
 
+  var ico = ((document.currentScript && document.currentScript.src) || "").replace(/chat\.js.*$/, "icon-192.png");
+  function avatar(cls) { var i = el("img", cls); i.src = ico; i.alt = ""; i.width = 36; i.height = 36; return i; }
   var fab = el("button", "chat-fab"); fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog");
-  fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>';
-  fab.appendChild(el("span", "", T.fab));
+  fab.appendChild(avatar("chat-av")); fab.appendChild(el("span", "", T.fab));
   var box = el("div", "chat-box"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", T.title); box.hidden = true;
-  var head = el("div", "chat-head"); head.appendChild(el("b", "", T.title));
+  var head = el("div", "chat-head"); var ttl = el("b", "", T.title); head.appendChild(avatar("chat-av")); head.appendChild(ttl); ttl.style.flex = "1";
   var x = el("button", "chat-x", "×"); x.type = "button"; x.setAttribute("aria-label", T.close); head.appendChild(x);
   var log = el("div", "chat-log"); log.setAttribute("aria-live", "polite");
   var chips = el("div", "chat-chips");
   var form = el("form", "chat-form"); var inp = el("input"); inp.type = "text"; inp.maxLength = 300; inp.placeholder = T.ph; inp.setAttribute("aria-label", T.ph); inp.autocomplete = "off";
   var go = el("button", "", T.send); go.type = "submit"; form.appendChild(inp); form.appendChild(go);
-  box.appendChild(head); box.appendChild(log); box.appendChild(chips); box.appendChild(form); box.appendChild(el("p", "chat-note", T.note));
+  box.appendChild(head); box.appendChild(log); box.appendChild(chips); box.appendChild(form); var pvb = el("button", "chat-pv", T.pv); pvb.type = "button"; pvb.setAttribute("aria-expanded", "false");
+  var pvp = el("div", "chat-pvp"); pvp.hidden = true; pvp.appendChild(document.createTextNode(T.pvt + " "));
+  var pvlink = el("a", "", T.pvl); pvlink.href = "#privacy"; pvp.appendChild(pvlink);
+  pvb.addEventListener("click", function () { pvp.hidden = !pvp.hidden; pvb.setAttribute("aria-expanded", String(!pvp.hidden)); });
+  pvlink.addEventListener("click", function () { toggle(false); });
+  var foot = el("div", "chat-foot"); foot.appendChild(el("span", "", T.copy)); foot.appendChild(pvb);
+  box.appendChild(el("p", "chat-note", T.note)); box.appendChild(pvp); box.appendChild(foot);
   document.body.appendChild(fab); document.body.appendChild(box);
 
   function linkify(parent, text) {
