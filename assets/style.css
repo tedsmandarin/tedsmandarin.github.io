@@ -982,7 +982,7 @@ main .wrap,footer .wrap{width:min(calc(1120px / var(--z)),calc(100% - 40px / var
 html[lang="en"] .hero.slim#home h1{white-space:nowrap;font-size:clamp(19px,5.4vw,58px)}
 /* upcoming strip: year, then month and day */
 .soon .d{width:auto;min-width:76px;padding:6px 10px 7px}
-.soon .d i{display:block;font:500 11px var(--sans);font-style:normal;opacity:.8;letter-spacing:.04em}
+.soon .d i{display:block;font:500 12px var(--sans);font-style:normal;opacity:.8;letter-spacing:.04em}
 .soon .d b{display:block;font:700 17px/1.25 var(--serif);white-space:nowrap}
 .event{scroll-margin-top:110px}
 #admissions{scroll-margin-top:60px}
@@ -1221,3 +1221,23 @@ h1,h2,h3,h4{text-wrap:balance}
 .crumbs [aria-current]{color:var(--navy)}
 .crumbs-bar{max-width:1120px;margin:0 auto;padding:12px 24px;background:#fff}
 @media print{.crumbs{display:none}}
+
+/* a11y: contrast fixes (gold on navy) */
+.hero h1 small{color:#e6c26d}
+.foot-top{opacity:1}
+
+/* subscribe cards: bigger QR codes that are easy to aim a phone at (source art is 165px, so stay near native size) */
+.subscribe img{width:168px;height:168px;padding:4px;max-width:none}
+.subscribe{grid-template-columns:168px 1fr}
+@media (max-width:1000px){.subscribe{grid-template-columns:1fr;justify-items:center;text-align:center}.card.subscribe>div{align-items:center}.card.subscribe>img{width:min(100%,184px);height:auto;aspect-ratio:1}}
+
+/* home: "who are you, where to click" quick entries */
+.paths{padding:28px 0 0}
+.paths .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.path{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 52px 22px 24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.path b{font:700 20px/1.35 var(--serif);color:var(--navy)}
+.path span{font-size:15px;line-height:1.55;color:var(--muted)}
+.path i{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;color:var(--gold-d)}
+.path:hover,.path:focus-visible{transform:translateY(-2px);border-color:var(--gold);color:var(--ink)}
+@media (max-width:760px){.paths .wrap{grid-template-columns:1fr;gap:12px}.path{padding:18px 48px 18px 20px}}
+@media print{.paths{display:none}}
