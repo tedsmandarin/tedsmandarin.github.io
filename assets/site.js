@@ -38,6 +38,13 @@
   // back-to-top
   var top=document.querySelector('.top');
   if(top)addEventListener('scroll',function(){top.classList.toggle('show',scrollY>900)},{passive:true});
+  // jump-to-bottom button (every page)
+  var en=document.documentElement.lang.toLowerCase().indexOf('en')===0,bot=document.createElement('button');
+  bot.className='bot';bot.type='button';bot.textContent='\u2193';bot.setAttribute('aria-label',en?'Jump to bottom':'\u8df3\u5230\u5e95\u90e8');
+  bot.addEventListener('click',function(){window.scrollTo({top:document.documentElement.scrollHeight})});
+  document.body.appendChild(bot);
+  function bs(){var h=document.documentElement.scrollHeight-innerHeight;bot.classList.toggle('show',h>600&&h-scrollY>400)}
+  addEventListener('scroll',bs,{passive:true});addEventListener('resize',bs);bs();
 })();
 
 // notices: mark expired ones (home page hides them, the notices page greys them out)
