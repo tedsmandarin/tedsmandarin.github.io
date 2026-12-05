@@ -1249,3 +1249,29 @@ h1,h2,h3,h4{text-wrap:balance}
 .faq h3{font-size:clamp(20px,2.3vw,23px)}
 .faq h4,.contact .card h4,.listcard h4,.pub h4,.course h4,.rows h4{font-size:20.5px;color:var(--navy)}
 .callout h4{font-size:22px}
+
+/* app-like bottom navigation (phones and installed app) + add-to-home-screen prompt + guide page */
+.bnav,.a2hs{display:none}
+@media (max-width:760px),(display-mode:standalone) and (max-width:1024px){
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px -14px rgba(19,38,74,.45);padding:0 4px env(safe-area-inset-bottom)}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;color:var(--muted);text-decoration:none;font:600 12.5px/1.2 var(--sans)}
+  .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .bnav a[aria-current="page"],.bnav a:active{color:var(--navy)}
+  .bnav a[aria-current="page"] svg{stroke:var(--gold-d)}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .fs-ctl{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .top{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .toc-fab{bottom:calc(132px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  .a2hs:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:89;background:var(--navy);color:#fff;border-radius:14px;padding:12px 8px 12px 16px;box-shadow:0 12px 30px -12px rgba(0,0,0,.55)}
+  .a2hs p{flex:1;margin:0;font:600 14px/1.45 var(--sans)}
+  .a2-go{flex:none;background:var(--gold);color:#1b1405;border:0;border-radius:99px;padding:8px 14px;font:700 14px var(--sans);text-decoration:none;cursor:pointer}
+  .a2-x{flex:none;background:none;border:0;color:#fff;font-size:24px;line-height:1;padding:4px 10px;cursor:pointer}
+  html.menu-open .bnav,html.menu-open .a2hs{display:none!important}
+}
+@media print{.bnav,.a2hs{display:none!important}}
+.howto .steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.howto .steps li{display:flex;align-items:center;gap:14px;background:var(--paper-2,#f4efe3);border-radius:12px;padding:12px 14px}
+.howto .st-ic{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--navy);font:700 22px var(--sans)}
+.howto .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.howto .st-tx{font-size:16.5px;line-height:1.6}
