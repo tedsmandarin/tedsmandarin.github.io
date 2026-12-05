@@ -7,17 +7,17 @@
   var lang = L.indexOf("en") === 0 ? "en" : L.indexOf("zh-hant") === 0 ? "hk" : "zh";
   var T = {
     zh: { fab: "三一AI小助手", title: "三一AI小助手", close: "关闭", ph: "输入问题，例如：学杂费是多少？", send: "发送", think: "正在查找网站内容…", src: "来源：",
-          note: "AI 回答，仅供参考，请以官方网站为准。只回答本网站上有的内容。请勿输入个人资料。", hi: "你好，我是三一AI小助手。我可以回答本网站上有的内容，比如课程、招生、学杂费、奖助学金和奉献。",
+          note: "AI 回答，仅供参考，请以官方网站为准。只回答本网站及西三一大学官网上与中文部、三一神学院有关的内容。请勿输入个人资料。", hi: "你好，我是三一AI小助手。我可以回答本网站和西三一大学官网上与中文部有关的内容，比如课程、招生、学杂费、宿舍、奖助学金、休学和毕业。",
           pv: "隐私", pvt: "本助手不保存对话，也不收集个人资料。您输入的问题会发送到 Cloudflare 的 AI 服务生成回答，请勿输入个人资料。", pvl: "完整隐私说明", copy: "© 2026 三一神学院中文部。版权所有。",
-          err: "暂时无法回答，请稍后再试，或发邮件到 mandarin.teds@twu.ca。", ex: ["学杂费是多少？", "怎样申请入学？", "可以全线上修读吗？", "有哪些奖助学金？"] },
+          err: "暂时无法回答，请稍后再试，或发邮件到 mandarin.teds@twu.ca。", ex: ["学杂费是多少？", "怎样申请入学？", "可以全线上修读吗？", "怎么申请学生宿舍？"] },
     hk: { fab: "三一AI小助手", title: "三一AI小助手", close: "關閉", ph: "輸入問題，例如：學雜費是多少？", send: "發送", think: "正在查找網站內容…", src: "來源：",
-          note: "AI 回答，僅供參考，請以官方網站為準。只回答本網站上有的內容。請勿輸入個人資料。", hi: "你好，我是三一AI小助手。我可以回答本網站上有的內容，例如課程、招生、學雜費、獎助學金和奉獻。",
+          note: "AI 回答，僅供參考，請以官方網站為準。只回答本網站及西三一大學官網上與中文部、三一神學院有關的內容。請勿輸入個人資料。", hi: "你好，我是三一AI小助手。我可以回答本網站和西三一大學官網上與中文部有關的內容，例如課程、招生、學雜費、宿舍、獎助學金、休學和畢業。",
           pv: "隱私", pvt: "本助手不儲存對話，也不收集個人資料。您輸入的問題會傳送到 Cloudflare 的 AI 服務生成回答，請勿輸入個人資料。", pvl: "完整隱私說明", copy: "© 2026 三一神學院中文部。版權所有。",
-          err: "暫時無法回答，請稍後再試，或電郵到 mandarin.teds@twu.ca。", ex: ["學雜費是多少？", "怎樣申請入學？", "可以全線上修讀嗎？", "有哪些獎助學金？"] },
+          err: "暫時無法回答，請稍後再試，或電郵到 mandarin.teds@twu.ca。", ex: ["學雜費是多少？", "怎樣申請入學？", "可以全線上修讀嗎？", "怎麼申請學生宿舍？"] },
     en: { fab: "TEDS AI Assistant", title: "TEDS AI Assistant", close: "Close", ph: "Type a question, e.g. How much is tuition?", send: "Send", think: "Looking through the website…", src: "Sources: ",
-          note: "AI answers are for reference only; please confirm on the official website. It only answers from this site. Please do not enter personal information.", hi: "Hello, I am the TEDS AI Assistant. I can answer questions using what is on this website: courses, admissions, tuition, scholarships and giving.",
+          note: "AI answers are for reference only; please confirm on the official website. It only answers from this site and TWU pages about TEDS. Please do not enter personal information.", hi: "Hello, I am the TEDS AI Assistant. I can answer using this website and TWU pages about TEDS: courses, admissions, tuition, housing, scholarships, leave of absence and graduation.",
           pv: "Privacy", pvt: "This assistant does not store conversations or collect personal data. Your question is sent to Cloudflare's AI service to generate the answer. Please do not enter personal information.", pvl: "Full privacy notice", copy: "© 2026 TEDS Mandarin Theology Program. All rights reserved.",
-          err: "Sorry, I can't answer right now. Please try again later or email mandarin.teds@twu.ca.", ex: ["How much is tuition?", "How do I apply?", "Can I study fully online?", "Which scholarships are there?"] }
+          err: "Sorry, I can't answer right now. Please try again later or email mandarin.teds@twu.ca.", ex: ["How much is tuition?", "How do I apply?", "Can I study fully online?", "How do I apply for housing?"] }
   }[lang];
 
   var hist = [], busy = false, open = false;
