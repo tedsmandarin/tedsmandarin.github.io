@@ -1,0 +1,31 @@
+{
+ "name": "TEDS Mandarin Theology Program (Trinity Western University)",
+ "short_name": "TEDS Mandarin",
+ "description": "TEDS Mandarin Theology Program at Trinity Western University: courses, admissions, announcements, and the newsletter",
+ "start_url": "en/",
+ "scope": "en/",
+ "display": "standalone",
+ "background_color": "#fbf8f2",
+ "theme_color": "#13264a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
