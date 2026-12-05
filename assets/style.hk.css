@@ -1277,9 +1277,9 @@ h1,h2,h3,h4{text-wrap:balance}
 .howto .st-tx{font-size:16.5px;line-height:1.6}
 
 /* website assistant (chat.js, only present when the chat API is configured) */
-.chat-fab{position:fixed;right:18px;bottom:78px;z-index:95;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--navy);color:#fff;padding:12px 18px 12px 14px;font:700 15px var(--sans);cursor:pointer;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)}
-.chat-fab svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
-.chat-fab:hover{background:var(--navy-2)}
+.chat-fab{position:fixed;right:18px;bottom:78px;z-index:95;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--gold);color:var(--navy);padding:13px 20px 13px 15px;font:700 16px var(--sans);cursor:pointer;box-shadow:0 0 0 3px #fff,0 10px 26px -8px rgba(0,0,0,.6)}
+.chat-fab svg{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linejoin:round}
+.chat-fab:hover{background:#d6a84a}
 .chat-box{position:fixed;right:18px;bottom:18px;z-index:140;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -20px rgba(8,14,28,.6);overflow:hidden}
 .chat-box[hidden]{display:none}
 .chat-head{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:14px 16px;font:700 17px var(--serif)}
