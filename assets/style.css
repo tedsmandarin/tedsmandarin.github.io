@@ -1631,3 +1631,5 @@ details.cl .note{margin:12px 16px 16px}
   .ftable td{display:flex;justify-content:space-between;gap:16px;text-align:right}
   .ftable td::before{content:attr(data-label);text-align:left;color:var(--muted,#5b6577);font-size:14px}
 }
+.chat-clr{background:none;border:1px solid rgba(255,255,255,.55);color:#fff;font:600 14px/1 var(--sans);cursor:pointer;padding:6px 12px;border-radius:999px;margin-right:6px}
+.chat-clr:hover{background:rgba(255,255,255,.14)}
