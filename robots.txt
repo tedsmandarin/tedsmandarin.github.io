@@ -73,4 +73,37 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: cohere-training-data-crawler
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: AI2Bot
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Kimi
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
 Sitemap: https://tedsmandarin.ca/sitemap.xml
