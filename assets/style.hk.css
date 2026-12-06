@@ -465,7 +465,7 @@ body{font-size:18px}
 .btn{font-size:16px}
 .eyebrow,.a-meta,.pub .venue,.group-title em,.type em,.issue-card time,.code,.date .wd,.session small,td.num::before,td.num::after,
 .soon-card h2 small,.soon .d span,.mode,.tag{font-size:14px}
-.kind{font-size:12px}
+.kind{font-size:14px}
 thead th{font-size:14px}
 .a-ex{font-size:16px}
 .prose{font-size:18px}
@@ -715,7 +715,7 @@ html.dark .nav img{filter:none}
 html.dark .stat,html.dark .btn-navy,html.dark .btn-gold,html.dark .event .date,html.dark .soon .d,html.dark .how-step>b,html.dark .menu-btn+*>.x{filter:invert(1) hue-rotate(180deg)}
 
 /* hero: university line above the title */
-.hero h1 small{display:block;font:700 .36em/1.2 var(--sans);letter-spacing:.3em;color:var(--gold);margin:0 0 .55em}
+.hero h1 small{display:block;font:700 clamp(14px,2.4vw,24px)/1.2 var(--sans);letter-spacing:.3em;color:var(--gold);margin:0 0 .55em}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== language switch + English / Traditional editions ===== */
@@ -729,7 +729,7 @@ html[lang="en"] body{line-height:1.7}
 html[lang="en"] .letter{font-size:18px;line-height:1.85}
 html[lang="en"] .zoomable::after{content:"Tap to enlarge"}
 html[lang="en"] .hero h1{letter-spacing:0;line-height:1.12}
-html[lang="en"] .hero h1 small{letter-spacing:.15em;text-transform:uppercase;font-size:.28em}
+html[lang="en"] .hero h1 small{letter-spacing:.15em;text-transform:uppercase;font-size:clamp(14px,1.8vw,20px)}
 html[lang^="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU","MingLiU","Noto Serif CJK TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","微軟正黑體","Noto Sans CJK TC",system-ui,sans-serif}
 
 .en-item{background:var(--card);border-left:4px solid var(--gold);border-radius:var(--r);padding:24px 24px;margin:0 0 16px;box-shadow:var(--shadow);color:var(--ink)}
@@ -888,7 +888,7 @@ section[id],div[id],h2[id],h3[id]{scroll-margin-top:84px}
 @media print{.ev-year{break-after:avoid}}
 /* thank-you paragraph: set apart as its own highlighted block */
 p.thanks{max-width:48em;margin:48px 0 0;padding:24px 32px;border-left:5px solid var(--gold);background:rgba(255,255,255,.08);border-radius:0 20px 20px 0;font:700 clamp(18px,2vw,20px)/2 var(--serif);color:#fff}
-p.thanks .lead-in{display:block;font-size:1.25em;color:var(--gold);margin-bottom:8px}
+p.thanks .lead-in{display:block;font-size:24px;color:var(--gold);margin-bottom:8px}
 /* the two memo options: two separate boxes */
 .memo-opt{border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:16px 24px;margin:16px 0;background:#fcfaf5}
 .memo-opt>b{display:inline;font-size:18px;color:var(--navy);margin-left:8px}
@@ -951,7 +951,7 @@ main .wrap,footer .wrap{width:min(calc(1120px / var(--z)),calc(100% - 40px / var
 .hero:not(.slim) .issue-block{margin-left:auto;margin-right:auto;text-align:center;border-left:0;padding-left:0}
 .hero:not(.slim) .issue-block::before{display:none}
 
-.inline-qr .inline-link{display:inline-block;margin-top:4px;font-weight:700;font-size:.92em;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.inline-qr .inline-link{display:inline-block;margin-top:4px;font-weight:700;font-size:16px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 
 .table-wrap th em{white-space:nowrap}
 .table-wrap thead th{white-space:nowrap}
@@ -1225,9 +1225,9 @@ footer .foot-brand .foot-logo{display:block;width:min(380px,86%);height:auto;mar
 /* legibility floor: nothing under 13px on screen */
 footer .top-link,footer a[href="#top"],footer .totop{font-size:14px}
 .tab-hint{font-size:14px}
-.event .date span,.date .yr,.feature .date .yr{font-size:12px}
+.event .date span,.date .yr,.feature .date .yr{font-size:14px}
 html[lang="en"] .hero:not(.slim) h1 small{font-size:max(.28em,14px)}
-.date i,.ev-year{font-size:12px}
+.date i,.ev-year{font-size:14px}
 footer a[href="#top"]{display:inline-block;padding:8px 0}
 .nw{white-space:nowrap}
 h1,h2,h3,h4{text-wrap:balance}
@@ -1360,3 +1360,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .foot-legal .pv-chat{display:block;margin-top:.6em}
 .foot-bar{margin-top:32px}
 @media (max-width:860px){.foot-legal .legal-grid{grid-template-columns:1fr;gap:24px}}
+
+/* line length: Chinese reads best at about 40 characters per line, so paragraphs and list items never run the full width */
+main p,main li{max-width:42em}
+.howto h3{font-size:20px}
