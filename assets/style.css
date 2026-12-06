@@ -1468,3 +1468,7 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
 
 .facts dd{font-size:20px}
 .fee{min-width:0}
+
+/* footer logo must never widen its grid column (en pages overflowed at 375px) */
+footer .foot-brand{min-width:0}
+footer .foot-brand img.foot-logo{max-width:100%;width:min(380px,86%)}
