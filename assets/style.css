@@ -1254,7 +1254,7 @@ h1,h2,h3,h4{text-wrap:balance}
 
 /* home: "who are you, where to click" quick entries */
 .paths{padding:32px 0 64px}
-.paths .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.paths .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .path{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 48px 24px 24px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
 .path b{font:700 20px/1.35 var(--serif);color:var(--navy)}
 .path span{font-size:16px;line-height:1.55;color:var(--muted)}
