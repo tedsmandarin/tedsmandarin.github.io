@@ -4,12 +4,12 @@
 > Website of the TEDS Mandarin Theology Program, Trinity Evangelical Divinity School, Trinity Western University (British Columbia, Canada). Available in Simplified Chinese, Traditional Chinese, and English.
 
 ## 关键页面 · Key pages
-- [最新一期：2026年秋冬合期（举全村之力）](https://tedsmandarin.github.io/2026-11/): 中文部正式成为三一神学院的一部分，迎来 2026 届毕业与 16 位新生，并开始筹备 2027 年春季学期。
-- [Latest issue: Fall–Winter 2026 Combined Issue (It Takes a Village)](https://tedsmandarin.github.io/en/2026-11/): The Mandarin Theology Program becomes part of Trinity Evangelical Divinity School, celebrates its 2026 graduates, welcomes 16 new degree students, and prepares for the Spring 2027 term.
-- [繁體中文版](https://tedsmandarin.github.io/hk/2026-11/): 最新一期（繁體）
-- [最新消息](https://tedsmandarin.github.io/notices/) · [Announcements](https://tedsmandarin.github.io/en/notices/): 招生说明会、讲座、聚会与各类启事（含截止日期）
-- [简介与常见问题](https://tedsmandarin.github.io/about/) · [About & FAQ](https://tedsmandarin.github.io/en/about/): 中文部简介、课程与学位、学费、奖助学金、招生与联络
-- [往期通讯](https://tedsmandarin.github.io/archive/) · [Past newsletters](https://tedsmandarin.github.io/en/archive/): 历期通讯
+- [最新一期：2026年秋冬合期（举全村之力）](https://tedsmandarin.ca/2026-11/): 中文部正式成为三一神学院的一部分，迎来 2026 届毕业与 16 位新生，并开始筹备 2027 年春季学期。
+- [Latest issue: Fall–Winter 2026 Combined Issue (It Takes a Village)](https://tedsmandarin.ca/en/2026-11/): The Mandarin Theology Program becomes part of Trinity Evangelical Divinity School, celebrates its 2026 graduates, welcomes 16 new degree students, and prepares for the Spring 2027 term.
+- [繁體中文版](https://tedsmandarin.ca/hk/2026-11/): 最新一期（繁體）
+- [最新消息](https://tedsmandarin.ca/notices/) · [Announcements](https://tedsmandarin.ca/en/notices/): 招生说明会、讲座、聚会与各类启事（含截止日期）
+- [简介与常见问题](https://tedsmandarin.ca/about/) · [About & FAQ](https://tedsmandarin.ca/en/about/): 中文部简介、课程与学位、学费、奖助学金、招生与联络
+- [往期通讯](https://tedsmandarin.ca/archive/) · [Past newsletters](https://tedsmandarin.ca/en/archive/): 历期通讯
 
 ## 事实摘要 · Facts
 - 机构 / Organization: 三一神学院中文部 (TEDS Mandarin Theology Program); part of Trinity Evangelical Divinity School since 2026-05-01; based at Trinity Western University, British Columbia, Canada.

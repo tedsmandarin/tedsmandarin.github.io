@@ -5,15 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:2026-11-2027-02-21@teds-mandarin
-DTSTAMP:20261206T132618Z
+DTSTAMP:20261206T135640Z
 DTSTART:20270221T223000Z
 DTEND:20270221T233000Z
 SUMMARY:神学主日：本拿比迦南堂
 LOCATION:Burnaby Canaan Church，7540 6th Street\, Burnaby\, BC V3N 3M
  1
 DESCRIPTION:时间为温哥华时间，已按你所在时区显示。
- 详情：https://tedsmandarin.github.io/2026-11/#events
-URL:https://tedsmandarin.github.io/2026-11/#events
+ 详情：https://tedsmandarin.ca/2026-11/#events
+URL:https://tedsmandarin.ca/2026-11/#events
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY

@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:2026-11-2026-12-25@teds-mandarin
-DTSTAMP:20261206T132618Z
+DTSTAMP:20261206T135640Z
 DTSTART:20261225T230000Z
 DTEND:20261226T003000Z
 SUMMARY:三一師生團契 · 聖誕特別聚會
 DESCRIPTION:時間為溫哥華時間，已按你所在時區顯示。
- 詳情：https://tedsmandarin.github.io/2026-11/#events
-URL:https://tedsmandarin.github.io/2026-11/#events
+ 詳情：https://tedsmandarin.ca/2026-11/#events
+URL:https://tedsmandarin.ca/2026-11/#events
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY

@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:2026-11-2026-12-11-info-session@teds-mandarin
-DTSTAMP:20261206T132618Z
+DTSTAMP:20261206T135640Z
 DTSTART:20261212T000000Z
 DTEND:20261212T010000Z
 SUMMARY:三一神學院中文部普通話課程招生說明會（線
@@ -13,8 +13,8 @@ SUMMARY:三一神學院中文部普通話課程招生說明會（線
 DESCRIPTION:介紹道學碩士（MDiv）、基督教研究文學碩士
  （MACS）、神學碩士（ThM）和非學位課程。\n時間為溫
  哥華時間，已按你所在時區顯示。詳情：https://tedsman
- darin.github.io/2026-11/#events
-URL:https://tedsmandarin.github.io/2026-11/#events
+ darin.ca/2026-11/#events
+URL:https://tedsmandarin.ca/2026-11/#events
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
