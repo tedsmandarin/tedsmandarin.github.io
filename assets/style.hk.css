@@ -1665,3 +1665,9 @@ details.cl .note{margin:12px 16px 16px}
 .ftable td,.ftable tbody th{white-space:nowrap}
 .ftable tbody th{white-space:normal;min-width:11em}
 .ftable thead th{white-space:normal}
+/* comparison / fee tables on program pages */
+.pg .ftable-wrap{margin:8px 0 20px}
+.pg .ftable thead th small{display:block;font-weight:400;opacity:.85;margin-top:2px}
+.pg .ftable td,.pg .ftable th{text-align:left;vertical-align:top}
+.pg .ftable thead th:empty{background:var(--navy)}
+@media (min-width:761px){.pg .ftable tbody th{width:18%;white-space:nowrap}}
