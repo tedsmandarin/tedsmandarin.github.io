@@ -1383,3 +1383,5 @@ main p,main li{max-width:42em}
 
 /* home: one plain sentence that says what this site is (Krug: welcome blurb under the tagline) */
 .hero .blurb{max-width:34em;margin:0 0 24px;font-size:18px;line-height:1.7;color:var(--on-navy-1)}
+
+.hero ul.blurb{list-style:none;padding:0;max-width:34em;margin:0 0 24px;font-size:18px;line-height:1.6;color:var(--on-navy-1)}.hero ul.blurb li{position:relative;margin:0 0 8px;padding-left:28px}.hero ul.blurb li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
