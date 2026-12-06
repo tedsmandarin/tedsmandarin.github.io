@@ -1472,3 +1472,7 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
 /* footer logo must never widen its grid column (en pages overflowed at 375px) */
 footer .foot-brand{min-width:0}
 footer .foot-brand img.foot-logo{max-width:100%;width:min(380px,86%)}
+
+/* nav dropdown: the three degrees are always visible under 學位課程 */
+.nav ul.sub2{list-style:none;margin:0 0 4px;padding:0 0 0 16px;display:flex;flex-direction:column;border-left:2px solid var(--gold-m)}
+.nav ul.sub2 a{padding:8px 12px;font-size:16px;font-weight:400;white-space:nowrap}
