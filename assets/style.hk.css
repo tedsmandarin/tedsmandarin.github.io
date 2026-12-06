@@ -1366,3 +1366,14 @@ main p,main li{max-width:42em}
 .howto h3{font-size:20px}
 
 @media (max-width:640px){.nav .wrap{gap:8px}.lang-sw{margin-right:0}.lang-sw a{min-width:40px;padding:0 4px;font-size:16px}}
+
+/* responsive hardening (fluid containers: let grid/flex children shrink instead of forcing a horizontal scrollbar) */
+.grid>*,.card,.block,.adm-main,.adm-side,.stat,.org-n{min-width:0}
+.org-n{white-space:normal;overflow-wrap:anywhere}
+.stat{overflow-wrap:anywhere}
+@media (max-width:380px){
+  .nav .logo img{height:36px!important;width:auto!important}
+  .nav .wrap{gap:4px}
+  .menu-btn{padding:8px}
+  .lang-sw a{min-width:36px;font-size:14px;padding:0 2px}
+}
