@@ -5,15 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:2026-11-2026-12-11-info-session@teds-mandarin
-DTSTAMP:20261206T132618Z
+DTSTAMP:20261206T135640Z
 DTSTART:20261212T000000Z
 DTEND:20261212T010000Z
 SUMMARY:TEDS Mandarin Theology Program Information Session (Online)
 DESCRIPTION:An introduction to the MDiv\, MACS\, ThM\, and non-degree 
  Mandarin courses.\nTimes are Vancouver time and are shown in your own
-  time zone. Details: https://tedsmandarin.github.io/en/2026-11/#event
- s
-URL:https://tedsmandarin.github.io/en/2026-11/#events
+  time zone. Details: https://tedsmandarin.ca/en/2026-11/#events
+URL:https://tedsmandarin.ca/en/2026-11/#events
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY

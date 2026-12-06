@@ -73,4 +73,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://tedsmandarin.github.io/sitemap.xml
+Sitemap: https://tedsmandarin.ca/sitemap.xml

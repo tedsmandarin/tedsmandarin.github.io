@@ -5,15 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:2026-11-2027-01-09@teds-mandarin
-DTSTAMP:20261206T132618Z
+DTSTAMP:20261206T135640Z
 DTSTART:20270109T230000Z
 DTEND:20270110T020000Z
 SUMMARY:中文部 2027 年春季開學崇拜及 potluck 聚餐
 LOCATION:西三一大學列治文校區 401 教室，5900 Minoru Boule
  vard\, Richmond\, BC V6X 0L9
 DESCRIPTION:時間為溫哥華時間，已按你所在時區顯示。
- 詳情：https://tedsmandarin.github.io/2026-11/#events
-URL:https://tedsmandarin.github.io/2026-11/#events
+ 詳情：https://tedsmandarin.ca/2026-11/#events
+URL:https://tedsmandarin.ca/2026-11/#events
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY

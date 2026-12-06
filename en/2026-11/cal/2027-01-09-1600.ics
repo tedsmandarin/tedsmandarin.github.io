@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:2026-11-2027-01-09-1600@teds-mandarin
-DTSTAMP:20261206T132618Z
+DTSTAMP:20261206T135640Z
 DTSTART:20270109T230000Z
 DTEND:20270110T020000Z
 SUMMARY:Program Spring 2027 Opening Worship Service (in person and onl
@@ -17,8 +17,8 @@ LOCATION:Trinity Western University Richmond Campus\, Room 401\, 2027
  th Floor\, Trinity Western University Richmond Campus5900 Minoru Boul
  evard\, Richmond\, BC V6X 0L9
 DESCRIPTION:Times are Vancouver time and are shown in your own time zo
- ne. Details: https://tedsmandarin.github.io/en/2026-11/#events
-URL:https://tedsmandarin.github.io/en/2026-11/#events
+ ne. Details: https://tedsmandarin.ca/en/2026-11/#events
+URL:https://tedsmandarin.ca/en/2026-11/#events
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY

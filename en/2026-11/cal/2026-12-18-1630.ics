@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:2026-11-2026-12-18-1630@teds-mandarin
-DTSTAMP:20261206T132618Z
+DTSTAMP:20261206T135640Z
 DTSTART:20261218T233000Z
 DTEND:20261219T013000Z
 SUMMARY:Trinity Forum · Season 1\, Lecture 8
 DESCRIPTION:Times are Vancouver time and are shown in your own time zo
- ne. Details: https://tedsmandarin.github.io/en/2026-11/#events
-URL:https://tedsmandarin.github.io/en/2026-11/#events
+ ne. Details: https://tedsmandarin.ca/en/2026-11/#events
+URL:https://tedsmandarin.ca/en/2026-11/#events
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
