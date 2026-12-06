@@ -1380,3 +1380,6 @@ main p,main li{max-width:42em}
 
 .gc{min-width:0;overflow-wrap:anywhere}
 @media (max-width:380px){.gc{padding:16px}.a-more{white-space:normal}}
+
+/* home: one plain sentence that says what this site is (Krug: welcome blurb under the tagline) */
+.hero .blurb{max-width:34em;margin:0 0 24px;font-size:18px;line-height:1.7;color:var(--on-navy-1)}
