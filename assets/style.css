@@ -1557,3 +1557,11 @@ details.cl .note{margin:12px 16px 16px}
   #navpanel ul.sub2{margin:0 0 4px 12px;padding:0 0 0 10px;border-left:1px solid var(--line)}
   #navpanel ul.sub2 a{font-size:16px;font-weight:400;padding:8px 10px;color:var(--muted)}
 }
+
+/* phones: lift floating controls above the bottom tab bar and give the footer room to scroll clear of them */
+@media (max-width:768px),(display-mode:standalone) and (max-width:1024px){
+  .fs-ctl{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .top,.bot{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .chat-fab{bottom:calc(144px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:calc(240px + env(safe-area-inset-bottom))}
+}
