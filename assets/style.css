@@ -1636,3 +1636,31 @@ details.cl .note{margin:12px 16px 16px}
 .prog-card .degs{display:flex;flex-direction:column;gap:4px}
 .prog-card .degs span{position:relative;padding-left:16px}
 .prog-card .degs span::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* course checklist tables (modelled on the TWU program checklist PDFs) */
+.ck{margin-top:16px}
+.ck-g{margin:0 0 24px;border:1px solid var(--navy);border-radius:10px;overflow:hidden;background:#fff}
+.ck-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--navy);color:#fff;padding:12px 16px;font:700 18px/1.4 var(--sans)}
+.ck-h em{font-style:normal;font-weight:600;font-size:15px;color:var(--gold-m,#e8c36a);white-space:nowrap}
+.ck-s{background:#e9e6e0;color:var(--navy);font:700 15px/1.5 var(--sans);padding:8px 16px;border-top:1px solid #c9c3b8;border-bottom:1px solid #c9c3b8}
+.ck-t{width:100%;border-collapse:collapse;margin:0}
+.ck-t td{padding:10px 16px;border-bottom:1px solid #ddd8cf;font-size:16px;line-height:1.5;vertical-align:top}
+.ck-t td.c{width:9.5em;white-space:nowrap;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.ck-t tr:last-child td{border-bottom:0}
+.ck-or{display:grid;grid-template-columns:repeat(2,1fr)}
+.ck-or.n3{grid-template-columns:repeat(3,1fr)}
+.ck-alt+.ck-alt{border-left:2px solid var(--navy)}
+.ck-at{padding:8px 16px;font-weight:700;color:var(--navy);background:#f5f1e8;border-bottom:1px solid #ddd8cf}
+.ck-or .ck-t td.c{width:7.2em}
+@media (max-width:860px){
+  .ck-or,.ck-or.n3{grid-template-columns:1fr}
+  .ck-alt+.ck-alt{border-left:0;border-top:2px solid var(--navy);position:relative}
+  .ck-alt+.ck-alt::before{content:attr(data-or);}
+  .ck-t td.c{width:auto;display:block;padding-bottom:0;white-space:normal}
+  .ck-t td{display:block;border-bottom:0;padding:10px 16px}
+  .ck-t tr{display:block;border-bottom:1px solid #ddd8cf}
+  .ck-t tr:last-child{border-bottom:0}
+}
+.ftable th small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
+.ftable td,.ftable tbody th{white-space:nowrap}
+.ftable tbody th{white-space:normal;min-width:11em}
+.ftable thead th{white-space:normal}
