@@ -418,10 +418,10 @@ footer img{height:auto;width:min(420px,100%);margin:0 0 18px -4px}
 footer p{margin:0 0 4px}
 .top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .15s}
 .top.show{opacity:1;pointer-events:auto}
-.top,.bot{background:var(--gold)!important;color:#1b1405!important;font-weight:700;border:2px solid #fff!important;box-shadow:var(--sh-2)!important}
-.bot{position:fixed;right:74px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .15s;z-index:50}
-.bot.show{opacity:1;pointer-events:auto}
-@media print{.bot{display:none!important}}
+.top,button.bot{background:var(--gold)!important;color:#1b1405!important;font-weight:700;border:2px solid #fff!important;box-shadow:var(--sh-2)!important}
+button.bot{position:fixed;right:74px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .15s;z-index:50}
+button.bot.show{opacity:1;pointer-events:auto}
+@media print{button.bot{display:none!important}}
 @media print{.nav,.top,.hero .cta{display:none}.reveal{opacity:1;transform:none}details>*{display:block!important}}
 
 /* ---------- site home / archive ---------- */
@@ -703,7 +703,7 @@ footer .map-p{margin:-2px 0 14px}footer .maplink{color:var(--gold);font-weight:7
 @page{size:A4;margin:12mm}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .issue-bar,.zoomable::after,.copy-btn,.ev-tools .cal,.read-bar,.top,.bot{display:none!important}
+  .issue-bar,.zoomable::after,.copy-btn,.ev-tools .cal,.read-bar,.top,button.bot{display:none!important}
   .scroll-frame{box-shadow:none;transform:none}
   .card,.event,figure,tr,.how-step,.voice,.wish li,blockquote{break-inside:avoid}
   h2,h3,h4{break-after:avoid}
@@ -1114,7 +1114,7 @@ html.dark .event .date{filter:none}
 @media (max-width:1380px){
   #navpanel .give-m{display:block;text-align:center;margin:16px 8px 0;font-size:20px;padding:12px 16px}
   #navpanel{padding-bottom:96px}
-  html.menu-open .fs-ctl,html.menu-open .toc-fab,html.menu-open .top,html.menu-open .bot,html.menu-open .read-bar{display:none!important}
+  html.menu-open .fs-ctl,html.menu-open .toc-fab,html.menu-open .top,html.menu-open button.bot,html.menu-open .read-bar{display:none!important}
 }
 /* TEDS Enters the Church: one connected table */
 .mtab{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
@@ -1283,7 +1283,7 @@ h1,h2,h3,h4{text-wrap:balance}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   .fs-ctl{bottom:calc(76px + env(safe-area-inset-bottom))}
   .top{bottom:calc(76px + env(safe-area-inset-bottom))}
-  .bot{right:74px;bottom:calc(76px + env(safe-area-inset-bottom))}
+  button.bot{right:74px;bottom:calc(76px + env(safe-area-inset-bottom))}
   .toc-fab{bottom:calc(132px + env(safe-area-inset-bottom))}
   .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
   .a2hs:not([hidden]){display:flex;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:89;background:var(--navy);color:#fff;border-radius:14px;padding:12px 8px 12px 16px;box-shadow:var(--sh-3)}
@@ -1336,7 +1336,7 @@ h1,h2,h3,h4{text-wrap:balance}
   .chat-fab{right:12px;bottom:calc(132px + env(safe-area-inset-bottom));padding:4px 16px 4px 4px}
   .toc-fab{bottom:calc(188px + env(safe-area-inset-bottom))}
   .chat-box{right:0;left:0;bottom:0;width:100%;height:min(86vh,calc(100vh - 20px));border-radius:20px 20px 0 0}
-  html.chat-open .bnav,html.chat-open .a2hs,html.chat-open .fs-ctl,html.chat-open .top,html.chat-open .bot,html.chat-open .toc-fab{display:none!important}
+  html.chat-open .bnav,html.chat-open .a2hs,html.chat-open .fs-ctl,html.chat-open .top,html.chat-open button.bot,html.chat-open .toc-fab{display:none!important}
 }
 @media print{.chat-fab,.chat-box{display:none!important}}
 
@@ -1561,7 +1561,7 @@ details.cl .note{margin:12px 16px 16px}
 /* phones: lift floating controls above the bottom tab bar and give the footer room to scroll clear of them */
 @media (max-width:768px),(display-mode:standalone) and (max-width:1024px){
   .fs-ctl{bottom:calc(84px + env(safe-area-inset-bottom))}
-  .top,.bot{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .top,button.bot{bottom:calc(84px + env(safe-area-inset-bottom))}
   .chat-fab{bottom:calc(144px + env(safe-area-inset-bottom))}
   footer{padding-bottom:calc(240px + env(safe-area-inset-bottom))}
 }
