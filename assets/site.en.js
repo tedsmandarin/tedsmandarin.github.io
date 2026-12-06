@@ -213,3 +213,5 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     window.addEventListener('touchstart',function(){clearInterval(t)},{once:true,passive:true});
   });
 })();
+
+;(function(){document.addEventListener('click',function(e){document.querySelectorAll('details.lang-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-dd[open]').forEach(function(d){d.removeAttribute('open')})})})();
