@@ -49,7 +49,7 @@ h1{line-height:1.25}h2{line-height:1.3}
 .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-2);color:#fff}
 .nav .btn{padding:8px 16px;font-size:14px}
 .menu-btn{white-space:nowrap;display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:700 14px var(--sans);color:var(--navy)}
-@media (max-width:1560px){
+@media (max-width:1420px){
   .menu-btn{display:block}
   .nav .btn{display:none}
   .nav ul{position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 24px 16px;margin:0;display:none;box-shadow:var(--sh-3)}
@@ -1061,7 +1061,7 @@ html[lang="en"] .hero.slim#home h1{white-space:nowrap;font-size:clamp(20px,5.4vw
 .nav .logo img{height:22px;width:auto;max-width:none;flex:none}
 .nav ul a{font-size:18px;padding:8px 12px}
 .nav .btn{font-size:16px}
-@media (max-width:1560px){.nav ul a{font-size:16px}}
+@media (max-width:1420px){.nav ul a{font-size:16px}}
 .nav .wrap{gap:16px}
 .nav ul a{font-size:16px;padding:8px 8px}
 .nav .btn{padding:8px 16px}
@@ -1095,7 +1095,7 @@ html[lang="en"] .memo-note>ul.bullets>li+li::before{content:"or"}
 .feature h3 a.feat-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .nav .logo img{height:46px;width:auto}
 .nav .wrap{min-height:64px}
-@media (max-width:1560px){.nav ul a{font-size:20px;padding:12px 12px}.menu-btn{font-size:18px;padding:8px 12px}}
+@media (max-width:1420px){.nav ul a{font-size:20px;padding:12px 12px}.menu-btn{font-size:18px;padding:8px 12px}}
 @media (max-width:640px){
   .nav .logo img{height:38px}
   .menu-btn{font-size:18px;padding:8px 12px}
@@ -1111,7 +1111,7 @@ html[lang="en"] .memo-note>ul.bullets>li+li::before{content:"or"}
 }
 html.dark .event .date{filter:none}
 .give-m{display:none}
-@media (max-width:1560px){
+@media (max-width:1420px){
   #navpanel .give-m{display:block;text-align:center;margin:16px 8px 0;font-size:20px;padding:12px 16px}
   #navpanel{padding-bottom:96px}
   html.menu-open .fs-ctl,html.menu-open .toc-fab,html.menu-open .top,html.menu-open .bot,html.menu-open .read-bar{display:none!important}
@@ -1191,8 +1191,8 @@ html[lang="en"] .hero.slim#home .slogan{text-align:center;justify-content:center
   html[lang="en"] .hero.slim#home h1 small{font-size:clamp(16px,1.5vw,20px)}
 }
 h2.faq-cat[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
-/* 861-1560px: nav collapses into the menu, so keep a Give entry inside the panel */
-@media (min-width:861px) and (max-width:1560px){
+/* 861-1420px: nav collapses into the menu, so keep a Give entry inside the panel */
+@media (min-width:861px) and (max-width:1420px){
   #navpanel .give-m{display:block;text-align:center;margin:16px 24px 4px;font-size:18px;padding:12px 16px}
 }
 /* English home h1: TEDS on one line, "Mandarin Theology Program" on its own line on phones */
@@ -1461,7 +1461,7 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
 .nav ul.sub{display:none;position:absolute;left:0;top:100%;min-width:200px;flex-direction:column;gap:0;background:#fff;box-shadow:var(--sh-3);border-radius:8px;padding:8px;margin:0;z-index:30}
 .nav li.has-sub:hover>ul.sub,.nav li.has-sub:focus-within>ul.sub{display:flex}
 .nav ul.sub a{padding:12px;white-space:nowrap}
-@media (max-width:1560px){
+@media (max-width:1420px){
   .nav ul.sub{display:flex;position:static;box-shadow:none;background:none;padding:0 0 0 16px;min-width:0;border:0}
   .nav li.has-sub:hover>ul.sub{display:flex}
 }
@@ -1541,8 +1541,8 @@ details.cl .note{margin:12px 16px 16px}
 @media (max-width:640px){.fp li b{min-width:0;flex-basis:100%}}
 .fc em{white-space:nowrap}
 
-/* nav: larger type on wide screens (menu button below 1560px) */
-@media (min-width:1561px){.nav ul a{font-size:20px;padding:8px 10px}}
+/* nav: larger type on wide screens (menu button below 1420px) */
+@media (min-width:1421px){.nav ul a{font-size:19px;padding:8px 9px}}
 .fp h4{margin:24px 0 4px;font:700 17px/1.5 var(--sans);letter-spacing:.06em;color:var(--gold-dd)}
 .poem .en{font-size:24px;line-height:1.9}
 .poem .zh{font-size:24px}
@@ -1550,7 +1550,7 @@ details.cl .note{margin:12px 16px 16px}
 .poem.single{max-width:720px}
 @media (max-width:480px){.poem .en,.poem .zh{font-size:21px}}
 .poem .en{font-style:normal;font-family:var(--serif)}
-@media (max-width:1560px){
+@media (max-width:1420px){
   .nav li.has-sub>a{font-weight:700}
   #navpanel ul.sub{margin:0 0 8px 14px;padding:0 0 0 12px;border-left:3px solid var(--gold-m)}
   #navpanel ul.sub>li>a{font-size:18px;padding:10px 12px;color:var(--navy)}
@@ -1565,3 +1565,29 @@ details.cl .note{margin:12px 16px 16px}
   .chat-fab{bottom:calc(144px + env(safe-area-inset-bottom))}
   footer{padding-bottom:calc(240px + env(safe-area-inset-bottom))}
 }
+
+/* 861-1420px: the bar collapses into the menu button; the panel must work there too */
+@media (min-width:861px) and (max-width:1420px){
+  #navpanel{display:none;position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 24px 16px;box-shadow:var(--sh-3);max-height:calc(100vh - var(--nav-h));overflow-y:auto;margin:0}
+  #navpanel.open{display:flex}
+  #navpanel .grp-issue{display:block}
+  #navpanel .grp-t{display:block;font:700 14px var(--sans);letter-spacing:.1em;color:var(--gold-d);margin:16px 8px 4px}
+  #navpanel .grp-site:only-child .grp-t{display:none}
+  #navpanel ul,#navpanel ul.open{position:static;display:flex;flex-direction:column;box-shadow:none;padding:0;border:0;background:none;margin:0}
+  .grp-issue ul{display:grid!important;grid-template-columns:1fr 1fr;gap:0 12px}
+  .grp-site{border-top:1px solid var(--line);margin-top:12px}
+  #navpanel ul a{padding:12px 8px;font-size:18px}
+  .only-m{display:block}
+}
+
+/* language: one compact "語言" control that opens a small menu */
+.lang-sw.lang-dd{position:relative;display:block;margin:0 0 0 auto;background:none;border-radius:0;flex:none}
+.lang-dd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font:700 16px/1.2 var(--sans);color:var(--navy);background:#fff;white-space:nowrap}
+.lang-dd summary::-webkit-details-marker{display:none}
+.lang-dd summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.lang-dd[open] summary::after{transform:rotate(-135deg)}
+.lang-dd summary:hover{background:var(--paper-2)}
+.lang-dd .lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:70;min-width:160px;display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:var(--sh-3);padding:6px}
+.lang-dd .lang-menu a{display:block;min-width:0;min-height:0;padding:12px 14px;border-radius:8px;font:600 17px/1.3 var(--sans);color:var(--navy);text-decoration:none;background:none}
+.lang-dd .lang-menu a:hover{background:var(--gold-wash)}
+.lang-dd .lang-menu a[aria-current]{background:var(--navy);color:#fff}
