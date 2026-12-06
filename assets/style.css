@@ -1098,7 +1098,7 @@ html[lang="en"] .memo-note>ul.bullets>li+li::before{content:"or"}
 @media (max-width:640px){
   .nav .logo img{height:38px}
   .menu-btn{font-size:18px;padding:8px 12px}
-  .lang-sw a{font-size:16px;padding:0 8px}
+  .lang-sw a{font-size:16px;padding:0 4px;min-width:40px}
 }
 @media (max-width:640px){.hero + .block,.hero + section.block,.hero.slim + .block{padding-top:48px}.hero + .block .sec-head,.hero + section .sec-head{margin-top:0}}
 @media (max-width:640px){
@@ -1364,3 +1364,5 @@ h1,h2,h3,h4{text-wrap:balance}
 /* line length: Chinese reads best at about 40 characters per line, so paragraphs and list items never run the full width */
 main p,main li{max-width:42em}
 .howto h3{font-size:20px}
+
+@media (max-width:640px){.nav .wrap{gap:8px}.lang-sw{margin-right:0}.lang-sw a{min-width:40px;padding:0 4px;font-size:16px}}
