@@ -1388,3 +1388,7 @@ main p,main li{max-width:42em}
 .hero ul.blurb{list-style:none;padding:0;max-width:34em;margin:0 0 24px;font-size:18px;line-height:1.6;color:var(--on-navy-1)}.hero ul.blurb li{position:relative;margin:0 0 8px;padding-left:28px}.hero ul.blurb li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
 
 @media (max-width:768px){.hero ul.blurb{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}}
+
+main p,main li,main td,main dd{overflow-wrap:anywhere}
+.hero ul.blurb{width:fit-content;max-width:100%;text-align:left}
+.hero ul.blurb li{text-align:left}
