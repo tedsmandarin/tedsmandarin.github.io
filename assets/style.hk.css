@@ -1402,3 +1402,66 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
   .issue-bar ul a{padding:8px 12px}
   section{scroll-margin-top:calc(var(--nav-h) + 96px)}
 }
+
+/* ---------- programs section ---------- */
+.pg{max-width:860px}
+.pg-lead{font-size:20px;line-height:1.7;color:var(--ink);margin:0 0 32px}
+.pg-sec{margin:48px 0 0}
+.pg h2{font-size:30px;margin:0 0 16px}
+.pg h3{font-size:20px;margin:32px 0 12px;color:var(--navy)}
+.pg h4{font-size:16px;margin:16px 0 8px;color:var(--gold-d)}
+.pg ul:not(.cr):not(.why):not(.team):not(.jump){padding-left:24px;margin:0 0 16px}
+.pg li{margin:0 0 8px}
+.pg .note{font-size:14px;color:var(--muted);margin:16px 0 0}
+.prog-choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 16px}
+.prog-card{display:block;text-decoration:none;color:var(--ink);padding:24px;transition:transform .15s,box-shadow .15s}
+.prog-card:hover,.prog-card:focus-visible{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.prog-card h2{font-size:24px;margin:0 0 8px;color:var(--navy)}
+.prog-card .meta{font-weight:700;color:var(--gold-d);margin:0 0 8px}
+.prog-card .more{display:inline-block;margin-top:8px;font-weight:700;color:var(--navy)}
+.card.prog{padding:32px;margin:0 0 32px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.card.prog h2{margin:0}
+.card.prog .en{font:700 16px var(--sans);letter-spacing:.05em;color:var(--gold-d);margin:4px 0 16px}
+.card.prog .for{font-size:18px;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:0 0 8px}
+.facts div{background:var(--paper-2);border-radius:var(--r);padding:16px}
+.facts dt{font:700 14px var(--sans);letter-spacing:.05em;color:var(--gold-d)}
+.facts dd{margin:4px 0 0;font:700 24px/1.3 var(--serif);color:var(--navy)}
+.cr,.why{list-style:none;padding:0;margin:0 0 16px}
+.cr li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.cr li:last-child{border-bottom:0}
+.cr li b{white-space:nowrap;color:var(--navy)}
+.why li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.why li:last-child{border-bottom:0}
+.why li b{color:var(--navy)}
+.areas{margin:0 0 16px}
+.areas div{padding:12px 0;border-bottom:1px solid var(--line)}
+.areas div:last-child{border-bottom:0}
+.areas dt{font-weight:700;color:var(--navy);margin:0 0 4px}
+.areas dd{margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.jump a{display:inline-block;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none}
+.jump a:hover,.jump a:focus-visible{border-color:var(--gold)}
+.fee{border-collapse:collapse;margin:0 0 16px;width:100%;max-width:520px}
+.fee caption{text-align:left;font-weight:700;color:var(--navy);padding:0 0 8px}
+.fee th,.fee td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left}
+.fee td{text-align:right;font-weight:700;white-space:nowrap}
+.team{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.team li{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh-1);margin:0}
+.team b{display:block;color:var(--navy)}
+.team span,.team em{display:block;font-size:16px;color:var(--muted);font-style:normal}
+.steps-n{counter-reset:s;list-style:none;padding:0;margin:0 0 24px}
+.steps-n li{counter-increment:s;position:relative;padding:0 0 16px 48px;margin:0}
+.steps-n li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:700 16px/32px var(--sans);text-align:center}
+.pg .actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+@media (max-width:640px){.card.prog{padding:24px 16px}.why li{grid-template-columns:1fr;gap:4px}.cr li{flex-direction:column;gap:4px}.pg h2{font-size:24px}.pg-lead{font-size:18px}}
+
+/* nav dropdown: desktop shows on hover/focus; in the menu panel the sub-items are always listed */
+.nav li.has-sub{position:relative}
+.nav ul.sub{display:none;position:absolute;left:0;top:100%;min-width:200px;flex-direction:column;gap:0;background:#fff;box-shadow:var(--sh-3);border-radius:8px;padding:8px;margin:0;z-index:30}
+.nav li.has-sub:hover>ul.sub,.nav li.has-sub:focus-within>ul.sub{display:flex}
+.nav ul.sub a{padding:12px;white-space:nowrap}
+@media (max-width:1180px){
+  .nav ul.sub{display:flex;position:static;box-shadow:none;background:none;padding:0 0 0 16px;min-width:0;border:0}
+  .nav li.has-sub:hover>ul.sub{display:flex}
+}
