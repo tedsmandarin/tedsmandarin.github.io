@@ -1394,3 +1394,11 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
 .hero ul.blurb li{text-align:left}
 
 @media (min-width:769px){.hero ul.blurb{max-width:none}}
+
+/* issue section bar: never clip or hide items; wrap to a second row instead of scrolling sideways */
+@media (min-width:861px){
+  .issue-bar .wrap{height:auto;min-height:46px;padding:4px 0;flex-wrap:wrap;align-items:center}
+  .issue-bar ul,.nav .issue-bar ul{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;flex:1;overflow:visible;padding:0;margin:0;background:none;border:0;box-shadow:none}
+  .issue-bar ul a{padding:8px 12px}
+  section{scroll-margin-top:calc(var(--nav-h) + 96px)}
+}
