@@ -1,5 +1,5 @@
 /* Website assistant widget: answers only from this site (see /chatbot). Loaded only when site.json has "chat_api".
-   Nothing is stored: the conversation lives in memory until the page is closed. */
+   Nothing is sent to be stored: the conversation is kept only in this browser tab (sessionStorage) so it survives page changes, and is gone when the tab is closed. */
 (function () {
   var cfg = window.TEDS_CHAT;
   if (!cfg || !cfg.api) return;
@@ -8,19 +8,22 @@
   var T = {
     zh: { fab: "三一神学小助手", title: "三一神学小助手", close: "关闭", ph: "输入问题，例如：学杂费是多少？", send: "发送", think: "正在查找网站内容…", src: "来源：",
           note: "AI 回答，仅供参考，请以官方网站为准。只回答本网站及西三一大学官网上与中文部、三一神学院有关的内容。请勿输入个人资料。", hi: "你好，我是三一神学小助手。我可以回答本网站和西三一大学官网上与中文部有关的内容，比如课程、招生、学杂费、宿舍、奖助学金、休学和毕业。",
-          pv: "隐私", pvt: "本助手不保存对话，也不收集个人资料。您输入的问题会发送到 Cloudflare 的 AI 服务生成回答，请勿输入个人资料。", pvl: "完整隐私说明", copy: "© 2026 三一神学院中文部。版权所有。",
-          err: "暂时无法回答，请稍后再试，或发邮件到 mandarin.teds@twu.ca。", ex: ["学杂费是多少？", "怎样申请入学？", "可以全线上修读吗？", "怎么申请学生宿舍？"] },
+          pv: "隐私", pvt: "本助手不保存对话，也不收集个人资料。您输入的问题会发送到 Cloudflare 的 AI 服务生成回答，请勿输入个人资料。对话只暂存在您自己浏览器的这个标签页里，关闭标签页即清除。", pvl: "完整隐私说明", copy: "© 2026 三一神学院中文部。版权所有。",
+          err: "暂时无法回答，请稍后再试，或发邮件到 mandarin.teds@twu.ca。", neterr: "暂时连不上小助手服务（在部分网络环境，例如中国大陆，可能无法使用）。您可以先看常见问答，或发邮件到 mandarin.teds@twu.ca。", faq: "常见问答", ex: ["学杂费是多少？", "怎样申请入学？", "可以全线上修读吗？", "怎么申请学生宿舍？"] },
     hk: { fab: "三一神学小助手", title: "三一神学小助手", close: "關閉", ph: "輸入問題，例如：學雜費是多少？", send: "發送", think: "正在查找網站內容…", src: "來源：",
           note: "AI 回答，僅供參考，請以官方網站為準。只回答本網站及西三一大學官網上與中文部、三一神學院有關的內容。請勿輸入個人資料。", hi: "你好，我是三一神学小助手。我可以回答本網站和西三一大學官網上與中文部有關的內容，例如課程、招生、學雜費、宿舍、獎助學金、休學和畢業。",
-          pv: "隱私", pvt: "本助手不儲存對話，也不收集個人資料。您輸入的問題會傳送到 Cloudflare 的 AI 服務生成回答，請勿輸入個人資料。", pvl: "完整隱私說明", copy: "© 2026 三一神學院中文部。版權所有。",
-          err: "暫時無法回答，請稍後再試，或電郵到 mandarin.teds@twu.ca。", ex: ["學雜費是多少？", "怎樣申請入學？", "可以全線上修讀嗎？", "怎麼申請學生宿舍？"] },
+          pv: "隱私", pvt: "本助手不儲存對話，也不收集個人資料。您輸入的問題會傳送到 Cloudflare 的 AI 服務生成回答，請勿輸入個人資料。對話只暫存在您自己瀏覽器的這個分頁裡，關閉分頁即清除。", pvl: "完整隱私說明", copy: "© 2026 三一神學院中文部。版權所有。",
+          err: "暫時無法回答，請稍後再試，或電郵到 mandarin.teds@twu.ca。", neterr: "暫時連不上小助手服務（在部分網絡環境，例如中國大陸，可能無法使用）。您可以先看常見問答，或電郵到 mandarin.teds@twu.ca。", faq: "常見問答", ex: ["學雜費是多少？", "怎樣申請入學？", "可以全線上修讀嗎？", "怎麼申請學生宿舍？"] },
     en: { fab: "TEDS AI Assistant", title: "TEDS AI Assistant", close: "Close", ph: "Type a question, e.g. How much is tuition?", send: "Send", think: "Looking through the website…", src: "Sources: ",
           note: "AI answers are for reference only; please confirm on the official website. It only answers from this site and TWU pages about TEDS. Please do not enter personal information.", hi: "Hello, I am the TEDS AI Assistant. I can answer using this website and TWU pages about TEDS: courses, admissions, tuition, housing, scholarships, leave of absence and graduation.",
-          pv: "Privacy", pvt: "This assistant does not store conversations or collect personal data. Your question is sent to Cloudflare's AI service to generate the answer. Please do not enter personal information.", pvl: "Full privacy notice", copy: "© 2026 TEDS Mandarin Theology Program. All rights reserved.",
-          err: "Sorry, I can't answer right now. Please try again later or email mandarin.teds@twu.ca.", ex: ["How much is tuition?", "How do I apply?", "Can I study fully online?", "How do I apply for housing?"] }
+          pv: "Privacy", pvt: "This assistant does not store conversations or collect personal data. Your question is sent to Cloudflare's AI service to generate the answer. Please do not enter personal information. The conversation is kept only in this browser tab and is cleared when you close it.", pvl: "Full privacy notice", copy: "© 2026 TEDS Mandarin Theology Program. All rights reserved.",
+          err: "Sorry, I can't answer right now. Please try again later or email mandarin.teds@twu.ca.", neterr: "Can't reach the assistant service right now (it may be unavailable on some networks, for example in mainland China). Please read the FAQ or email mandarin.teds@twu.ca.", faq: "FAQ", ex: ["How much is tuition?", "How do I apply?", "Can I study fully online?", "How do I apply for housing?"] }
   }[lang];
 
-  var hist = [], busy = false, open = false;
+  var KEY = "teds-chat-v1", saved = { log: [], hist: [], open: false };
+  try { var _s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (_s && _s.log) saved = _s; } catch (e) {}
+  function persist() { try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  var hist = saved.hist || [], busy = false, open = false;
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
 
   var ico = ((document.currentScript && document.currentScript.src) || "").replace(/chat\.js.*$/, "icon-192.png");
@@ -52,7 +55,7 @@
     }
     parent.appendChild(document.createTextNode(text.slice(last)));
   }
-  function add(role, text, sources) {
+  function add(role, text, sources, nosave) {
     var m = el("div", "chat-m " + role);
     text.split("\n").forEach(function (line, i) { if (i) m.appendChild(document.createElement("br")); linkify(m, line.replace(/\*\*/g, "")); });
     if (sources && sources.length) {
@@ -60,31 +63,40 @@
       sources.forEach(function (o, i) { var a = el("a", "", (o.title || "").split(" · ").pop().replace(/\s*\((policy|TWU faculty profile)\)\s*$/, "").slice(0, 44) || "link"); a.href = o.url; if (i) s.appendChild(document.createTextNode(" · ")); s.appendChild(a); });
       m.appendChild(s);
     }
+    if (!nosave && role.indexOf("wait") < 0) {
+      saved.log.push({ r: role, t: text, s: (sources || []).map(function (o) { return { title: o.title, url: o.url }; }) });
+      if (saved.log.length > 40) saved.log = saved.log.slice(-40); persist();
+    }
     log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
   }
   function ask(q) {
     q = (q || "").trim(); if (!q || busy) return;
     busy = true; chips.hidden = true; add("user", q); inp.value = "";
-    hist.push({ role: "user", content: q }); if (hist.length > 6) hist = hist.slice(-6);
+    hist.push({ role: "user", content: q }); if (hist.length > 6) hist = hist.slice(-6); saved.hist = hist; persist();
     var wait = add("bot wait", T.think);
-    fetch(cfg.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: lang, messages: hist }) })
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    fetch(cfg.api, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lang: lang, messages: hist }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         wait.remove();
         var a = j.answer || T.err; add("bot", a, j.sources);
-        hist.push({ role: "assistant", content: a.slice(0, 500) });
+        hist.push({ role: "assistant", content: a.slice(0, 500) }); saved.hist = hist; persist();
       })
-      .catch(function () { wait.remove(); add("bot", T.err); })
-      .then(function () { busy = false; inp.focus(); });
+      .catch(function () { wait.remove(); var m = add("bot", T.neterr); var f = el("a", "", T.faq); f.href = faqUrl; f.style.display = "block"; m.appendChild(f); })
+      .then(function () { clearTimeout(tm); busy = false; if (!isTouch) inp.focus(); });
   }
-  add("bot", T.hi);
+  var isTouch = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
+  var faqUrl = (document.currentScript && document.currentScript.src || "").replace(/assets\/chat\.js.*$/, "") + (lang === "en" ? "en/" : lang === "hk" ? "hk/" : "") + "about/#cat1";
+  add("bot", T.hi, null, true);
+  saved.log.forEach(function (o) { add(o.r, o.t, o.s, true); });
+  if (saved.log.length) chips.hidden = true;
   T.ex.forEach(function (q) { var c = el("button", "", q); c.type = "button"; c.addEventListener("click", function () { ask(q); }); chips.appendChild(c); });
-  function toggle(v) { open = v; box.hidden = !v; fab.hidden = v; document.documentElement.classList.toggle("chat-open", v); if (v) setTimeout(function () { inp.focus(); }, 50); else fab.focus(); }
+  function toggle(v, quiet) { open = v; saved.open = v; persist(); box.hidden = !v; fab.hidden = v; document.documentElement.classList.toggle("chat-open", v); if (v) { if (!quiet && !isTouch) setTimeout(function () { inp.focus(); }, 50); } else if (!quiet) fab.focus(); }
   fab.addEventListener("click", function () { toggle(true); });
   x.addEventListener("click", function () { toggle(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) toggle(false); });
   form.addEventListener("submit", function (e) { e.preventDefault(); ask(inp.value); });
   // allow other buttons on the page to open the assistant: <a href="#ask">
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href="#ask"]'); if (a) { e.preventDefault(); toggle(true); } });
-  if (location.hash === "#ask") toggle(true);
+  if (location.hash === "#ask") toggle(true); else if (saved.open) toggle(true, true);
 })();
