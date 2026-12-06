@@ -723,7 +723,7 @@ html.dark .stat,html.dark .btn-navy,html.dark .btn-gold,html.dark .event .date,h
 .lang-sw a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:99px;font:700 14px/1.2 var(--sans);color:var(--navy);text-decoration:none;white-space:nowrap}
 .lang-sw a[aria-current]{background:var(--navy);color:#fff}
 .lang-sw a:not([aria-current]):hover{background:rgba(19,38,74,.12)}
-@media (max-width:640px){.lang-sw{margin-right:8px}.lang-sw a{padding:0 4px;font-size:14px}}
+@media (max-width:640px){.lang-sw{margin-right:0}.lang-sw a{min-width:40px;padding:0 4px;font-size:14px}.nav .wrap{gap:8px}}
 html[lang="en"]{--serif:"Source Serif 4","Noto Serif SC",Georgia,"Times New Roman",serif;--sans:"Inter","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[lang="en"] body{line-height:1.7}
 html[lang="en"] .letter{font-size:18px;line-height:1.85}
