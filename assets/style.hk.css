@@ -1488,8 +1488,12 @@ details.cl h4 span{font-weight:400;font-size:16px;color:var(--muted);margin-left
 details.cl ul{list-style:none;margin:0;padding:0 16px 8px}
 details.cl li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6}
 details.cl li code{flex:none;font:400 14px/1.8 var(--sans);color:var(--muted);text-align:right}
-details.cl li.sub{display:block;border:0;padding:12px 0 2px;font-weight:700;color:var(--navy-3)}
+details.cl li.sub{display:block;border:0;padding:16px 0 2px 12px;font:600 15px/1.5 var(--sans);color:var(--muted);letter-spacing:.02em}
+details.cl li.trk{display:block;border:0;margin:20px -16px 4px;padding:10px 16px;background:var(--gold-wash);border-left:4px solid var(--gold-m);font:700 18px/1.4 var(--sans);color:var(--navy)}
 details.cl li.or{display:block;border:0;padding:4px 0;text-align:center;color:var(--muted);font-size:14px}
 details.cl .note{margin:12px 16px 16px}
 @media (max-width:480px){details.cl li{flex-direction:column;gap:0}details.cl li code{text-align:left}}
 .gap{margin-left:.25em}
+.team span.gap{display:inline;margin-left:.25em}
+.team b a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold-m);text-underline-offset:4px}
+.team b a:hover{color:var(--navy-3)}
