@@ -1392,3 +1392,5 @@ main p,main li{max-width:42em}
 main p,main li,main td,main dd{overflow-wrap:anywhere}
 .hero ul.blurb{width:fit-content;max-width:100%;text-align:left}
 .hero ul.blurb li{text-align:left}
+
+@media (min-width:769px){.hero ul.blurb{max-width:none}}
