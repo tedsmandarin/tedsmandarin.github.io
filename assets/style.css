@@ -1549,3 +1549,11 @@ details.cl .note{margin:12px 16px 16px}
 .poem h3{font-size:22px}
 .poem.single{max-width:720px}
 @media (max-width:480px){.poem .en,.poem .zh{font-size:21px}}
+.poem .en{font-style:normal;font-family:var(--serif)}
+@media (max-width:1560px){
+  .nav li.has-sub>a{font-weight:700}
+  .nav ul.sub{margin:0 0 8px 14px;padding:0 0 0 12px;border-left:3px solid var(--gold-m)}
+  .nav ul.sub>li>a{font-size:18px;padding:10px 12px;color:var(--navy)}
+  .nav ul.sub2{margin:0 0 4px 12px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+  .nav ul.sub2 a{font-size:16px;font-weight:400;padding:8px 10px;color:var(--muted)}
+}
