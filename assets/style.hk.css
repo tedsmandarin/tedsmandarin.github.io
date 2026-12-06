@@ -1611,3 +1611,4 @@ details.cl .note{margin:12px 16px 16px}
 /* placeholder keeps the academic title on the same row across cards; not needed when cards stack */
 @media (max-width:640px){.fc em.nil{display:none}}
 .nw{white-space:nowrap}
+@media (min-width:1381px){html[lang=en] .nav .wrap{width:min(1280px,100% - 40px);gap:16px}html[lang=en] .nav ul a{padding:8px 9px}}
