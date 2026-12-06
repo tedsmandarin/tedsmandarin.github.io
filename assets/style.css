@@ -1467,3 +1467,4 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
 }
 
 .facts dd{font-size:20px}
+.fee{min-width:0}
