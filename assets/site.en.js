@@ -204,13 +204,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var id=a.getAttribute('href').slice(1);if(!id)return;
     var el=document.getElementById(decodeURIComponent(id));if(!el)return;
     e.preventDefault();
-    [].forEach.call(document.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager'});
+    var pend=[].filter.call(document.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager';return !i.complete});
     function go(){el.scrollIntoView({block:'start',behavior:'instant'})}
-    go();
-    try{history.pushState(null,'','#'+id)}catch(_){}
-    var n=0,t=setInterval(function(){go();if(++n>8)clearInterval(t)},250);
-    window.addEventListener('wheel',function(){clearInterval(t)},{once:true,passive:true});
-    window.addEventListener('touchstart',function(){clearInterval(t)},{once:true,passive:true});
+    /* wait (max 1.2 s) until the images above have loaded so the page height is final, then jump once: no repeated re-jumps = no flicker */
+    var done=false;function fin(){if(done)return;done=true;go();try{history.pushState(null,'','#'+id)}catch(_){}setTimeout(function(){var y=el.getBoundingClientRect().top;if(Math.abs(y)>4)go()},350)}
+    if(!pend.length)fin();else{var left=pend.length;pend.forEach(function(i){var d=function(){if(--left<=0)fin()};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true})});setTimeout(fin,1200)}
   });
 })();
 
