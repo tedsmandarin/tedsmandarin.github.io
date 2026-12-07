@@ -246,3 +246,34 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* Chinese typesetting: avoid a last line of 1-3 characters by narrowing the paragraph a little (re-run on resize) */
+(function () {
+  var CJK = /[㐀-鿿]/;
+  function lastLineShort(el, n) {
+    var t = el.lastChild;
+    if (!t || t.nodeType !== 3 || t.length < n + 2) return false;
+    var r = document.createRange(), a, b;
+    r.setStart(t, t.length - 1); r.setEnd(t, t.length); a = r.getClientRects()[0];
+    r.setStart(t, t.length - n); r.setEnd(t, t.length - n + 1); b = r.getClientRects()[0];
+    return !!(a && b && a.top - b.top > 6);
+  }
+  function fix() {
+    var els = document.querySelectorAll("main p, main li, main blockquote");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.style.paddingRight) el.style.paddingRight = "";
+      if (!CJK.test(el.textContent) || el.querySelector("p,li,ul,ol,table,blockquote") || el.offsetHeight < 40) continue;
+      if (!lastLineShort(el, 4)) continue;
+      for (var k = 1; k <= 4; k++) {
+        el.style.paddingRight = k + "em";
+        if (!lastLineShort(el, 4)) break;
+        if (k === 4) el.style.paddingRight = "";
+      }
+    }
+  }
+  var tm;
+  function run() { clearTimeout(tm); tm = setTimeout(fix, 120); }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { fix(); });
+  window.addEventListener("load", run);
+  window.addEventListener("resize", run);
+})();
