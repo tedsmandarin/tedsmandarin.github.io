@@ -1741,3 +1741,5 @@ details.cl .note{margin:12px 16px 16px}
 }
 .dl-btns{display:flex;gap:10px;flex-wrap:wrap}
 @media (min-width:641px){.card.faq.dl .dl-btns{flex-wrap:nowrap}}
+
+@media (min-width:1024px){html.toc-pinned .issue-bar{display:none}}
