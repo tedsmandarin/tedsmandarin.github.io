@@ -23,7 +23,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--navy-3);text-underline-offset:3px}
 a:hover{color:var(--navy)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
-h1,h2,h3,h4{font-family:var(--serif);line-height:1.35;margin:0;color:var(--navy);font-weight:700}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.35;margin:0;color:var(--navy);font-weight:700;text-wrap:balance}
 p{margin:0 0 1em}
 em{font-style:italic}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
