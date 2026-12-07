@@ -215,3 +215,30 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 })();
 
 ;(function(){document.addEventListener('click',function(e){document.querySelectorAll('details.lang-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-dd[open]').forEach(function(d){d.removeAttribute('open')})})})();
+
+;(function(){
+  /* desktop outline: a left-edge "本页目录" panel listing this page's sections (h2); pinned open on very wide screens */
+  var mq=window.matchMedia('(min-width:1024px)');
+  function init(){
+    if(!mq.matches||document.querySelector('.pg-toc'))return;
+    var main=document.querySelector('main');if(!main)return;
+    var hs=[].slice.call(main.querySelectorAll('h2')).filter(function(h){return h.offsetParent&&h.textContent.trim()&&!h.closest('.crumbs,.toc-sheet,.foot-grid,footer')});
+    if(hs.length<3)return;
+    var n=0;hs.forEach(function(h){if(!h.id){var s=h.closest('section[id],div[id]');h.id=s&&s.id?s.id+'-h':'sec-'+(++n)}});
+    var label='On this page';
+    var btn=document.createElement('button');btn.type='button';btn.className='pg-toc-tab';btn.textContent=label;btn.setAttribute('aria-expanded','false');
+    var nav=document.createElement('nav');nav.className='pg-toc';nav.setAttribute('aria-label',label);
+    nav.innerHTML='<b>'+label+'</b><ul>'+hs.map(function(h){return '<li><a href="#'+h.id+'">'+h.textContent.trim().replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
+    document.body.appendChild(btn);document.body.appendChild(nav);
+    var wide=function(){return window.innerWidth>=1560};
+    function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('toc-pinned',o&&wide())}
+    btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
+    nav.addEventListener('click',function(e){if(e.target.closest('a')&&!wide())set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!wide())set(false)});
+    set(wide());
+    var links=[].slice.call(nav.querySelectorAll('a'));
+    function spy(){var y=window.scrollY+120,cur=0;hs.forEach(function(h,i){if(h.getBoundingClientRect().top+window.scrollY<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+    window.addEventListener('scroll',spy,{passive:true});spy();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
