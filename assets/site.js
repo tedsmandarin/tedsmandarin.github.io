@@ -230,12 +230,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var nav=document.createElement('nav');nav.className='pg-toc';nav.setAttribute('aria-label',label);
     nav.innerHTML='<b>'+label+'</b><ul>'+hs.map(function(h){return '<li><a href="#'+h.id+'">'+h.textContent.trim().replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
     document.body.appendChild(btn);document.body.appendChild(nav);
-    var wide=function(){return window.innerWidth>=1560};
-    function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('toc-pinned',o&&wide())}
+    var KEY='teds-toc-closed';
+    function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('toc-pinned',o);try{localStorage.setItem(KEY,o?'':'1')}catch(e){}}
     btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
-    nav.addEventListener('click',function(e){if(e.target.closest('a')&&!wide())set(false)});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!wide())set(false)});
-    set(wide());
+    var closed=false;try{closed=localStorage.getItem(KEY)==='1'}catch(e){}
+    set(!closed);
     var links=[].slice.call(nav.querySelectorAll('a'));
     function spy(){var y=window.scrollY+120,cur=0;hs.forEach(function(h,i){if(h.getBoundingClientRect().top+window.scrollY<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
     window.addEventListener('scroll',spy,{passive:true});spy();
