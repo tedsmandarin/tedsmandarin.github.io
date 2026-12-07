@@ -1695,3 +1695,19 @@ details.cl .note{margin:12px 16px 16px}
 .ftable-wrap{overflow-x:auto}
 .faq .ftable thead th{white-space:nowrap}
 .faq .ftable th,.faq .ftable td{white-space:nowrap}
+
+/* desktop density: smaller type and tighter cards on wide screens (student feedback: too little content per screen) */
+@media (min-width:1024px){
+  body{font-size:16px;line-height:1.7}
+  html[lang="en"] body{line-height:1.6}
+  .card{padding:18px 26px}
+  .grid{gap:16px}
+  .faq h3{font-size:19px;line-height:1.45;margin-bottom:6px}
+  .faq p,.faq li{font-size:16px;line-height:1.7}
+  .faq ul{margin:6px 0}
+  .faq li{margin-bottom:.15em}
+  .faq-cat{font-size:clamp(22px,2.2vw,28px);margin:32px 0 6px;padding:12px 20px}
+  .card.dl h3{font-size:18px}
+  .card.dl p,.card.dl li,.card.dl .meta{font-size:15px;line-height:1.6}
+  .prose{font-size:16.5px}
+}
