@@ -220,7 +220,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   /* desktop outline: a left-edge "本页目录" panel listing this page's sections (h2); pinned open on very wide screens */
   var mq=window.matchMedia('(min-width:1024px)');
   function init(){
-    if(!mq.matches||document.querySelector('.pg-toc'))return;
+    if(!mq.matches||document.querySelector('.pg-toc,.issue-bar'))return;
     var main=document.querySelector('main');if(!main)return;
     var hs=[].slice.call(main.querySelectorAll('h2')).filter(function(h){return h.offsetParent&&h.textContent.trim()&&!h.closest('.crumbs,.toc-sheet,.foot-grid,footer')});
     if(hs.length<3)return;
