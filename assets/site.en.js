@@ -227,13 +227,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     }else{
       var n=0;[].slice.call(main.querySelectorAll('h2')).filter(function(h){return h.offsetParent&&h.textContent.trim()&&!h.closest('.crumbs,.toc-sheet,.foot-grid,footer')}).forEach(function(h){
         if(!h.id){var s=h.closest('section[id],div[id]');h.id=s&&s.id?s.id+'-h':'sec-'+(++n)}
-        items.push({id:h.id,text:h.textContent.trim(),el:h});
+        var lk=h.closest('a[href]');items.push({id:h.id,text:h.textContent.trim(),el:h,href:lk?lk.getAttribute('href'):''});
       });
     }
     if(items.length<3)return;
     var btn=document.createElement('button');btn.type='button';btn.className='pg-toc-tab';btn.textContent=label;btn.setAttribute('aria-expanded','false');
     var nav=document.createElement('nav');nav.className='pg-toc';nav.setAttribute('aria-label',label);
-    nav.innerHTML='<b>'+label+'</b><ul>'+items.map(function(x){return '<li><a href="#'+x.id+'">'+x.text.replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
+    nav.innerHTML='<b>'+label+'</b><ul>'+items.map(function(x){return '<li><a href="'+(x.href||'#'+x.id)+'">'+x.text.replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
     document.body.appendChild(btn);document.body.appendChild(nav);
     var KEY='teds-toc-closed';
     function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('toc-pinned',o);try{localStorage.setItem(KEY,o?'':'1')}catch(e){}}
