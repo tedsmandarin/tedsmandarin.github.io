@@ -1777,5 +1777,7 @@ main p,main li,main dd,main td,main th,main blockquote,main figcaption{text-wrap
 .fa li.has-ph{grid-template-columns:72px minmax(0,1.3fr) minmax(0,1fr);align-items:center}
 .fa-ph{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px var(--gold-l,#e8d9ad)}
 @media (max-width:640px){.fa li.has-ph{grid-template-columns:72px 1fr;gap:6px 16px}.fa li.has-ph .fa-course{grid-column:1 / -1}}
-.fa:has(.has-ph) li:not(.has-ph) .fa-who{padding-left:104px}@media (max-width:640px){.fa:has(.has-ph) li:not(.has-ph) .fa-who{padding-left:88px}}
+.fa:has(.has-ph) li{grid-template-columns:72px minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.fa:has(.has-ph) li:not(.has-ph) .fa-who{grid-column:2}
+@media (max-width:640px){.fa:has(.has-ph) li{grid-template-columns:72px 1fr;gap:6px 16px}.fa:has(.has-ph) li .fa-course{grid-column:1 / -1}}
 .fc .fc-ph{position:absolute;right:16px;top:18px;width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold-m)}
