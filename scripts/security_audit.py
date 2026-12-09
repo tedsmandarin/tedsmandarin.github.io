@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Automated static security analysis & vulnerability regression test suite
-(Andrew Hoffman, Web Application Security, Ch. 20 & Ch. 22–27).
+"""Automated static security analysis, secret scanning & vulnerability regression suite.
+
+Grounded in:
+- Andrew Hoffman, Web Application Security (O'Reilly, 2020), Ch. 20 & Ch. 22–27
+- Tanya Janca, Alice and Bob Learn Secure Coding (Wiley, 2025), Part I Checklist, Ch. 2, Ch. 6 & Part III
 
 Exit code 0 on 100% pass; non-zero if any security invariant regresses."""
 
@@ -36,7 +39,7 @@ def resolve_local(html_file: str, url: str):
     return cand if os.path.isfile(cand) else None
 
 
-# 1–6. HTML Security Audit (CSP, SRI verification, zero inline JS/handlers, HTTPS, noopener noreferrer)
+# Gates 1–6. HTML Security Audit (Zero inline JS/handlers, Strict CSP + Trusted Types, SRI, HTTPS, noopener)
 SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/')
 tag_re = re.compile(
     r'<(script\b[^>]*\bsrc=|link\b[^>]*\brel=["\']stylesheet["\'][^>]*\bhref=)["\']([^"\']+)["\']([^>]*)>',
@@ -55,23 +58,27 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
     # Gate 1: Zero non-JSON-LD inline scripts
     for m in re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script>', txt, re.I):
         if 'application/ld+json' not in m.group(1) and m.group(2).strip():
-            fail(f"[Inline JS] {f}: non-JSON-LD inline <script> found")
+            fail(f"[Gate 1 Inline JS] {f}: non-JSON-LD inline <script> found")
 
     # Gate 2: Zero inline event handlers
     if re.search(r'\son[a-z]+\s*=\s*["\']', txt, re.I):
-        fail(f"[Inline Handler] {f}: inline on*= handler found")
+        fail(f"[Gate 2 Inline Handler] {f}: inline on*= handler found")
 
-    # Gate 3: Strict CSP (script-src 'self', no unsafe-inline / unsafe-eval) + Referrer-Policy
+    # Gate 3: Strict CSP (script-src 'self', zero unsafe-inline/eval, W3C Trusted Types) + Referrer-Policy
     m_csp = re.search(r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"', txt, re.I)
     if not m_csp:
-        fail(f"[CSP] {f}: missing Content-Security-Policy meta tag")
+        fail(f"[Gate 3 CSP] {f}: missing Content-Security-Policy meta tag")
     else:
         csp = m_csp.group(1)
         m_ss = re.search(r"script-src\s+([^;]+)", csp)
         if not m_ss or "'self'" not in m_ss.group(1) or 'unsafe-inline' in m_ss.group(1) or 'unsafe-eval' in m_ss.group(1):
-            fail(f"[CSP] {f}: weak script-src directive: {csp}")
+            fail(f"[Gate 3 CSP] {f}: weak script-src directive: {csp}")
+        if "require-trusted-types-for 'script'" not in csp:
+            fail(f"[Gate 3 Trusted Types] {f}: missing require-trusted-types-for 'script'")
+        if "trusted-types teds-sw" not in csp:
+            fail(f"[Gate 3 Trusted Types] {f}: missing restricted trusted-types policy list")
     if 'name="referrer"' not in txt.lower():
-        fail(f"[Referrer] {f}: missing referrer policy meta tag")
+        fail(f"[Gate 3 Referrer] {f}: missing referrer policy meta tag")
 
     # Gate 4: 100% SHA-384 Subresource Integrity hash verification against actual files on disk
     for m in tag_re.finditer(txt):
@@ -83,9 +90,9 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
             sri_cache[local] = sha384_sri(local)
         m_int = re.search(r'\bintegrity=["\']([^"\']+)["\']', tail, re.I)
         if not m_int:
-            fail(f"[SRI] {f}: missing integrity attribute for {url}")
+            fail(f"[Gate 4 SRI] {f}: missing integrity attribute for {url}")
         elif m_int.group(1) != sri_cache[local]:
-            fail(f"[SRI] {f}: stale/mismatched SHA-384 for {url} (run scripts/update_sri.py)")
+            fail(f"[Gate 4 SRI] {f}: stale/mismatched SHA-384 for {url} (run scripts/update_sri.py)")
         else:
             verified_sri += 1
 
@@ -93,18 +100,19 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
     for m in re.finditer(r'http://[^\s"\'<>)]+', txt):
         u = m.group(0)
         if not any(ok in u for ok in ('schema.org', 'w3.org', 'localhost', '127.0.0.1')):
-            fail(f"[HTTPS] {f}: insecure http:// URL: {u}")
+            fail(f"[Gate 5 HTTPS] {f}: insecure http:// URL: {u}")
 
     # Gate 6: All target=_blank links have rel="noopener noreferrer"
     for m in re.finditer(r'<a\b[^>]*target=["\']_blank["\'][^>]*>', txt, re.I):
         tag = m.group(0).lower()
         if 'noopener' not in tag or 'noreferrer' not in tag:
-            fail(f"[Tabnabbing] {f}: target=_blank missing noopener noreferrer: {m.group(0)[:80]}")
+            fail(f"[Gate 6 Tabnabbing] {f}: target=_blank missing noopener noreferrer: {m.group(0)[:80]}")
 
-# Gate 7: Zero dangerous JS sinks & dynamic new RegExp() (XSS + ReDoS defense)
+# Gate 7 & Gate 12: Zero dangerous JS sinks, zero innerHTML/outerHTML/insertAdjacentHTML, & strict mode (Janca Ch. 6)
 js_files = sorted(glob.glob('assets/*.js')) + ['sw.js']
 for jsf in js_files:
     s = open(jsf, encoding='utf-8').read()
+    # Gate 7: Eval/Function/document.write/dynamic RegExp
     for pat, name in [
         (r'\beval\s*\(', 'eval()'),
         (r'\bnew\s+Function\s*\(', 'new Function()'),
@@ -112,23 +120,36 @@ for jsf in js_files:
         (r'\bnew\s+RegExp\s*\(', 'dynamic new RegExp()'),
     ]:
         if re.search(pat, s):
-            fail(f"[Dangerous Sink] {jsf}: forbidden {name} found")
+            fail(f"[Gate 7 Dangerous Sink] {jsf}: forbidden {name} found")
+
+    # Gate 12a: Zero HTML-parsing DOM sinks (enables W3C Trusted Types without HTML policies)
+    for pat, name in [
+        (r'\binnerHTML\b', 'innerHTML'),
+        (r'\bouterHTML\b', 'outerHTML'),
+        (r'\binsertAdjacentHTML\b', 'insertAdjacentHTML'),
+    ]:
+        if re.search(pat, s):
+            fail(f"[Gate 12 DOM Sink] {jsf}: forbidden {name} found (use createElement/textContent)")
+
+    # Gate 12b: Strict mode enforced in every JS file (Janca Ch. 6 p. 145)
+    if not re.search(r"""['"]use strict['"]\s*;""", s[:500]):
+        fail(f"[Gate 12 Strict Mode] {jsf}: missing 'use strict'; directive near top of file")
+
     # JS syntax validation via node --check
     res = subprocess.run(['node', '--check', jsf], capture_output=True, text=True)
     if res.returncode != 0:
-        fail(f"[JS Syntax] {jsf}: {res.stderr.strip()}")
+        fail(f"[Gate 7 JS Syntax] {jsf}: {res.stderr.strip()}")
 
 # Gate 8: CSS parity & brace balance
 css_zh = open('assets/style.css', encoding='utf-8').read()
 css_hk = open('assets/style.hk.css', encoding='utf-8').read()
 if css_zh != css_hk:
-    fail("[CSS Parity] assets/style.css and assets/style.hk.css differ!")
+    fail("[Gate 8 CSS Parity] assets/style.css and assets/style.hk.css differ!")
 if css_zh.count('{') != css_zh.count('}'):
-    fail("[CSS Syntax] unbalanced braces in assets/style.css")
+    fail("[Gate 8 CSS Syntax] unbalanced braces in assets/style.css")
 
-# Gate 9: Vulnerability Regression Tests (Node.js)
-# 9a: chat.js safeUrl() DOM XSS allow-list regression test
-node_test = r'''
+# Gate 9: Vulnerability Regression Tests — chat.js safeUrl() DOM XSS allow-list
+node_test_xss = r'''
 const fs = require("fs");
 const chat = fs.readFileSync("assets/chat.js", "utf8");
 const m = chat.match(/function safeUrl\(u\) \{[\s\S]*?\n  \}/);
@@ -145,21 +166,65 @@ for (const u of bad) {
 for (const u of ["https://tedsmandarin.ca/programs/", "https://www.twu.ca/apply-twu", "/programs/degree/#thm"]) {
   if (!safeUrl(u)) throw new Error("safeUrl falsely blocked valid URL " + u);
 }
-console.log("Regression test OK: chat.js safeUrl() blocked 8 XSS payloads & allowed 3 valid URLs.");
 '''
-res = subprocess.run(['node', '-e', node_test], capture_output=True, text=True)
+res = subprocess.run(['node', '-e', node_test_xss], capture_output=True, text=True)
 if res.returncode != 0:
-    fail(f"[Regression Test] {res.stderr.strip() or res.stdout.strip()}")
+    fail(f"[Gate 9 XSS Regression] {res.stderr.strip() or res.stdout.strip()}")
 
 # Gate 10: GitHub Actions least-privilege permissions & commit-SHA pinned actions (Hoffman Ch. 27)
 for wf in sorted(glob.glob('.github/workflows/*.yml') + glob.glob('.github/workflows/*.yaml')):
     s = open(wf, encoding='utf-8').read()
     if 'permissions:' not in s:
-        fail(f"[CI Least Privilege] {wf}: missing explicit permissions block")
+        fail(f"[Gate 10 CI Least Privilege] {wf}: missing explicit permissions block")
     for m in re.finditer(r'uses:\s*([^\s#]+)', s):
         ref = m.group(1)
         if not re.search(r'@[0-9a-f]{40}$', ref):
-            fail(f"[CI Supply Chain] {wf}: action not pinned to 40-char Git SHA: {ref}")
+            fail(f"[Gate 10 CI Supply Chain] {wf}: action not pinned to 40-char Git SHA: {ref}")
+
+# Gate 11: Automated Secret Scanner across all tracked text files (Janca Part I #21 & Ch. 11)
+SECRET_PATTERNS = [
+    (re.compile(r'-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----'), 'Private Key material'),
+    (re.compile(r'\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36}\b'), 'GitHub classic token'),
+    (re.compile(r'\bgithub_pat_[A-Za-z0-9_]{40,}\b'), 'GitHub fine-grained PAT'),
+    (re.compile(r'\bAKIA[0-9A-Z]{16}\b'), 'AWS Access Key ID'),
+    (re.compile(r'\bxox[baprs]-[0-9A-Za-z-]{10,}\b'), 'Slack token'),
+    (re.compile(r'\bsk-(?:ant|proj)-[A-Za-z0-9_-]{20,}\b'), 'AI provider secret key'),
+    (re.compile(r'\bsk_live_[0-9a-zA-Z]{24,}\b'), 'Stripe live secret key'),
+    (re.compile(r'\bAIza[0-9A-Za-z_-]{35}\b'), 'Google API key'),
+]
+TEXT_EXTS = ('.html', '.js', '.css', '.json', '.yml', '.yaml', '.py', '.md', '.txt', '.xml', '.svg')
+scanned_secret_files = 0
+for root_dir, dirs, files in os.walk('.'):
+    dirs[:] = [d for d in dirs if d != '.git']
+    for fn in sorted(files):
+        rel = os.path.normpath(os.path.join(root_dir, fn))
+        if rel == 'scripts/security_audit.py' or not rel.endswith(TEXT_EXTS):
+            continue
+        scanned_secret_files += 1
+        try:
+            content = open(rel, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        for rx, label in SECRET_PATTERNS:
+            if rx.search(content):
+                fail(f"[Gate 11 Secret Scan] {rel}: potential {label} detected!")
+
+# Gate 13: Prototype-Safe Lookup Regression Test — contact.js FIX map (Janca Ch. 6 p. 147)
+node_test_proto = r'''
+const fs = require("fs");
+const contact = fs.readFileSync("assets/contact.js", "utf8");
+const m = contact.match(/var FIX = Object\.assign\(Object\.create\(null\), \{[\s\S]*?\}\);/);
+if (!m) throw new Error("contact.js FIX must use null-prototype Object.create(null)");
+const FIX = new Function(m[0] + "; return FIX;")();
+if (Object.getPrototypeOf(FIX) !== null) throw new Error("FIX prototype is not null");
+for (const badDom of ["toString", "constructor", "__proto__", "valueOf", "hasOwnProperty"]) {
+  if (FIX[badDom] !== undefined) throw new Error("Prototype leak on FIX[" + badDom + "]");
+}
+if (FIX["gmial.com"] !== "gmail.com") throw new Error("FIX typo mapping broken");
+'''
+res = subprocess.run(['node', '-e', node_test_proto], capture_output=True, text=True)
+if res.returncode != 0:
+    fail(f"[Gate 13 Prototype Safety] {res.stderr.strip() or res.stdout.strip()}")
 
 if errors:
     print(f"SECURITY AUDIT FAILED ({len(errors)} issue(s)):")
@@ -168,6 +233,8 @@ if errors:
     sys.exit(1)
 
 print(
-    f"SECURITY AUDIT PASSED: {checked_html} HTML pages, {verified_sri} SHA-384 SRI hashes, "
-    f"{len(js_files)} JS files, CSS parity, XSS regression tests, and CI supply-chain checks all 100% green!"
+    f"SECURITY AUDIT PASSED (13/13 gates): {checked_html} HTML pages (CSP + W3C Trusted Types), "
+    f"{verified_sri} SHA-384 SRI hashes, {len(js_files)} strict-mode zero-innerHTML JS files, "
+    f"{scanned_secret_files} files secret-scanned, XSS & prototype-safety regression tests, "
+    f"and SHA-pinned CI checks all 100% green!"
 )
