@@ -1353,7 +1353,6 @@ h1,h2,h3,h4{text-wrap:balance}
 @media (max-width:860px){.foot-legal .legal-grid{grid-template-columns:1fr;gap:24px}}
 
 /* line length: Chinese reads best at about 40 characters per line, so paragraphs and list items never run the full width */
-main p,main li{max-width:42em}
 .howto h3{font-size:20px}
 
 @media (max-width:640px){.nav .wrap{gap:8px}.lang-sw{margin-right:0}.lang-sw a{min-width:40px;padding:0 4px;font-size:16px}}
@@ -1379,7 +1378,6 @@ main p,main li{max-width:42em}
 
 @media (max-width:768px){.hero ul.blurb{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}}
 
-main p,main li,main td,main dd{overflow-wrap:anywhere}
 .hero ul.blurb{width:fit-content;max-width:100%;text-align:left}
 .hero ul.blurb li{text-align:left}
 
@@ -3140,4 +3138,116 @@ html.at-foot .fs-ctl {
   background: var(--paper-2);
   border-bottom: 1px solid var(--line);
   max-width: none !important;
+}
+
+/* ==========================================================================
+   UNIFIED LINE MEASURE, BOOK-GRADE CJK JUSTIFICATION & CONSISTENT WRAPPING
+   Eliminates jagged line endings, inconsistent right margins & mid-word splits
+   ========================================================================== */
+
+/* 1. Never arbitrarily break words mid-token; reserve anywhere for explicit URLs/emails */
+main p, main li, main td, main dd, main blockquote, main figcaption {
+  max-width: none;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-wrap: normal;
+}
+main a[href^="http"],
+main a[href^="mailto"],
+.maplink {
+  overflow-wrap: anywhere;
+}
+
+/* 2. Remove artificial narrow inner caps inside wide cards so all lines align flush to card margins */
+.notice:has(.pin):not(.past) p,
+.feature p,
+.hero.slim#home ul.blurb,
+.card p,
+.card li,
+.faq p,
+.faq li,
+.mission-about p,
+.m-card p,
+.foot-legal .legal-col p,
+.foot-legal .foot-priv {
+  max-width: none !important;
+}
+
+/* 3. Control reading measure consistently at the container level (not per-paragraph!) */
+.pg {
+  max-width: 880px;
+}
+.wrap:has(> .pg) > .sec-head {
+  max-width: 880px;
+}
+.prose,
+.letter {
+  max-width: 42rem;
+}
+
+/* 4. Chinese (ZH / HK): Book-grade crisp left+right justification & natural heading flow */
+html:not([lang="en"]) h1,
+html:not([lang="en"]) h2,
+html:not([lang="en"]) h3,
+html:not([lang="en"]) h4,
+html:not([lang="en"]) .faq h3 {
+  text-wrap: normal;
+  word-break: normal;
+  line-break: strict;
+}
+html:not([lang="en"]) .prose p,
+html:not([lang="en"]) .letter p,
+html:not([lang="en"]) .notice p,
+html:not([lang="en"]) .feature p,
+html:not([lang="en"]) .faq p,
+html:not([lang="en"]) .faq li,
+html:not([lang="en"]) .mission-about p,
+html:not([lang="en"]) .m-card p,
+html:not([lang="en"]) .pg-lead,
+html:not([lang="en"]) .card.subscribe .meta,
+html:not([lang="en"]) .card.prog > p:not(.en):not(.actions),
+html:not([lang="en"]) .card.prog > ul li,
+html:not([lang="en"]) .foot-priv,
+html:not([lang="en"]) .foot-last {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  text-align-last: left;
+  text-wrap: normal;
+  line-break: strict;
+  hanging-punctuation: allow-end;
+}
+
+/* Keep short single-line UI metadata, titles, hero bullets, and buttons cleanly left-aligned */
+html:not([lang="en"]) .hero.slim#home ul.blurb li,
+html:not([lang="en"]) .feature li,
+html:not([lang="en"]) .path span,
+html:not([lang="en"]) .soon li a {
+  text-align: left;
+  text-wrap: normal;
+}
+
+/* 5. English: Crisp flush-left with clean hyphenation and balanced display headings */
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3 {
+  text-wrap: balance;
+}
+html[lang="en"] main p,
+html[lang="en"] main li {
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Hide redundant mobile bottom-right TOC FAB on desktop when left outline is pinned */
+@media (min-width: 1024px) {
+  html.toc-pinned .toc-fab {
+    display: none !important;
+  }
+}
+
+/* Uniform crisp card heading scale so 3-column notice headings align on clean single lines */
+#notices .notice:not(:has(.pin)) h3 {
+  font-size: 1.0625rem;
+  line-height: 1.42;
 }
