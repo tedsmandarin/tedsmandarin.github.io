@@ -3648,3 +3648,75 @@ footer h2,
     line-height: 1.48;
   }
 }
+
+/* 7. Specialty pages polish: Poetry, Faculty lists, Downloads, Upcoming strip, Degree facts & Contact */
+.poem h3 {
+  font-size: 1.625rem; /* 26px title > 21px verse (fixes inverted 22px < 24px) */
+  line-height: 1.35;
+}
+.poem .zh,
+.poem .en {
+  font-size: 1.3125rem; /* 21px */
+  line-height: 2.02;
+}
+@media (max-width: 480px) {
+  .poem h3 {
+    font-size: 1.375rem; /* 22px */
+  }
+  .poem .zh,
+  .poem .en {
+    font-size: 1.15625rem; /* 18.5px */
+  }
+}
+
+.fp h4 {
+  font-size: 1.3125rem; /* 21px category > 18px name (fixes inverted 18.5px < 19px) */
+  line-height: 1.4;
+}
+.fp li b {
+  font-size: 1.125rem; /* 18px professor name */
+}
+.fp li > span {
+  font-size: 1rem; /* 16px affiliation */
+}
+
+.soon .d b {
+  font-size: 1.0625rem; /* 17px date badge (was tiny 13px) */
+  line-height: 1.3;
+}
+.soon .d i {
+  font-size: 0.8125rem; /* 13px year */
+}
+
+.card.dl h3 {
+  font-size: 1.21875rem; /* 19.5px */
+  line-height: 1.4;
+}
+.card.dl p,
+.card.dl li,
+.card.dl .meta {
+  font-size: 1rem; /* 16px floor */
+  line-height: 1.68;
+}
+
+.facts dt {
+  font-size: 0.90625rem; /* 14.5px */
+}
+.facts dd {
+  font-size: 1.375rem; /* 22px key stat */
+  line-height: 1.32;
+}
+.ck-h {
+  font-size: 1.1875rem; /* 19px */
+}
+.ck-s {
+  font-size: 0.96875rem; /* 15.5px */
+}
+.ck-or.n3 .ck-t td.c {
+  font-size: 0.875rem; /* 14px course code */
+}
+
+.cf-mails h2 {
+  font-size: 1.375rem; /* 22px clearly above 17.5px email lines */
+  line-height: 1.35;
+}
