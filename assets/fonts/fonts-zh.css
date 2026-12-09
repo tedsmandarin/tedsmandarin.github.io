@@ -4,4 +4,5 @@
 @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:400;font-display:optional;src:url("sans-sc-400.woff2") format("woff2")}
 @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:700;font-display:optional;src:url("sans-sc-700.woff2") format("woff2")}
 @font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:400;font-display:optional;src:url("serif-sc-400.woff2") format("woff2")}
-@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:700;font-display:optional;src:url("serif-sc-700.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:700;font-display:swap;ascent-override:88%;descent-override:22%;line-gap-override:0%;src:url("serif-sc-700.woff2") format("woff2")}
+@font-face{font-family:"LXGW WenKai";font-style:normal;font-weight:400;font-display:swap;ascent-override:88%;descent-override:22%;line-gap-override:0%;src:url("wenkai-sc-400.woff2") format("woff2")}
