@@ -112,7 +112,10 @@
     var name = String(f.name.value || '').slice(0, 80);
     var em = String(f.email.value || '').trim().replace(/[\u3000\s]+/g, '').slice(0, 120);
     var em2 = String(f.email2.value || '').trim().replace(/[\u3000\s]+/g, '').slice(0, 120);
-    var message = String(f.message.value || '').slice(0, 3000);
+    var rawMessage = String(f.message.value || '').slice(0, 2900);
+    var srcVal = String((f.source && f.source.value) || '').trim().slice(0, 80);
+    var srcLabel = lang === 'en' ? 'Source' : lang === 'hk' ? '得知管道' : '得知渠道';
+    var message = srcVal ? (rawMessage + '\n\n[' + srcLabel + ': ' + srcVal + ']').slice(0, 3000) : rawMessage;
     var d = {
       name: name,
       email: em,
@@ -124,7 +127,7 @@
     if (!name.trim()) { fail(f.name, L.badName); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { fail(f.email, L.badEmail); return; }
     if (em.toLowerCase() !== em2.toLowerCase()) { fail(f.email2, L.mis); return; }
-    if (!message.trim()) { fail(f.message, L.badMsg); return; }
+    if (!rawMessage.trim()) { fail(f.message, L.badMsg); return; }
     var at = em.lastIndexOf('@');
     var dom = em.slice(at + 1).toLowerCase();
     if (!skipDym && Object.prototype.hasOwnProperty.call(FIX, dom)) {
