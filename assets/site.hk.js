@@ -483,7 +483,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     '<div class="smodal-box">' +
       '<div class="smodal-head">' +
         '<svg class="smodal-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-        '<input type="search" class="smodal-in" placeholder="' + L.placeholder + '" aria-label="' + L.btnAria + '" autocomplete="off" spellcheck="false">' +
+        '<input type="search" class="smodal-in" maxlength="120" placeholder="' + L.placeholder + '" aria-label="' + L.btnAria + '" autocomplete="off" spellcheck="false">' +
         '<button type="button" class="smodal-x" aria-label="' + L.close + '">✕</button>' +
       '</div>' +
       '<div class="smodal-body" aria-live="polite"></div>' +
@@ -496,38 +496,65 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var closeBtn = dlg.querySelector('.smodal-x');
   var lastFocus = null, activeIdx = -1;
 
-  function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function hi(text, toks){
-    var out = esc(text);
-    toks.forEach(function(tk){
-      if (!tk) return;
-      var re = new RegExp('(' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    });
-    return out;
+  function appendHi(parent, text, toks){
+    var s = String(text || ''), sl = s.toLowerCase();
+    var pos = 0, len = s.length;
+    while (pos < len) {
+      var bestIdx = -1, bestLen = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i];
+        if (!tk) continue;
+        var idx = sl.indexOf(tk, pos);
+        if (idx !== -1 && (bestIdx === -1 || idx < bestIdx || (idx === bestIdx && tk.length > bestLen))) {
+          bestIdx = idx; bestLen = tk.length;
+        }
+      }
+      if (bestIdx === -1) { parent.appendChild(document.createTextNode(s.slice(pos))); break; }
+      if (bestIdx > pos) parent.appendChild(document.createTextNode(s.slice(pos, bestIdx)));
+      var mk = document.createElement('mark');
+      mk.textContent = s.slice(bestIdx, bestIdx + bestLen);
+      parent.appendChild(mk);
+      pos = bestIdx + bestLen;
+    }
   }
   function resolveUrl(u){
-    return new URL(String(u || '').replace(/^\//, ''), ROOT).href;
+    try {
+      var resolved = new URL(String(u || '').replace(/^\//, ''), ROOT);
+      if (resolved.origin === new URL(ROOT).origin) return resolved.href;
+    } catch (e) {}
+    return ROOT;
+  }
+  function setMsg(msg){
+    body.textContent = '';
+    var p = document.createElement('p');
+    p.className = 'smodal-empty';
+    p.textContent = msg;
+    body.appendChild(p);
   }
 
   function renderQuick(){
     activeIdx = -1;
-    body.innerHTML =
-      '<p class="smodal-sec">' + L.quickTitle + '</p>' +
-      '<div class="smodal-chips">' +
-        L.quick.map(function(q){ return '<button type="button" class="smodal-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') +
-      '</div>';
+    body.textContent = '';
+    var sec = document.createElement('p'); sec.className = 'smodal-sec'; sec.textContent = L.quickTitle;
+    var chipsWrap = document.createElement('div'); chipsWrap.className = 'smodal-chips';
+    L.quick.forEach(function(q){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'smodal-chip'; b.setAttribute('data-q', q); b.textContent = q;
+      chipsWrap.appendChild(b);
+    });
+    body.appendChild(sec);
+    body.appendChild(chipsWrap);
   }
 
   function renderResults(q){
-    q = (q || '').trim();
+    q = String(q || '').trim().slice(0, 120);
     if (!q) { renderQuick(); return; }
-    if (!indexData) {
-      body.innerHTML = '<p class="smodal-empty">' + L.loading + '</p>';
-      return;
-    }
+    if (!indexData) { setMsg(L.loading); return; }
     var ql = q.toLowerCase();
-    var toks = ql.split(/\s+/).filter(Boolean);
+    var rawToks = ql.split(/\s+/).filter(Boolean), toks = [];
+    for (var ti = 0; ti < rawToks.length && toks.length < 6; ti++) {
+      if (toks.indexOf(rawToks[ti]) === -1) toks.push(rawToks[ti]);
+    }
     var scored = [];
     for (var i = 0; i < indexData.length; i++) {
       var it = indexData[i];
@@ -561,25 +588,37 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var top = scored.slice(0, 12);
     activeIdx = -1;
     if (!top.length) {
-      body.innerHTML = '<p class="smodal-empty">' + L.empty.replace('{q}', esc(q)) + '</p>';
+      setMsg(L.empty.replace('{q}', q));
       return;
     }
-    body.innerHTML = '<ul class="smodal-list" role="listbox">' + top.map(function(row, idx){
-      var it = row.it, href = resolveUrl(it.u);
-      return '<li role="option"><a class="smodal-item" data-idx="' + idx + '" href="' + esc(href) + '">' +
-        '<span class="sm-row"><b class="sm-t">' + hi(it.t, toks) + '</b><span class="sm-c">' + esc(it.c) + '</span></span>' +
-        (it.d ? '<span class="sm-d">' + hi(it.d, toks) + '</span>' : '') +
-      '</a></li>';
-    }).join('') + '</ul>';
+    body.textContent = '';
+    var ul = document.createElement('ul');
+    ul.className = 'smodal-list';
+    ul.setAttribute('role', 'listbox');
+    top.forEach(function(row, idx){
+      var it = row.it;
+      var li = document.createElement('li'); li.setAttribute('role', 'option');
+      var a = document.createElement('a'); a.className = 'smodal-item'; a.setAttribute('data-idx', String(idx)); a.href = resolveUrl(it.u);
+      var r = document.createElement('span'); r.className = 'sm-row';
+      var b = document.createElement('b'); b.className = 'sm-t'; appendHi(b, it.t, toks);
+      var c = document.createElement('span'); c.className = 'sm-c'; c.textContent = it.c || '';
+      r.appendChild(b); r.appendChild(c); a.appendChild(r);
+      if (it.d) {
+        var d = document.createElement('span'); d.className = 'sm-d'; appendHi(d, it.d, toks);
+        a.appendChild(d);
+      }
+      li.appendChild(a); ul.appendChild(li);
+    });
+    body.appendChild(ul);
   }
 
   function loadIndex(){
     if (indexData || loading) return;
     loading = true;
-    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209j')
+    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209k')
       .then(function(r){ return r.json(); })
       .then(function(d){ indexData = d; loading = false; if (!dlg.hidden && inp.value.trim()) renderResults(inp.value); })
-      .catch(function(){ loading = false; body.innerHTML = '<p class="smodal-empty">' + L.err + '</p>'; });
+      .catch(function(){ loading = false; setMsg(L.err); });
   }
 
   function openSearch(){
