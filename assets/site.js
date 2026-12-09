@@ -576,7 +576,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function loadIndex(){
     if (indexData || loading) return;
     loading = true;
-    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209h')
+    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209i')
       .then(function(r){ return r.json(); })
       .then(function(d){ indexData = d; loading = false; if (!dlg.hidden && inp.value.trim()) renderResults(inp.value); })
       .catch(function(){ loading = false; body.innerHTML = '<p class="smodal-empty">' + L.err + '</p>'; });
