@@ -1,5 +1,6 @@
 /* Contact form validation and submission (externalized for strict CSP script-src 'self'). */
 (function () {
+  'use strict';
   var f = document.getElementById('cform');
   if (!f) return;
   var rawLang = (document.documentElement.lang || 'zh').toLowerCase();
@@ -46,7 +47,7 @@
   var api = 'https://chat.tedsmandarin.ca/contact';
   var t0 = Date.now();
   var skipDym = false;
-  var FIX = {
+  var FIX = Object.assign(Object.create(null), {
     'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com',
     'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gnail.com': 'gmail.com', 'gmil.com': 'gmail.com',
     'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmai.com': 'hotmail.com',
@@ -55,10 +56,12 @@
     'qq.con': 'qq.com', 'qq.cn': 'qq.com',
     '163.con': '163.com', '126.con': '126.com',
     'icloud.con': 'icloud.com', 'iclould.com': 'icloud.com', 'sina.con': 'sina.com'
-  };
+  });
 
   function fmt(x, o) {
-    return x.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; });
+    return x.replace(/\{(\w+)\}/g, function (_, k) {
+      return Object.prototype.hasOwnProperty.call(o, k) ? String(o[k]) : '';
+    });
   }
   function clr() {
     [f.name, f.email, f.email2, f.message].forEach(function (el) { el.removeAttribute('aria-invalid'); });
@@ -124,7 +127,7 @@
     if (!message.trim()) { fail(f.message, L.badMsg); return; }
     var at = em.lastIndexOf('@');
     var dom = em.slice(at + 1).toLowerCase();
-    if (!skipDym && FIX[dom]) {
+    if (!skipDym && Object.prototype.hasOwnProperty.call(FIX, dom)) {
       var sg = em.slice(0, at + 1) + FIX[dom];
       m.className = 'cf-msg';
       m.textContent = fmt(L.dym, { s: sg }) + ' ';
