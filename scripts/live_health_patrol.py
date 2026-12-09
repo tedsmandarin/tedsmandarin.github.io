@@ -166,9 +166,10 @@ def check_url(url: str, timeout: int = 24, require_csp: bool = False) -> dict:
                 continue
             break
 
-    # Treat slow datacenter-IP tarpit timeouts on known WAF-heavy hosts (e.g., ats.edu) as soft
+    # Treat slow datacenter-IP tarpit timeouts on known WAF-heavy hosts (e.g., ats.edu, canada.ca) as soft
     host = urllib.parse.urlsplit(url).netloc.lower()
-    if last_code == 0 and "timed out" in last_err.lower() and (host == "ats.edu" or host.endswith(".ats.edu")):
+    tarpit_hosts = ("ats.edu", "canada.ca")
+    if last_code == 0 and "timed out" in last_err.lower() and any(host == d or host.endswith("." + d) for d in tarpit_hosts):
         return {"url": url, "status": "soft", "code": 0, "detail": f"WAF/datacenter timeout ({last_err})"}
     if is_soft_waf(url, last_code):
         return {"url": url, "status": "soft", "code": last_code, "detail": last_err}
