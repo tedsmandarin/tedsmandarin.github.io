@@ -1,0 +1,57 @@
+name: Weekly Link & Live Health Patrol
+
+on:
+  schedule:
+    # Every Monday at 16:00 UTC (08:00 PST / 09:00 PDT Vancouver time)
+    - cron: "0 16 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-health-patrol
+  cancel-in-progress: true
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Run live site & external link health patrol
+        id: patrol
+        run: |
+          set +e
+          python3 scripts/live_health_patrol.py --report patrol-report.md
+          code=$?
+          set -e
+          cat patrol-report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "exit_code=${code}" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update GitHub Issue if hard broken links are detected
+        if: steps.patrol.outputs.exit_code == '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open --search "[Health Patrol] in:title" --json number --jq '.[0].number // ""')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file patrol-report.md
+          else
+            gh issue create \
+              --title "[Health Patrol] Broken link or live site issue detected" \
+              --body-file patrol-report.md
+          fi
+
+      - name: Auto-close previous Health Patrol Issue when all links recover
+        if: steps.patrol.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open --search "[Health Patrol] in:title" --json number --jq '.[0].number // ""')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Weekly Health Patrol passed with zero hard errors. Automatically closing this alert."
+            gh issue close "$existing"
+          fi
