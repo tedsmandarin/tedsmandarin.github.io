@@ -371,27 +371,43 @@ for short_stub in ('apply/index.html', 'info/index.html', 'forum/index.html'):
         if 'noindex' not in st_txt.lower() or 'rel="canonical"' not in st_txt.lower():
             fail(f"[PR Gate 14 Short URL] {short_stub} missing noindex or canonical")
 
-# Gate 15: Chinese Editorial Typography Guard (zero CJK-ASCII/digit Pangu spaces in ZH/HK; standard “” quotes in ZH)
+# Gate 15: Chinese Editorial Typography Guard (zero CJK-ASCII/digit Pangu spaces across HTML text, cross-tag inline spans, visible attributes, JS UI strings & llms; standard “” quotes in ZH)
 from html.parser import HTMLParser as _HTMLParser
+
+_BLOCK_TAGS = {
+    'p', 'div', 'li', 'td', 'th', 'dt', 'dd', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'br', 'tr', 'section', 'article', 'header', 'footer', 'nav', 'ul', 'ol', 'dl',
+    'summary', 'option', 'button', 'label', 'figcaption', 'blockquote', 'title',
+}
+_CHECKED_ATTRS = {'alt', 'data-label', 'data-copied', 'placeholder', 'aria-label', 'title', 'value'}
 
 class _VisibleTextExtractor(_HTMLParser):
     def __init__(self):
         super().__init__()
         self._skip = 0
         self.chunks = []
+        self.attrs_text = []
     def handle_starttag(self, tag, attrs):
-        if tag in ('script', 'style', 'code', 'address'):
+        if tag in ('script', 'style', 'svg', 'noscript', 'address'):
             self._skip += 1
+        elif tag in _BLOCK_TAGS:
+            self.chunks.append('\n')
+        if not self._skip:
+            for k, v in attrs:
+                if k in _CHECKED_ATTRS and v and 'http://' not in v and 'https://' not in v and '© 2026' not in v:
+                    self.attrs_text.append(f"{k}={v}")
     def handle_endtag(self, tag):
-        if tag in ('script', 'style', 'code', 'address') and self._skip:
+        if tag in ('script', 'style', 'svg', 'noscript', 'address') and self._skip:
             self._skip -= 1
+        elif tag in _BLOCK_TAGS:
+            self.chunks.append('\n')
     def handle_data(self, data):
         if not self._skip:
             self.chunks.append(data)
 
 _pangu_re = re.compile(
-    r'([\u4e00-\u9fff]) (?!(?:https?://|mailto:))([0-9A-Za-z%$])'
-    r'|(?<!https:)(?<!http:)([0-9A-Za-z%$]) ([\u4e00-\u9fff])'
+    r'([\u4e00-\u9fff])[ \t\u00a0]+(?!(?:https?://|mailto:))([0-9A-Za-z%$])'
+    r'|(?<!https:)(?<!http:)([0-9A-Za-z%$])[ \t\u00a0]+([\u4e00-\u9fff])'
     r'|(?<![A-Za-z])[Nn] = \d+'
 )
 _zh_corner_re = re.compile(r'[「」『』]')
@@ -401,16 +417,54 @@ for p in pages:
         continue
     _te = _VisibleTextExtractor()
     _te.feed(open(p, encoding='utf-8').read())
-    _txt = '\n'.join(_te.chunks)
-    _pm = _pangu_re.search(_txt)
-    if _pm:
-        _ctx = _txt[max(0, _pm.start() - 8):min(len(_txt), _pm.end() + 8)].replace('\n', ' ')
-        fail(f"[Typography Gate 15 No Pangu Space] {p}: unexpected CJK/ASCII space near {_ctx!r}")
+    _txt = ''.join(_te.chunks)
+    for _line in _txt.splitlines():
+        if '© 2026' in _line:
+            continue
+        _pm = _pangu_re.search(_line)
+        if _pm:
+            _ctx = _line[max(0, _pm.start() - 8):min(len(_line), _pm.end() + 8)]
+            fail(f"[Typography Gate 15 No Pangu Space] {p}: unexpected CJK/ASCII space near {_ctx!r}")
+            break
+    for _av in _te.attrs_text:
+        _pm = _pangu_re.search(_av)
+        if _pm:
+            _ctx = _av[max(0, _pm.start() - 8):min(len(_av), _pm.end() + 8)]
+            fail(f"[Typography Gate 15 Attr Pangu Space] {p}: unexpected CJK/ASCII space in {_ctx!r}")
+            break
     if not p.startswith('hk/'):
         _cm = _zh_corner_re.search(_txt)
         if _cm:
             _ctx = _txt[max(0, _cm.start() - 8):min(len(_txt), _cm.end() + 8)].replace('\n', ' ')
             fail(f"[Typography Gate 15 ZH Quotes] {p}: use “” instead of 「」 near {_ctx!r}")
+
+# Also enforce zero CJK/ASCII Pangu spaces in non-EN JS UI files and llms*.txt
+for _js in sorted(glob.glob('assets/*.js')):
+    if _js.endswith('.en.js'):
+        continue
+    _jstxt = open(_js, encoding='utf-8').read()
+    for _li, _line in enumerate(_jstxt.splitlines(), 1):
+        if '© 2026' in _line or _line.strip().startswith(('/*', '*', '//')):
+            continue
+        _pm = _pangu_re.search(_line)
+        if _pm:
+            _ctx = _line[max(0, _pm.start() - 8):min(len(_line), _pm.end() + 8)]
+            fail(f"[Typography Gate 15 JS Pangu Space] {_js}:L{_li}: unexpected CJK/ASCII space near {_ctx!r}")
+            break
+        if re.search(r"['\"] [\u4e00-\u9fff]", _line):
+            fail(f"[Typography Gate 15 JS Leading Unit Space] {_js}:L{_li}: leading space before CJK unit in {_line.strip()[:80]!r}")
+            break
+
+for _llms in ('llms.txt', 'llms-full.txt'):
+    if os.path.exists(_llms):
+        for _li, _line in enumerate(open(_llms, encoding='utf-8'), 1):
+            if '© 2026' in _line:
+                continue
+            _pm = _pangu_re.search(_line)
+            if _pm:
+                _ctx = _line[max(0, _pm.start() - 8):min(len(_line), _pm.end() + 8)]
+                fail(f"[Typography Gate 15 LLMS Pangu Space] {_llms}:L{_li}: unexpected CJK/ASCII space near {_ctx!r}")
+                break
 
 if errors:
     print(f"SEO/GEO/AEO/PR AUDIT FAILED ({len(errors)} issue(s)):")

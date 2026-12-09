@@ -28,6 +28,8 @@ def clean_text(raw: str) -> str:
     s = re.sub(r"<[^>]+>", "", s)
     s = html.unescape(s).replace("\xa0", " ")
     s = re.sub(r"[ \t\r\n]+", " ", s).strip()
+    s = re.sub(r"([\u4e00-\u9fff]) (?!(?:https?://|mailto:))([0-9A-Za-z%$])", r"\1\2", s)
+    s = re.sub(r"(?<!https:)(?<!http:)([0-9A-Za-z%$]) ([\u4e00-\u9fff])", r"\1\2", s)
     return s
 
 
@@ -126,7 +128,7 @@ def extract_degree_details() -> tuple[str, str]:
             hdr, rows = parse_table_rows(tables[1])
             dl_items = []
             for r in rows:
-                pairs = [f"{hdr[i]} {r[i]}" for i in range(1, min(len(hdr), len(r)))]
+                pairs = [f"{hdr[i]}{r[i]}" for i in range(1, min(len(hdr), len(r)))]
                 dl_items.append(f"{r[0]}（{'／'.join(pairs)}）")
             if dl_items:
                 fees_lines.append("- **申请截止日期（全年滚动录取）**：" + "；".join(dl_items) + "。")
@@ -237,9 +239,9 @@ def extract_publications_summary() -> str:
             paper_items.extend(clean_text(li) for li in re.findall(r"<li[^>]*>([\s\S]*?)</li>", ol, re.I))
         parts = []
         if books:
-            parts.append(f"专著 {len(books)} 部（{'、'.join(books[:4])}）")
+            parts.append(f"专著{len(books)}部（{'、'.join(books[:4])}）")
         if paper_items:
-            parts.append(f"收录学术论文／书评／文章 {len(paper_items)} 篇（代表作：{paper_items[0]}）")
+            parts.append(f"收录学术论文／书评／文章{len(paper_items)}篇（代表作：{paper_items[0]}）")
         if parts:
             lines.append(f"- **{who}**：{'；'.join(parts)}")
     return "\n".join(lines)

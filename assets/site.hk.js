@@ -415,15 +415,15 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var L = {
     btnText: '搜尋',
     btnAria: '站內搜尋',
-    btnTitle: '站內搜尋（快速鍵 /）',
+    btnTitle: '站內搜尋（快速鍵/）',
     placeholder: '搜尋學位課程、學雜費、師資、常見問題…',
     close: '關閉搜尋',
     quickTitle: '常用搜尋',
     quick: ['道學碩士', '神學碩士', '學雜費', '獎助學金', '三一教師', '招生說明會'],
     loading: '正在載入搜尋索引…',
-    empty: '未找到與「{q}」相關的內容，請嘗試其他關鍵詞（如 MDiv、學雜費、獎助學金）。',
+    empty: '未找到與「{q}」相關的內容，請嘗試其他關鍵詞（如MDiv、學雜費、獎助學金）。',
     err: '搜尋索引暫時無法載入，請稍後重試。',
-    hint: '按 ↑ ↓ 選擇，Enter 跳轉，Esc 關閉'
+    hint: '按↑↓選擇，Enter跳轉，Esc關閉'
   };
   var nav = document.getElementById('navlist');
 

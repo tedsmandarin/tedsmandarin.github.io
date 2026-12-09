@@ -8,49 +8,49 @@
 
   var DATA = {
     zh: {
-      step1: '1. 选择您感兴趣的课程方向',
-      step2: '2. 选择学生身份',
-      step3: '3. 试算修读门数（每门通常 3 学分）',
+      step1: '1.选择您感兴趣的课程方向',
+      step2: '2.选择学生身份',
+      step3: '3.试算修读门数（每门通常3学分）',
       resOpts: [
         { id: 'intl', label: '国际学生（含全线上海外修读）' },
-        { id: 'ca', label: '加拿大永居 / 公民' }
+        { id: 'ca', label: '加拿大永居／公民' }
       ],
       courseOpts: [1, 2, 3],
-      courseUnit: ' 门课',
+      courseUnit: '门课',
       tracks: [
         {
-          id: 'mdiv', short: '道学硕士 MDiv', sub: '全职牧养・宣教・教牧领袖',
+          id: 'mdiv', short: '道学硕士（MDiv）', sub: '全职牧养・宣教・教牧领袖',
           name: '道学硕士（MDiv）', href: 'degree/#mdiv',
           credits: 82, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS 认证', '全普通话授课・无需雅思/托福', '全线上或温哥华面授'],
-          pace: '全时间或部分时间 · 最高年限 8 年',
-          req: '本科学历（GPA ≥ 2.5）；无本科学历但具丰富事奉经验者亦可咨询特别申请。',
+          badges: ['ATS认证', '全普通话授课・无需雅思/托福', '全线上或温哥华面授'],
+          pace: '全时间或部分时间·最高年限8年',
+          req: '本科学历（GPA≥2.5）；无本科学历但具丰富事奉经验者亦可咨询特别申请。',
           cta: '查看道学硕士课程表 →'
         },
         {
-          id: 'macs', short: '文学硕士 MACS', sub: '平信徒装备・职场事奉・神学基础',
+          id: 'macs', short: '文学硕士（MACS）', sub: '平信徒装备・职场事奉・神学基础',
           name: '基督教研究文学硕士（MACS）', href: 'degree/#macs',
           credits: 49, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS 认证', '全普通话授课・无需雅思/托福', '全线上或温哥华面授', '3 个专修方向'],
-          pace: '全时间或部分时间 · 最高年限 5 年',
-          req: '本科学历（GPA ≥ 2.5）；无本科学历但具丰富事奉经验者亦可咨询特别申请。',
+          badges: ['ATS认证', '全普通话授课・无需雅思/托福', '全线上或温哥华面授', '3个专修方向'],
+          pace: '全时间或部分时间·最高年限5年',
+          req: '本科学历（GPA≥2.5）；无本科学历但具丰富事奉经验者亦可咨询特别申请。',
           cta: '查看文学硕士课程表 →'
         },
         {
-          id: 'thm', short: '神学硕士 ThM', sub: '学术深造・博士预备・神学研究',
+          id: 'thm', short: '神学硕士（ThM）', sub: '学术深造・博士预备・神学研究',
           name: '神学硕士（ThM）', href: 'degree/#thm',
           credits: 24, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['加拿大首个全中文 ThM', 'ATS 认证', '全中文撰写论文・无需雅思/托福', '全线上或温哥华面授'],
-          pace: '全时间或部分时间 · 最高年限 5 年',
-          req: '道学硕士（MDiv）或神学相关硕士学位（学分未达 72 学分需补修）及三封推荐信；无需雅思/托福。',
+          badges: ['加拿大首个全中文ThM', 'ATS认证', '全中文撰写论文・无需雅思/托福', '全线上或温哥华面授'],
+          pace: '全时间或部分时间·最高年限5年',
+          req: '道学硕士（MDiv）或神学相关硕士学位（学分未达72学分需补修）及三封推荐信；无需雅思/托福。',
           cta: '查看神学硕士课程表 →'
         },
         {
-          id: 'cantonese', short: '粤语圣经证书', sub: '粤语授课・5 门课系统读经',
+          id: 'cantonese', short: '粤语圣经证书', sub: '粤语授课・5门课系统读经',
           name: '粤语圣经证书课程', href: 'cantonese/',
           credits: 13, rateCa: 561, rateIntl: 571,
-          badges: ['ATS 认可学分', '可全数转入 MACS / MDiv', '全线上或温哥华面授', '与香港播道神学院合办'],
-          pace: '部分时间 · 预计约一年半完成（5 门课共 13 学分）',
+          badges: ['ATS认可学分', '可全数转入MACS／MDiv', '全线上或温哥华面授', '与香港播道神学院合办'],
+          pace: '部分时间·预计约一年半完成（5门课共13学分）',
           req: '具研究生修读预备之基督徒；全年接受申请。',
           cta: '查看粤语证书详情 →'
         },
@@ -59,7 +59,7 @@
           name: '非学位：单科修读（修学分）', href: 'non-degree/',
           credits: 3, rateCa: 561, rateIntl: 571, fixed: null, multi: true,
           badges: ['正式研究生学分', '日后录取可申请转学分', '全线上或温哥华面授', '滚动录取'],
-          pace: '按学期灵活选课（每门通常 3 学分）',
+          pace: '按学期灵活选课（每门通常3学分）',
           req: '本科学历、成绩单与牧者推荐信；无须提交英文成绩。',
           cta: '查看非学位修读细则 →'
         },
@@ -68,7 +68,7 @@
           name: '非学位：随班旁听', href: 'non-degree/',
           credits: 3, rateCa: 322, rateIntl: 335, fixed: null, multi: true,
           badges: ['无须完成作业', '实时参与课堂讨论', '全线上或温哥华面授', '滚动录取'],
-          pace: '按学期灵活旁听（每门通常 3 学分）',
+          pace: '按学期灵活旁听（每门通常3学分）',
           req: '本科学历、成绩单与牧者推荐信；无须提交英文成绩。',
           cta: '查看旁听申请方式 →'
         }
@@ -76,59 +76,59 @@
       lblCredits: '修读学分',
       lblRate: '每学分参考学杂费',
       lblTotal: '预估总学杂费（加元）',
-      lblPerCourse: '每门 3 学分课程约',
+      lblPerCourse: '每门3学分课程约',
       lblPace: '修读节奏与年限',
       lblReq: '申请资格摘要',
-      creditUnit: ' 学分',
-      fixedNote: '（已扣除课程补助，每学分 CA$518）',
+      creditUnit: '学分',
+      fixedNote: '（已扣除课程补助，每学分CA$518）',
       ctaDl: '下载招生简章与课表',
       ctaAsk: '在线咨询顾问',
       note: '试算依据西三一大学现行公布之参考学杂费率（含杂费）；实际费用可能随学年调整，且学位生可申请多项奖助学金以减轻学费负担，请以西三一大学官网最新公告为准。'
     },
     hk: {
-      step1: '1. 選擇您感興趣的課程方向',
-      step2: '2. 選擇學生身份',
-      step3: '3. 試算修讀門數（每門通常 3 學分）',
+      step1: '1.選擇您感興趣的課程方向',
+      step2: '2.選擇學生身份',
+      step3: '3.試算修讀門數（每門通常3學分）',
       resOpts: [
         { id: 'intl', label: '國際學生（含全線上海外修讀）' },
-        { id: 'ca', label: '加拿大永居 / 公民' }
+        { id: 'ca', label: '加拿大永居／公民' }
       ],
       courseOpts: [1, 2, 3],
-      courseUnit: ' 門課',
+      courseUnit: '門課',
       tracks: [
         {
-          id: 'mdiv', short: '道學碩士 MDiv', sub: '全職牧養・宣教・教牧領袖',
+          id: 'mdiv', short: '道學碩士（MDiv）', sub: '全職牧養・宣教・教牧領袖',
           name: '道學碩士（MDiv）', href: 'degree/#mdiv',
           credits: 82, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS 認證', '全普通話授課・無需雅思/托福', '全線上或溫哥華面授'],
-          pace: '全時間或部分時間 · 最高年限 8 年',
-          req: '本科學歷（GPA ≥ 2.5）；無本科學歷但具豐富事奉經驗者亦可諮詢特別申請。',
+          badges: ['ATS認證', '全普通話授課・無需雅思/托福', '全線上或溫哥華面授'],
+          pace: '全時間或部分時間·最高年限8年',
+          req: '本科學歷（GPA≥2.5）；無本科學歷但具豐富事奉經驗者亦可諮詢特別申請。',
           cta: '查看道學碩士課程表 →'
         },
         {
-          id: 'macs', short: '文學碩士 MACS', sub: '平信徒裝備・職場事奉・神學基礎',
+          id: 'macs', short: '文學碩士（MACS）', sub: '平信徒裝備・職場事奉・神學基礎',
           name: '基督教研究文學碩士（MACS）', href: 'degree/#macs',
           credits: 49, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS 認證', '全普通話授課・無需雅思/托福', '全線上或溫哥華面授', '3 個專修方向'],
-          pace: '全時間或部分時間 · 最高年限 5 年',
-          req: '本科學歷（GPA ≥ 2.5）；無本科學歷但具豐富事奉經驗者亦可諮詢特別申請。',
+          badges: ['ATS認證', '全普通話授課・無需雅思/托福', '全線上或溫哥華面授', '3個專修方向'],
+          pace: '全時間或部分時間·最高年限5年',
+          req: '本科學歷（GPA≥2.5）；無本科學歷但具豐富事奉經驗者亦可諮詢特別申請。',
           cta: '查看文學碩士課程表 →'
         },
         {
-          id: 'thm', short: '神學碩士 ThM', sub: '學術深造・博士預備・神學研究',
+          id: 'thm', short: '神學碩士（ThM）', sub: '學術深造・博士預備・神學研究',
           name: '神學碩士（ThM）', href: 'degree/#thm',
           credits: 24, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['加拿大首個全中文 ThM', 'ATS 認證', '全中文撰寫論文・無需雅思/托福', '全線上或溫哥華面授'],
-          pace: '全時間或部分時間 · 最高年限 5 年',
-          req: '道學碩士（MDiv）或神學相關碩士學位（學分未達 72 學分需補修）及三封推薦信；無需雅思/托福。',
+          badges: ['加拿大首個全中文ThM', 'ATS認證', '全中文撰寫論文・無需雅思/托福', '全線上或溫哥華面授'],
+          pace: '全時間或部分時間·最高年限5年',
+          req: '道學碩士（MDiv）或神學相關碩士學位（學分未達72學分需補修）及三封推薦信；無需雅思/托福。',
           cta: '查看神學碩士課程表 →'
         },
         {
-          id: 'cantonese', short: '粵語聖經證書', sub: '粵語授課・5 門課系統讀經',
+          id: 'cantonese', short: '粵語聖經證書', sub: '粵語授課・5門課系統讀經',
           name: '粵語聖經證書課程', href: 'cantonese/',
           credits: 13, rateCa: 561, rateIntl: 571,
-          badges: ['ATS 認可學分', '可全數轉入 MACS / MDiv', '全線上或溫哥華面授', '與香港播道神學院合辦'],
-          pace: '部分時間 · 預計約一年半完成（5 門課共 13 學分）',
+          badges: ['ATS認可學分', '可全數轉入MACS／MDiv', '全線上或溫哥華面授', '與香港播道神學院合辦'],
+          pace: '部分時間·預計約一年半完成（5門課共13學分）',
           req: '具研究生修讀預備之基督徒；全年接受申請。',
           cta: '查看粵語證書詳情 →'
         },
@@ -137,7 +137,7 @@
           name: '非學位：單科修讀（修學分）', href: 'non-degree/',
           credits: 3, rateCa: 561, rateIntl: 571, fixed: null, multi: true,
           badges: ['正式研究生學分', '日後錄取可申請轉學分', '全線上或溫哥華面授', '滾動錄取'],
-          pace: '按學期靈活選課（每門通常 3 學分）',
+          pace: '按學期靈活選課（每門通常3學分）',
           req: '本科學歷、成績單與牧者推薦信；無須提交英文成績。',
           cta: '查看非學位修讀細則 →'
         },
@@ -146,7 +146,7 @@
           name: '非學位：隨班旁聽', href: 'non-degree/',
           credits: 3, rateCa: 322, rateIntl: 335, fixed: null, multi: true,
           badges: ['無須完成作業', '實時參與課堂討論', '全線上或溫哥華面授', '滾動錄取'],
-          pace: '按學期靈活旁聽（每門通常 3 學分）',
+          pace: '按學期靈活旁聽（每門通常3學分）',
           req: '本科學歷、成績單與牧者推薦信；無須提交英文成績。',
           cta: '查看旁聽申請方式 →'
         }
@@ -154,11 +154,11 @@
       lblCredits: '修讀學分',
       lblRate: '每學分參考學雜費',
       lblTotal: '預估總學雜費（加元）',
-      lblPerCourse: '每門 3 學分課程約',
+      lblPerCourse: '每門3學分課程約',
       lblPace: '修讀節奏與年限',
       lblReq: '申請資格摘要',
-      creditUnit: ' 學分',
-      fixedNote: '（已扣除課程補助，每學分 CA$518）',
+      creditUnit: '學分',
+      fixedNote: '（已扣除課程補助，每學分CA$518）',
       ctaDl: '下載招生簡章與課表',
       ctaAsk: '線上諮詢顧問',
       note: '試算依據西三一大學現行公布之參考學雜費率（含雜費）；實際費用可能隨學年調整，且學位生可申請多項獎助學金以減輕學費負擔，請以西三一大學官網最新公告為準。'
@@ -363,7 +363,7 @@
     if (tr.fixed) {
       s3.appendChild(el('small', 'pf-stat-sub', DATA.fixedNote));
     } else if (!tr.multi) {
-      s3.appendChild(el('small', 'pf-stat-sub', DATA.lblPerCourse + ' ' + fmtCad(rate * 3)));
+      s3.appendChild(el('small', 'pf-stat-sub', DATA.lblPerCourse + (lang === 'en' ? ' ' : '') + fmtCad(rate * 3)));
     }
     stats.appendChild(s1); stats.appendChild(s2); stats.appendChild(s3);
     result.appendChild(stats);
