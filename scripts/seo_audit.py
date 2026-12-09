@@ -157,6 +157,39 @@ robots = open('robots.txt', encoding='utf-8').read()
 if 'Sitemap: https://tedsmandarin.ca/sitemap.xml' not in robots:
     fail("[SEO Gate 10 Robots] robots.txt missing Sitemap directive")
 
+# SEO Gate 11: Southwest Airlines Point-to-Point Internal Link Graph (zero dead-end / zero orphan inner pages in <main>)
+for prefix in ('', 'hk/', 'en/'):
+    lang_pages = [p for p in pages if (p.startswith(prefix) if prefix else not p.startswith(('hk/', 'en/')))]
+    in_g = {p: set() for p in lang_pages}
+    out_g = {p: set() for p in lang_pages}
+    for p in lang_pages:
+        txt = open(p, encoding='utf-8').read()
+        m = re.search(r'<main\b[^>]*>([\s\S]*?)</main>', txt, re.I)
+        if not m:
+            continue
+        for href in re.findall(r'<a\b[^>]*href="([^"]+)"', m.group(1), re.I):
+            if href.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'javascript:')):
+                continue
+            clean = href.split('#', 1)[0].split('?', 1)[0]
+            if not clean:
+                continue
+            t = clean.lstrip('/') if clean.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(p), clean))
+            if os.path.isdir(t):
+                t = os.path.join(t, 'index.html')
+            if t == '.':
+                t = 'index.html'
+            if t in in_g and t != p:
+                out_g[p].add(t)
+                in_g[t].add(p)
+    home = prefix + 'index.html'
+    for p in lang_pages:
+        if p == home:
+            continue
+        if len(in_g[p]) < 1:
+            fail(f"[SEO Gate 11 Link Graph] {p}: 0 contextual inbound links in <main> (orphan)")
+        if len(out_g[p]) < 1:
+            fail(f"[SEO Gate 11 Link Graph] {p}: 0 contextual outbound links in <main> (dead end)")
+
 if errors:
     print(f"SEO AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:
@@ -164,7 +197,7 @@ if errors:
     sys.exit(1)
 
 print(
-    f"SEO AUDIT PASSED (10/10 gates): {len(pages)} unique-title/meta pages, {total_imgs} images with alt & "
+    f"SEO AUDIT PASSED (11/11 gates): {len(pages)} unique-title/meta pages, {total_imgs} images with alt & "
     f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/feed parity, {len(sm_locs)} sitemap URLs, "
-    f"and 0 broken links!"
+    f"0 orphan/dead-end pages, and 0 broken links!"
 )
