@@ -6076,7 +6076,7 @@ html:not([lang="en"]) .rpt-quote {
 }
 html:not([lang="en"]) .hero.slim#home .slogan {
   font-family: var(--kai) !important;
-  font-weight: 600 !important;
+  font-weight: 400 !important;
   letter-spacing: 0.06em;
 }
 html:not([lang="en"]) .letter strong,
