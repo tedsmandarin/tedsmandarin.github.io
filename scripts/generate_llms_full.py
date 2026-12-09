@@ -326,6 +326,9 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 - **官方认证与资质**：
   - 所有学位课程获**美加神学院协会（Association of Theological Schools, ATS）**正式认证（https://www.ats.edu/member-schools/trinity-evangelical-divinity-school-at-trinity-western-university）。
   - 西三一大学为加拿大联邦政府指定教育机构（**DLI 编号：O19347055392**），国际学位生可申请加拿大学习许可（Study Permit）赴大温哥华地区线下修读。
+- **权威知识图谱实体（Wikidata）**：
+  - 三一神学院中文部（TEDS Mandarin Theology Program）：https://www.wikidata.org/wiki/Q142438427
+  - 母校西三一大学（Trinity Western University）：https://www.wikidata.org/wiki/Q6569551
 - **语言与修读模式**：全普通话授课与研讨、中文学术写作，**无须提交雅思（IELTS）／托福（TOEFL）等英文成绩**；所有课程均支持**全线上修读或温哥华面授**。
 
 ---
