@@ -2121,10 +2121,10 @@ table, time, .facts dd, .soon .d, .m-year, .stat {
   color: #ffffff;
   text-align: left !important;
   white-space: normal !important;
-  font-size: clamp(2.15rem, 4vw, 3.45rem) !important;
+  font-size: clamp(2.15rem, 3.7vw, 3.35rem) !important;
   line-height: 1.18 !important;
   letter-spacing: 0.04em !important;
-  margin: 0 0 16px !important;
+  margin: 0 0 18px !important;
 }
 .hero.slim#home h1 br {
   display: none !important;
@@ -2132,9 +2132,9 @@ table, time, .facts dd, .soon .d, .m-year, .stat {
 .hero.slim#home h1 small {
   display: inline-flex !important;
   align-items: center;
-  gap: 10px;
-  font: 600 0.8125rem/1.2 var(--sans) !important;
-  letter-spacing: 0.28em !important;
+  gap: 12px;
+  font: 600 clamp(0.9375rem, 1.15vw, 1.0625rem)/1.25 var(--sans) !important;
+  letter-spacing: 0.22em !important;
   color: var(--gold-m) !important;
   text-transform: uppercase;
   text-align: left !important;
@@ -2143,9 +2143,9 @@ table, time, .facts dd, .soon .d, .m-year, .stat {
 .hero.slim#home h1 small::after {
   content: "";
   display: inline-block;
-  width: 32px;
+  width: 36px;
   height: 1px;
-  background: rgba(215, 171, 84, .55);
+  background: rgba(215, 171, 84, .6);
 }
 html[lang="en"] .hero.slim#home h1 {
   font-size: clamp(1.9rem, 3.3vw, 2.95rem) !important;
@@ -2153,6 +2153,7 @@ html[lang="en"] .hero.slim#home h1 {
   letter-spacing: -0.02em !important;
 }
 html[lang="en"] .hero.slim#home h1 small {
+  font-size: clamp(0.875rem, 1.05vw, 0.96875rem) !important;
   letter-spacing: 0.18em !important;
   margin-bottom: 12px !important;
 }
@@ -2174,14 +2175,15 @@ html[lang="en"] .hero.slim#home h1 .h1-mtp {
 .hero.slim#home .slogan {
   justify-content: flex-start !important;
   text-align: left !important;
-  font: 400 clamp(1.125rem, 1.6vw, 1.35rem)/1.5 var(--serif) !important;
-  color: #eadbb5 !important;
+  font: 500 clamp(1.2rem, 1.8vw, 1.5rem)/1.5 var(--serif) !important;
+  color: #f2e5c4 !important;
   letter-spacing: 0.14em;
   margin: 0 0 22px;
-  padding-left: 14px;
-  border-left: 2px solid var(--gold-m);
+  padding-left: 16px;
+  border-left: 2.5px solid var(--gold-m);
 }
 html[lang="en"] .hero.slim#home .slogan {
+  font-size: clamp(1.15rem, 1.65vw, 1.4rem) !important;
   font-style: italic;
   letter-spacing: 0.02em;
 }
