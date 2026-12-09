@@ -3477,3 +3477,12 @@ footer .foot-copy {
 .course .times {
   margin-top: auto;
 }
+
+/* Ensure .pn-wrap (share/PDF row outside <main>) clears the pinned left TOC on desktop */
+@media (min-width: 1024px) {
+  html.toc-pinned .pn-wrap {
+    width: min(1160px, 100% - 272px);
+    margin-left: calc(224px + (100% - 224px - min(1160px, 100% - 272px)) / 2);
+    margin-right: auto;
+  }
+}
