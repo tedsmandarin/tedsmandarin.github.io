@@ -36,7 +36,7 @@ from zoneinfo import ZoneInfo
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 
-SKIP_PREFIXES = ("google", "tw/", "2026-12/", "hk/2026-12/", "en/2026-12/")
+SKIP_PREFIXES = ("google", "tw/", "2026-12/", "hk/2026-12/", "en/2026-12/", "apply/", "info/", "forum/")
 LIVE_CORE_URLS = [
     "https://tedsmandarin.ca/",
     "https://tedsmandarin.ca/hk/",
