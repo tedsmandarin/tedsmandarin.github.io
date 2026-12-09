@@ -6136,6 +6136,119 @@ html:not([lang="en"]) .rpt-insight strong {
   font-weight: 600;
 }
 
+/* Optical Size Compensation for LXGW WenKai (88.3% optical em-height vs Noto Sans 90.9%)
+   Applies only to Chinese (ZH/HK) WenKai reading layers on screen; rem-based so A/A/A switcher scales cleanly */
+@media screen {
+  /* Card, FAQ, program, notice, timeline & secondary narrative prose: 17.5px */
+  html:not([lang="en"]) .card.faq p:not(.dl-btns):not(.actions):not(.meta),
+  html:not([lang="en"]) .card.prog > p:not(.en):not(.actions),
+  html:not([lang="en"]) .card.prog p.for,
+  html:not([lang="en"]) .prog-card p,
+  html:not([lang="en"]) .prog-choose .card > p:not(.meta):not(.actions),
+  html:not([lang="en"]) .notice p,
+  html:not([lang="en"]) .m-card p,
+  html:not([lang="en"]) .mk-card p,
+  html:not([lang="en"]) .speak-cta p,
+  html:not([lang="en"]) .dl-nudge p,
+  html:not([lang="en"]) .ic-body p,
+  html:not([lang="en"]) .callout p,
+  html:not([lang="en"]) .type p,
+  html:not([lang="en"]) .e-body > p:not(.meta):not(.when),
+  html:not([lang="en"]) .gc p,
+  html:not([lang="en"]) .howto > p:not(.meta),
+  html:not([lang="en"]) .how-step p:not(.one-line):not(.chq-l):not(.chq-addr):not(.give-note),
+  html:not([lang="en"]) .mission-list p,
+  html:not([lang="en"]) .timeline li,
+  html:not([lang="en"]) .timeline p,
+  html:not([lang="en"]) .milestones dd,
+  html:not([lang="en"]) .a-ex,
+  html:not([lang="en"]) .rpt-insight p,
+  html:not([lang="en"]) .pg-sec > p:not(.actions):not(.note) {
+    font-size: 1.09375rem !important; /* 17.5px */
+    line-height: 1.82;
+  }
+
+  /* Hero value-proposition blurb & page leads / featured descriptions: 18.5px */
+  html:not([lang="en"]) .hero.slim#home ul.blurb {
+    font-size: 1.15625rem !important; /* 18.5px */
+    line-height: 1.72;
+  }
+  html:not([lang="en"]) .pg-lead,
+  html:not([lang="en"]) .cf-intro,
+  html:not([lang="en"]) .pf-lead,
+  html:not([lang="en"]) .mk-lead,
+  html:not([lang="en"]) .give-intro p,
+  html:not([lang="en"]) .rpt-sub,
+  html:not([lang="en"]) .sec-head p,
+  html:not([lang="en"]) .feature p,
+  html:not([lang="en"]) .notice:has(.pin):not(.past) p {
+    font-size: 1.15625rem !important; /* 18.5px */
+    line-height: 1.82;
+  }
+
+  /* Long-form editorial reading (Director's letter, essays, mission, testimonies): 19px */
+  html:not([lang="en"]) .prose,
+  html:not([lang="en"]) .letter,
+  html:not([lang="en"]) .mission-about p,
+  html:not([lang="en"]) .mission blockquote,
+  html:not([lang="en"]) .voice p,
+  html:not([lang="en"]) .closing-prayer,
+  html:not([lang="en"]) .rpt-quote {
+    font-size: 1.1875rem !important; /* 19px */
+    line-height: 1.92 !important;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  html:not([lang="en"]) .card.faq p:not(.dl-btns):not(.actions):not(.meta),
+  html:not([lang="en"]) .card.prog > p:not(.en):not(.actions),
+  html:not([lang="en"]) .card.prog p.for,
+  html:not([lang="en"]) .prog-card p,
+  html:not([lang="en"]) .prog-choose .card > p:not(.meta):not(.actions),
+  html:not([lang="en"]) .notice p,
+  html:not([lang="en"]) .m-card p,
+  html:not([lang="en"]) .mk-card p,
+  html:not([lang="en"]) .speak-cta p,
+  html:not([lang="en"]) .dl-nudge p,
+  html:not([lang="en"]) .ic-body p,
+  html:not([lang="en"]) .callout p,
+  html:not([lang="en"]) .type p,
+  html:not([lang="en"]) .e-body > p:not(.meta):not(.when),
+  html:not([lang="en"]) .gc p,
+  html:not([lang="en"]) .howto > p:not(.meta),
+  html:not([lang="en"]) .how-step p:not(.one-line):not(.chq-l):not(.chq-addr):not(.give-note),
+  html:not([lang="en"]) .mission-list p,
+  html:not([lang="en"]) .timeline li,
+  html:not([lang="en"]) .timeline p,
+  html:not([lang="en"]) .milestones dd,
+  html:not([lang="en"]) .a-ex,
+  html:not([lang="en"]) .rpt-insight p,
+  html:not([lang="en"]) .pg-sec > p:not(.actions):not(.note),
+  html:not([lang="en"]) .hero.slim#home ul.blurb {
+    font-size: 1.03125rem !important; /* 16.5px mobile */
+  }
+  html:not([lang="en"]) .pg-lead,
+  html:not([lang="en"]) .cf-intro,
+  html:not([lang="en"]) .pf-lead,
+  html:not([lang="en"]) .mk-lead,
+  html:not([lang="en"]) .give-intro p,
+  html:not([lang="en"]) .rpt-sub,
+  html:not([lang="en"]) .sec-head p,
+  html:not([lang="en"]) .feature p,
+  html:not([lang="en"]) .notice:has(.pin):not(.past) p {
+    font-size: 1.0625rem !important; /* 17px mobile */
+  }
+  html:not([lang="en"]) .prose,
+  html:not([lang="en"]) .letter,
+  html:not([lang="en"]) .mission-about p,
+  html:not([lang="en"]) .mission blockquote,
+  html:not([lang="en"]) .voice p,
+  html:not([lang="en"]) .closing-prayer,
+  html:not([lang="en"]) .rpt-quote {
+    font-size: 1.09375rem !important; /* 17.5px mobile */
+  }
+}
+
 /* Crisp Tabular Numerals for Tables, KPI Cards & Charts */
 .rpt-kpi-val,
 .rpt-bar-num,
