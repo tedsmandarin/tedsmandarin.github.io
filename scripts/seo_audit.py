@@ -256,6 +256,16 @@ for f in pages:
         for attr in ('width', 'height', 'alt', 'src'):
             if len(re.findall(rf'\b{attr}="', attrs, re.I)) > 1:
                 fail(f"[AEO Gate 13 Clean HTML] {f}: duplicate {attr} attribute on <img>")
+    ld_nodes = []
+    for blk in re.findall(r'<script\s+type="application/ld\+json"[^>]*>([\s\S]*?)</script>', txt, re.I):
+        d = json.loads(blk)
+        ld_nodes.extend(d.get('@graph', [d]))
+    orgs = [n for n in ld_nodes if n.get('@type') == 'EducationalOrganization']
+    if not orgs or 'https://www.wikidata.org/wiki/Q142438427' not in orgs[0].get('sameAs', []):
+        fail(f"[AEO Gate 13 Wikidata Entity] {f}: EducationalOrganization.sameAs missing Wikidata Q142438427")
+    po = orgs[0].get('parentOrganization', {}) if orgs else {}
+    if 'https://www.wikidata.org/wiki/Q6569551' not in po.get('sameAs', []):
+        fail(f"[AEO Gate 13 Parent Wikidata] {f}: parentOrganization.sameAs missing TWU Wikidata Q6569551")
 
 def _graph_nodes(rel_path: str) -> list[dict]:
     txt = open(rel_path, encoding='utf-8').read()
