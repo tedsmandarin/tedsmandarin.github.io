@@ -21,8 +21,7 @@
   document.querySelectorAll('[role=tablist]').forEach(function(tl){
     var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));
     function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
-    // hint above the tabs + a "next category" link under every panel but the last
-    var hint=document.createElement('p');hint.className='tab-hint';hint.textContent='{n} categories · tap a tab to switch'.replace('{n}',tabs.length);tl.parentNode.insertBefore(hint,tl);
+    // real physical tabs need no 'click to switch' instructions (Krug Ch. 5 & 6)
     tabs.forEach(function(t,i){
       var nx=tabs[i+1],pn=document.getElementById(t.getAttribute('aria-controls'));
       if(nx&&pn){var b=document.createElement('button');b.type='button';b.className='tab-next';b.textContent='Next: {t} →'.replace('{t}',nx.textContent.trim());
@@ -334,6 +333,263 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   document.addEventListener("click", function (e) {
     if (e.target && e.target.closest && e.target.closest(".fs-ctl button, summary, [role=tab]")) {
       setTimeout(run, 60);
+    }
+  });
+})();
+
+/* Steve Krug ("Don't Make Me Think"): Trunk Test parent "You are here", touch-safe dropdowns, and instant Site Search */
+(function(){
+  var LANG = 'en';
+  var L = {
+    btnText: 'Search',
+    btnAria: 'Search this site',
+    btnTitle: 'Search this site (press /)',
+    placeholder: 'Search programs, MDiv, ThM, tuition, faculty, FAQ…',
+    close: 'Close search',
+    quickTitle: 'Popular searches',
+    quick: ['MDiv', 'ThM', 'Tuition', 'Scholarships', 'Faculty', 'Cantonese'],
+    loading: 'Loading search index…',
+    empty: 'No results for “{q}”. Try another keyword such as MDiv, tuition, or scholarships.',
+    err: 'Unable to load the search index right now. Please try again.',
+    hint: 'Use ↑ ↓ to select, Enter to open, Esc to close'
+  };
+  var nav = document.getElementById('navlist');
+
+  // 1. Trunk Test "You Are Here": light up parent section when on any child page or newsletter issue
+  if (nav) {
+    var p = location.pathname;
+    if (/\/\d{4}-\d{2}\//.test(p)) {
+      var arch = nav.querySelector('a[href*="archive/"]');
+      if (arch && !arch.getAttribute('aria-current')) arch.setAttribute('aria-current', 'page');
+    }
+    [].forEach.call(nav.querySelectorAll('li.has-sub'), function(li){
+      var cur = li.querySelector('ul.sub a[aria-current="page"]');
+      if (cur) {
+        li.classList.add('on-parent');
+        var topA = li.querySelector(':scope > a');
+        if (topA && !topA.getAttribute('aria-current')) topA.setAttribute('aria-current', 'true');
+      }
+    });
+
+    // 2. Mobile / Tablet Touch Affordance ("No cursor = no hover"): first touch opens submenu, second tap navigates
+    var lastTouch = 0;
+    function closeSubs(except){
+      [].forEach.call(nav.querySelectorAll('li.has-sub.sub-open'), function(li){
+        if (li !== except) {
+          li.classList.remove('sub-open');
+          var a = li.querySelector(':scope > a');
+          if (a) a.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    [].forEach.call(nav.querySelectorAll('li.has-sub > a'), function(a){
+      a.setAttribute('aria-haspopup', 'true');
+      a.setAttribute('aria-expanded', 'false');
+      a.addEventListener('pointerdown', function(e){
+        if (e.pointerType === 'touch') lastTouch = Date.now();
+      });
+      a.addEventListener('click', function(e){
+        if (window.innerWidth < 1160) return;
+        if (Date.now() - lastTouch < 700) {
+          var li = a.parentNode;
+          if (!li.classList.contains('sub-open')) {
+            e.preventDefault();
+            closeSubs(li);
+            li.classList.add('sub-open');
+            a.setAttribute('aria-expanded', 'true');
+          }
+        }
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest || !e.target.closest('#navlist li.has-sub')) closeSubs(null);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeSubs(null);
+    });
+  }
+
+  // 3. Trunk Test #6: Lightweight Instant Site-Wide Search (lazy-loaded per language)
+  var headerWrap = document.querySelector('header.nav > .wrap');
+  if (!headerWrap) return;
+
+  var scriptEl = document.querySelector('script[src*="assets/site"]');
+  var ROOT = scriptEl ? new URL('../', scriptEl.src).href : (location.origin + '/');
+  var indexData = null, loading = false;
+
+  var sBtn = document.createElement('button');
+  sBtn.type = 'button';
+  sBtn.className = 'nav-search-btn';
+  sBtn.setAttribute('aria-label', L.btnAria);
+  sBtn.setAttribute('title', L.btnTitle);
+  sBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="ns-lbl">' + L.btnText + '</span>';
+
+  var langDd = headerWrap.querySelector('.lang-dd');
+  if (langDd) headerWrap.insertBefore(sBtn, langDd);
+  else headerWrap.appendChild(sBtn);
+
+  var dlg = document.createElement('div');
+  dlg.className = 'smodal';
+  dlg.hidden = true;
+  dlg.setAttribute('role', 'dialog');
+  dlg.setAttribute('aria-modal', 'true');
+  dlg.setAttribute('aria-label', L.btnAria);
+  dlg.innerHTML =
+    '<div class="smodal-box">' +
+      '<div class="smodal-head">' +
+        '<svg class="smodal-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input type="search" class="smodal-in" placeholder="' + L.placeholder + '" aria-label="' + L.btnAria + '" autocomplete="off" spellcheck="false">' +
+        '<button type="button" class="smodal-x" aria-label="' + L.close + '">✕</button>' +
+      '</div>' +
+      '<div class="smodal-body" aria-live="polite"></div>' +
+      '<div class="smodal-foot"><span>' + L.hint + '</span></div>' +
+    '</div>';
+  document.body.appendChild(dlg);
+
+  var inp = dlg.querySelector('.smodal-in');
+  var body = dlg.querySelector('.smodal-body');
+  var closeBtn = dlg.querySelector('.smodal-x');
+  var lastFocus = null, activeIdx = -1;
+
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function hi(text, toks){
+    var out = esc(text);
+    toks.forEach(function(tk){
+      if (!tk) return;
+      var re = new RegExp('(' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+    });
+    return out;
+  }
+  function resolveUrl(u){
+    return new URL(String(u || '').replace(/^\//, ''), ROOT).href;
+  }
+
+  function renderQuick(){
+    activeIdx = -1;
+    body.innerHTML =
+      '<p class="smodal-sec">' + L.quickTitle + '</p>' +
+      '<div class="smodal-chips">' +
+        L.quick.map(function(q){ return '<button type="button" class="smodal-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') +
+      '</div>';
+  }
+
+  function renderResults(q){
+    q = (q || '').trim();
+    if (!q) { renderQuick(); return; }
+    if (!indexData) {
+      body.innerHTML = '<p class="smodal-empty">' + L.loading + '</p>';
+      return;
+    }
+    var ql = q.toLowerCase();
+    var toks = ql.split(/\s+/).filter(Boolean);
+    var scored = [];
+    for (var i = 0; i < indexData.length; i++) {
+      var it = indexData[i];
+      var tl = (it.t || '').toLowerCase();
+      var cl = (it.c || '').toLowerCase();
+      var dl = (it.d || '').toLowerCase();
+      var kl = (it.k || '').toLowerCase();
+      var hay = tl + ' ' + cl + ' ' + dl + ' ' + kl;
+      var ok = true;
+      for (var j = 0; j < toks.length; j++) {
+        if (hay.indexOf(toks[j]) === -1) { ok = false; break; }
+      }
+      if (!ok) continue;
+      var sc = 0;
+      if (tl === ql) sc += 140;
+      else if (tl.indexOf(ql) === 0) sc += 100;
+      else if (tl.indexOf(ql) !== -1) sc += 70;
+      else {
+        var tHits = 0;
+        toks.forEach(function(tk){ if (tl.indexOf(tk) !== -1) tHits++; });
+        sc += tHits * 30;
+      }
+      if (it.u.indexOf('#') === -1) sc += 18;
+      if (/\/programs\/degree\/#(mdiv|macs|thm)$/.test(it.u)) sc += 28;
+      if (cl.indexOf(ql) !== -1) sc += 14;
+      if (dl.indexOf(ql) !== -1) sc += 10;
+      if (kl.indexOf(ql) !== -1) sc += 5;
+      scored.push({ it: it, sc: sc });
+    }
+    scored.sort(function(a, b){ return b.sc - a.sc; });
+    var top = scored.slice(0, 12);
+    activeIdx = -1;
+    if (!top.length) {
+      body.innerHTML = '<p class="smodal-empty">' + L.empty.replace('{q}', esc(q)) + '</p>';
+      return;
+    }
+    body.innerHTML = '<ul class="smodal-list" role="listbox">' + top.map(function(row, idx){
+      var it = row.it, href = resolveUrl(it.u);
+      return '<li role="option"><a class="smodal-item" data-idx="' + idx + '" href="' + esc(href) + '">' +
+        '<span class="sm-row"><b class="sm-t">' + hi(it.t, toks) + '</b><span class="sm-c">' + esc(it.c) + '</span></span>' +
+        (it.d ? '<span class="sm-d">' + hi(it.d, toks) + '</span>' : '') +
+      '</a></li>';
+    }).join('') + '</ul>';
+  }
+
+  function loadIndex(){
+    if (indexData || loading) return;
+    loading = true;
+    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209f')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ indexData = d; loading = false; if (!dlg.hidden && inp.value.trim()) renderResults(inp.value); })
+      .catch(function(){ loading = false; body.innerHTML = '<p class="smodal-empty">' + L.err + '</p>'; });
+  }
+
+  function openSearch(){
+    lastFocus = document.activeElement;
+    dlg.hidden = false;
+    document.body.classList.add('lb-open');
+    loadIndex();
+    if (inp.value.trim()) renderResults(inp.value);
+    else renderQuick();
+    setTimeout(function(){ inp.focus(); inp.select(); }, 20);
+  }
+  function closeSearch(){
+    if (dlg.hidden) return;
+    dlg.hidden = true;
+    document.body.classList.remove('lb-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  sBtn.addEventListener('click', openSearch);
+  closeBtn.addEventListener('click', closeSearch);
+  dlg.addEventListener('click', function(e){
+    if (e.target === dlg) { closeSearch(); return; }
+    var chip = e.target.closest && e.target.closest('.smodal-chip');
+    if (chip) { inp.value = chip.getAttribute('data-q'); renderResults(inp.value); inp.focus(); return; }
+    var a = e.target.closest && e.target.closest('a.smodal-item');
+    if (a) { closeSearch(); }
+  });
+  inp.addEventListener('input', function(){ renderResults(inp.value); });
+  inp.addEventListener('keydown', function(e){
+    var items = body.querySelectorAll('a.smodal-item');
+    if (e.key === 'ArrowDown' && items.length) {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % items.length;
+      items.forEach(function(a, i){ a.classList.toggle('is-active', i === activeIdx); });
+      items[activeIdx].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp' && items.length) {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + items.length) % items.length;
+      items.forEach(function(a, i){ a.classList.toggle('is-active', i === activeIdx); });
+      items[activeIdx].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter' && items.length) {
+      var target = items[activeIdx >= 0 ? activeIdx : 0];
+      if (target) { e.preventDefault(); closeSearch(); location.href = target.href; }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (!dlg.hidden && e.key === 'Escape') { e.preventDefault(); closeSearch(); return; }
+    var tag = (e.target && e.target.tagName) || '';
+    var editable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      if (dlg.hidden) openSearch(); else closeSearch();
+    } else if (e.key === '/' && !editable && !e.ctrlKey && !e.metaKey && !e.altKey && dlg.hidden) {
+      e.preventDefault();
+      openSearch();
     }
   });
 })();
