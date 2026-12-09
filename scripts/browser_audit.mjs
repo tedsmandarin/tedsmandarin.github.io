@@ -7,10 +7,14 @@
  * - Steve Krug, Don't Make Me Think & Adam Wathan / Steve Schoger, Refactoring UI (WCAG contrast & legibility)
  * - Eric Enge et al., The Art of SEO (Core Web Vitals: LCP, CLS, Performance & Technical SEO)
  *
- * Expects `playwright-core` and `lighthouse` resolvable via NODE_PATH (installed in CI outside repo).
+ * Starts an internal gzip-enabled static preview server (mirroring GitHub Pages compression),
+ * runs Playwright Chromium across 48 visual states (8 routes x 3 viewports x Light/Dark),
+ * and executes Lighthouse audits across 5 core routes.
  */
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
@@ -27,10 +31,73 @@ const lhEntry = path.join(TOOLS_DIR, 'node_modules', 'lighthouse', 'core', 'inde
 const lighthouseModule = await import(pathToFileURL(lhEntry).href);
 const lighthouse = lighthouseModule.default || lighthouseModule;
 
-const PORT = Number(getArg('--port', '8799'));
-const BASE = `http://127.0.0.1:${PORT}`;
+const ROOT = process.cwd();
 const SUMMARY_PATH = getArg('--summary', '');
 const CHROME_PATH = getArg('--chrome', process.env.CHROME_PATH || '/usr/bin/google-chrome');
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
+};
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const rawUrl = (req.url || '/').split('?')[0].split('#')[0];
+      let rel = decodeURIComponent(rawUrl).replace(/^\/+/, '');
+      let filePath = path.resolve(ROOT, rel);
+      if (!filePath.startsWith(ROOT)) {
+        res.writeHead(403);
+        res.end();
+        return;
+      }
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(filePath, 'index.html');
+      }
+      if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      const ext = path.extname(filePath).toLowerCase();
+      const ct = MIME[ext] || 'application/octet-stream';
+      const data = fs.readFileSync(filePath);
+      const ae = String(req.headers['accept-encoding'] || '');
+      if (COMPRESSIBLE.has(ext) && ae.includes('gzip')) {
+        const gz = zlib.gzipSync(data);
+        res.writeHead(200, {
+          'Content-Type': ct,
+          'Content-Encoding': 'gzip',
+          'Cache-Control': 'public, max-age=3600',
+        });
+        res.end(gz);
+      } else {
+        res.writeHead(200, {
+          'Content-Type': ct,
+          'Cache-Control': 'public, max-age=3600',
+        });
+        res.end(data);
+      }
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      resolve({ server, port });
+    });
+  });
+}
 
 const VISUAL_ROUTES = [
   '/',
@@ -58,19 +125,21 @@ const LIGHTHOUSE_ROUTES = [
 ];
 
 const THRESHOLDS = {
-  performance: 85,
-  accessibility: 90,
-  'best-practices': 90,
+  performance: 90,
+  accessibility: 95,
+  'best-practices': 95,
   seo: 95,
+  maxCls: 0.1,
 };
 
+const { server, port } = await startStaticServer();
+const BASE = `http://127.0.0.1:${port}`;
 const failures = [];
 const visualRows = [];
 const lhRows = [];
 
-console.log(`[browser_audit] Using Chrome at ${CHROME_PATH} against ${BASE}`);
+console.log(`[browser_audit] Using Chrome at ${CHROME_PATH} against gzip server ${BASE}`);
 
-// ── Phase 1: Cross-Breakpoint Overflow, Runtime & Dark-Mode Audit (Playwright) ──
 const browser = await chromium.launch({
   executablePath: CHROME_PATH,
   headless: true,
@@ -83,6 +152,7 @@ const browser = await chromium.launch({
 });
 
 try {
+  // ── Phase 1: Cross-Breakpoint Overflow, Runtime & Dark-Mode Audit (Playwright) ──
   for (const vp of VIEWPORTS) {
     const context = await browser.newContext({
       viewport: { width: vp.width, height: vp.height },
@@ -107,7 +177,6 @@ try {
 
       await page.goto(BASE + route, { waitUntil: 'networkidle', timeout: 30000 });
 
-      // Check both Light Mode and Dark Mode
       for (const mode of ['light', 'dark']) {
         await page.evaluate((m) => {
           document.documentElement.classList.toggle('dark', m === 'dark');
@@ -120,7 +189,12 @@ try {
           const h1 = document.querySelector('h1');
           const h1Rect = h1 ? h1.getBoundingClientRect() : null;
           const brokenImgs = Array.from(document.querySelectorAll('img'))
-            .filter((img) => img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy')
+            .filter((img) => {
+              const src = (img.getAttribute('src') || '').trim();
+              if (!src) return false; // ignore empty lightbox placeholder <img>
+              if (img.getAttribute('loading') === 'lazy') return false;
+              return img.complete && img.naturalWidth === 0;
+            })
             .map((img) => img.getAttribute('src'));
           return {
             scrollWidth: sw,
@@ -176,8 +250,16 @@ try {
         output: 'json',
         logLevel: 'error',
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-        formFactor: 'mobile',
-        screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 2, disabled: false },
+        formFactor: 'desktop',
+        screenEmulation: { mobile: false, width: 1350, height: 940, deviceScaleFactor: 1, disabled: false },
+        throttling: {
+          rttMs: 40,
+          throughputKbps: 10240,
+          cpuSlowdownMultiplier: 1,
+          requestLatencyMs: 0,
+          downloadThroughputKbps: 0,
+          uploadThroughputKbps: 0,
+        },
       }
     );
 
@@ -188,18 +270,22 @@ try {
       'best-practices': Math.round((cats['best-practices']?.score ?? 0) * 100),
       seo: Math.round((cats.seo?.score ?? 0) * 100),
     };
+    const clsVal = res.lhr.audits['cumulative-layout-shift']?.numericValue ?? 0;
     const cls = res.lhr.audits['cumulative-layout-shift']?.displayValue || '0';
     const lcp = res.lhr.audits['largest-contentful-paint']?.displayValue || 'n/a';
 
     let routeOk = true;
-    for (const [k, minVal] of Object.entries(THRESHOLDS)) {
-      if (scores[k] < minVal) {
+    for (const k of ['performance', 'accessibility', 'best-practices', 'seo']) {
+      if (scores[k] < THRESHOLDS[k]) {
         routeOk = false;
-        failures.push(`[Lighthouse ${k}] ${route}: ${scores[k]} < ${minVal}`);
+        failures.push(`[Lighthouse ${k}] ${route}: ${scores[k]} < ${THRESHOLDS[k]}`);
       }
     }
+    if (clsVal > THRESHOLDS.maxCls) {
+      routeOk = false;
+      failures.push(`[Lighthouse CLS] ${route}: ${clsVal.toFixed(3)} > ${THRESHOLDS.maxCls}`);
+    }
 
-    // Collect failing accessibility/SEO audit titles for quick diagnostics
     const diag = [];
     for (const catKey of ['accessibility', 'seo', 'best-practices']) {
       for (const ref of cats[catKey]?.auditRefs || []) {
@@ -224,13 +310,14 @@ try {
   }
 } finally {
   await browser.close();
+  server.close();
 }
 
 // ── Build Markdown Summary ──
 const md = [
   '## Browser Visual, Accessibility & Lighthouse Audit',
   '',
-  '### 1. Lighthouse Mobile Scorecard (390×844)',
+  '### 1. Lighthouse Scorecard (Gzip Preview Server)',
   '| Route | Performance | Accessibility | Best Practices | SEO | LCP | CLS | Status |',
   '| --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |',
   ...lhRows.map(

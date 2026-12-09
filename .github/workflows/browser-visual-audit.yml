@@ -45,13 +45,9 @@ jobs:
 
       - name: Run Multi-Breakpoint Overflow & Lighthouse Audit
         run: |
-          python3 -m http.server 8799 --bind 127.0.0.1 >/tmp/preview-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
-          sleep 2
           set +e
-          NODE_PATH=/tmp/audit-tools/node_modules node scripts/browser_audit.mjs \
-            --port 8799 \
+          node scripts/browser_audit.mjs \
+            --tools-dir /tmp/audit-tools \
             --chrome /usr/bin/google-chrome \
             --summary /tmp/browser-audit.md
           STATUS=$?
