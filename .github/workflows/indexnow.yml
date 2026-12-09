@@ -1,0 +1,68 @@
+name: Notify IndexNow (Bing & ChatGPT Search)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - ".github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-notify
+  cancel-in-progress: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait for GitHub Pages deployment to propagate
+        if: github.event_name == 'push'
+        run: sleep 75
+
+      - name: Submit updated URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          host = pathlib.Path("CNAME").read_text(encoding="utf-8").strip()
+          key = pathlib.Path("7d3f2c8a91b64e5fa0c2d4e6b8a1f305.txt").read_text(encoding="utf-8").strip()
+
+          tree = ET.parse("sitemap.xml")
+          urls = [
+              loc.text.strip()
+              for loc in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+              if loc.text and loc.text.strip()
+          ]
+          for extra in (f"https://{host}/llms.txt", f"https://{host}/llms-full.txt"):
+              if extra not in urls:
+                  urls.append(extra)
+
+          payload = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              body = resp.read().decode("utf-8", "ignore")
+              print(f"IndexNow submitted {len(urls)} URLs -> HTTP {resp.status} {body}")
+              if resp.status not in (200, 202):
+                  sys.exit(1)
+          PY
