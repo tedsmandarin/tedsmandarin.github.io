@@ -1,0 +1,57 @@
+name: Monthly GEO 13-Week Freshness Radar
+
+on:
+  schedule:
+    # 1st of every month at 16:00 UTC (08:00 PST / 09:00 PDT Vancouver time)
+    - cron: "0 16 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monthly-freshness-radar
+  cancel-in-progress: true
+
+jobs:
+  freshness-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Run 13-Week Clock GEO Freshness Radar
+        id: radar
+        run: |
+          set +e
+          python3 scripts/freshness_radar.py --warn-days 75 --report freshness-report.md
+          CODE=$?
+          set -e
+          cat freshness-report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "exit_code=${CODE}" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update quarterly refresh checklist Issue when core pages reach 75+ days
+        if: steps.radar.outputs.exit_code == '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open --search "[GEO Freshness Radar] in:title" --json number --jq '.[0].number // ""')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file freshness-report.md
+          else
+            gh issue create \
+              --title "[GEO Freshness Radar] 核心頁面接近 13 週更新週期提醒" \
+              --body-file freshness-report.md
+          fi
+
+      - name: Auto-close previous Freshness Radar Issue once core pages are refreshed
+        if: steps.radar.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open --search "[GEO Freshness Radar] in:title" --json number --jq '.[0].number // ""')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "所有核心頁面皆已維持在 13 週新鮮區間內，自動結案關閉此提醒。"
+            gh issue close "$existing"
+          fi
