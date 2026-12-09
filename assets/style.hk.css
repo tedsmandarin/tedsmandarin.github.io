@@ -4763,3 +4763,348 @@ html.dark .cf-dym-btn {
     overflow-wrap: normal;
   }
 }
+/* ==========================================================================
+   Visual Craft & Polish Layer (Adam Wathan & Steve Schoger — Refactoring UI)
+   1. Ch. 2 Hierarchy: emphasize by de-emphasizing inactive nav & TOC + dark mode fixes
+   2. Ch. 3 Layout & Spacing: two-column contact split (.contact-grid) & unambiguous form spacing
+   3. Ch. 4 Typography: tabular-nums, baseline alignment, proportional display line-height, open all-caps
+   4. Ch. 6 Depth: tactile light-source buttons, recessed inset inputs/wells, overlapping .paths layer
+   5. Ch. 7 Images: inner hairline shadow preventing background bleed on book covers & portraits
+   6. Ch. 8 Finishing Touches: 3px institutional gold top bar, fewer borders, supercharged bullets & quotes, subtle hero texture
+   ========================================================================== */
+
+/* Brand accent for native controls */
+:root {
+  accent-color: var(--navy);
+}
+html.dark {
+  accent-color: var(--gold);
+}
+
+/* Ch. 8: 3px institutional gold accent bar across the very top of the layout (Refactoring UI p. 197) */
+header.nav {
+  border-top: 3px solid var(--gold);
+}
+
+/* Ch. 2: Emphasize active nav by de-emphasizing inactive nav items (Refactoring UI p. 39) */
+@media (min-width: 1160px) {
+  .nav ul a {
+    color: var(--muted);
+    transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+  .nav ul a:hover {
+    color: var(--navy);
+  }
+  .nav ul.sub a {
+    color: var(--ink);
+  }
+  html.dark .nav ul a {
+    color: var(--muted);
+  }
+  html.dark .nav ul a:hover {
+    color: var(--ink);
+  }
+  html.dark .nav ul.sub a {
+    color: var(--ink);
+  }
+}
+
+/* Ch. 2: Quiet left-rail TOC so main content commands focus (Refactoring UI p. 40) */
+.pg-toc {
+  background: var(--paper);
+  border-right: 1px solid rgba(19, 38, 74, .08);
+  box-shadow: none;
+}
+.pg-toc a {
+  color: var(--muted);
+}
+.pg-toc a:hover,
+.pg-toc a.on {
+  color: var(--navy);
+}
+html.dark .pg-toc {
+  background: var(--paper);
+  border-right-color: var(--line);
+}
+html.dark .pg-toc a.on {
+  color: var(--gold-m);
+}
+
+/* Ch. 2 + Ch. 5: Eliminate remaining dark-mode surface & badge leaks */
+.steps4 > div {
+  background: var(--card);
+  border-color: rgba(19, 38, 74, .08);
+  box-shadow: var(--sh-1);
+}
+html.dark .steps4 > div {
+  background: var(--card);
+  border-color: var(--line);
+}
+html.dark .kind-a {
+  background: rgba(139, 182, 247, .16);
+  color: #b8d4ff;
+}
+html.dark .kind-s {
+  background: rgba(215, 171, 84, .18);
+  color: #f5dda0;
+}
+
+/* Ch. 3: Two-column editorial Contact split ("Thinking in columns", Refactoring UI pp. 69-70) */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 32px;
+  align-items: start;
+}
+.contact-grid .cform {
+  background: var(--card);
+  border: 1px solid rgba(19, 38, 74, .08);
+  border-radius: var(--r);
+  padding: 32px;
+  box-shadow: var(--sh-1);
+  max-width: none;
+}
+.contact-grid .cf-mails {
+  max-width: none;
+  margin-top: 0;
+  padding: 28px;
+  border-top: 0;
+  border: 1px solid rgba(19, 38, 74, .08);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r);
+  background: var(--paper-2);
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+.contact-grid .cf-mails h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+.contact-grid .cf-mails p {
+  padding: 12px 14px;
+  background: var(--card);
+  border-radius: var(--r-btn);
+  border: 1px solid rgba(19, 38, 74, .07);
+  margin: 0 0 12px;
+}
+.contact-grid .cf-mails p:last-child {
+  margin-bottom: 0;
+}
+.contact-grid .cf-mails span {
+  color: var(--muted);
+}
+.cf-note {
+  color: var(--muted);
+}
+html.dark .contact-grid .cform {
+  background: var(--card);
+  border-color: var(--line);
+}
+html.dark .contact-grid .cf-mails {
+  background: var(--paper-2);
+  border-color: var(--line);
+  border-top-color: var(--gold);
+}
+html.dark .contact-grid .cf-mails p {
+  background: var(--card);
+  border-color: var(--line);
+}
+@media (max-width: 880px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .contact-grid .cform {
+    padding: 24px 20px;
+  }
+  .contact-grid .cf-mails {
+    position: static;
+    padding: 22px 20px;
+  }
+}
+
+/* Ch. 3: Unambiguous form spacing (6px inside label+input group vs 22px between groups, p. 84) */
+.cform label {
+  margin: 0 0 22px;
+}
+.cform input,
+.cform textarea {
+  border-color: var(--line-2);
+  background: var(--card);
+  /* Ch. 6: Recessed inset light-source shadow on text inputs (Refactoring UI p. 156) */
+  box-shadow: inset 0 1px 2px rgba(19, 38, 74, .09);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.cform input:focus,
+.cform textarea:focus {
+  box-shadow: inset 0 1px 2px rgba(19, 38, 74, .06), 0 0 0 3px rgba(201, 153, 58, .22);
+}
+html.dark .cform input,
+html.dark .cform textarea {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35);
+}
+
+/* Ch. 4: Tabular numbers, baseline alignment, proportional display line-height, open uppercase tracking */
+td.num,
+.amounts b,
+.stat b,
+.facts b,
+.soon .d,
+.date,
+.bar-lab,
+.ftable {
+  font-variant-numeric: tabular-nums;
+}
+.sec-head,
+.e-head,
+.bar-lab {
+  align-items: baseline;
+}
+h1 {
+  line-height: 1.22;
+}
+.hero h1 {
+  line-height: 1.18;
+}
+html[lang="en"] .eyebrow,
+html[lang="en"] h1 small,
+.type em {
+  letter-spacing: 0.12em;
+}
+
+/* Ch. 6: Tactile Light-Source Buttons (hand-picked top highlight + two-part elevation shadow, pp. 153-162) */
+.btn-gold {
+  box-shadow: inset 0 1px 0 #f3dc94, 0 1px 2px rgba(19, 38, 74, .22), 0 4px 10px -2px rgba(19, 38, 74, .18);
+}
+.btn-gold:hover {
+  box-shadow: inset 0 1px 0 #f7e4a8, 0 2px 4px rgba(19, 38, 74, .24), 0 8px 18px -4px rgba(19, 38, 74, .22);
+}
+.btn-gold:active {
+  box-shadow: inset 0 1px 2px rgba(19, 38, 74, .25);
+}
+.btn-navy,
+.cf-go {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(19, 38, 74, .24), 0 4px 10px -2px rgba(19, 38, 74, .2);
+}
+.btn-navy:hover,
+.cf-go:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 2px 4px rgba(19, 38, 74, .26), 0 8px 18px -4px rgba(19, 38, 74, .24);
+}
+.btn-navy:active,
+.cf-go:active {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3);
+}
+html.dark .btn-navy {
+  box-shadow: inset 0 1px 0 #f7e4a8, 0 1px 2px rgba(0, 0, 0, .35), 0 4px 12px -2px rgba(0, 0, 0, .3);
+}
+
+/* Ch. 6: Recessed inset shadow on progress tracks & checklist wells (p. 156) */
+.big-bar,
+.bar {
+  box-shadow: inset 0 1px 2px rgba(19, 38, 74, .14);
+}
+html.dark .big-bar,
+html.dark .bar {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .45);
+}
+
+/* Ch. 6: Overlapping layer depth — .paths quick-entry cards bridge Hero & warm parchment (pp. 170-171) */
+@media (min-width: 769px) {
+  .hero.slim#home .wrap {
+    padding-bottom: 84px;
+  }
+  .paths {
+    position: relative;
+    z-index: 4;
+    margin-top: -42px;
+    padding: 0 0 44px;
+  }
+  .paths .path {
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 1px 3px rgba(19, 38, 74, .10), 0 10px 26px -10px rgba(19, 38, 74, .22);
+  }
+  .paths .path:hover {
+    box-shadow: 0 2px 5px rgba(19, 38, 74, .12), 0 16px 32px -12px rgba(19, 38, 74, .28);
+  }
+}
+
+/* Ch. 7: Prevent image background bleed with delicate inner hairline ring (Refactoring UI pp. 189-190) */
+.pub-cover img,
+.mt-photo img,
+.photo img,
+.shots img {
+  outline: 1px solid rgba(19, 38, 74, .09);
+  outline-offset: -1px;
+}
+html.dark .pub-cover img,
+html.dark .mt-photo img,
+html.dark .photo img,
+html.dark .shots img {
+  outline-color: rgba(255, 255, 255, .14);
+}
+.fp img {
+  box-shadow: 0 0 0 1px rgba(19, 38, 74, .10), var(--sh-1);
+}
+html.dark .fp img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), var(--sh-1);
+}
+
+/* Ch. 8: Fewer heavy borders on shadowed white cards sitting on warm parchment (pp. 206-208) */
+.card,
+.notice,
+.feature,
+.pub,
+.progress {
+  border-color: rgba(19, 38, 74, .07);
+}
+html.dark .card,
+html.dark .notice,
+html.dark .feature,
+html.dark .pub,
+html.dark .progress {
+  border-color: var(--line);
+}
+
+/* Ch. 8: Supercharge defaults — gold checkmarks on homepage feature highlights + architectural voice quotes (pp. 192-195) */
+.feature ul {
+  list-style: none;
+  padding-left: 0;
+}
+.feature ul li {
+  position: relative;
+  padding-left: 26px;
+}
+.feature ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.28em;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold-wash);
+  border: 1px solid rgba(201, 153, 58, .42);
+  color: var(--gold-d);
+  font: 700 0.72rem/16px var(--sans);
+  text-align: center;
+}
+html.dark .feature ul li::before {
+  background: rgba(215, 171, 84, .16);
+  border-color: rgba(215, 171, 84, .38);
+  color: #f5dda0;
+}
+blockquote.voice {
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+}
+
+/* Ch. 8: Ultra-subtle architectural linen/dot texture on dark navy Hero & bands (pp. 198-202) */
+.hero.slim,
+.navy-band {
+  background-color: var(--surface-navy);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    radial-gradient(ellipse 56% 72% at 80% 44%, rgba(215, 171, 84, .12), transparent 72%),
+    linear-gradient(155deg, var(--surface-navy-0) 0%, var(--surface-navy) 54%, var(--surface-navy-2) 100%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+}
