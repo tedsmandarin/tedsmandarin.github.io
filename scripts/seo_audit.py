@@ -240,14 +240,77 @@ for prog_hub in ('programs/index.html', 'hk/programs/index.html', 'en/programs/i
     if 'geo-cmp' not in pt or 'CA$561' not in pt:
         fail(f"[GEO Gate 12 Static Comparison] {prog_hub} missing static HTML program comparison table")
 
+# AEO Gate 13: Answer Engine Optimization (Rodrigo Stockebrand, O'Reilly 2026)
+# Verifies BraveBot/GoogleOther/anthropic-ai access, HowTo procedural markup on give/ & install/,
+# canonical faculty Person @id + hasCredential, publications Book + ScholarlyArticle knowledge graph,
+# embedded FAQPage on programs/degree/, Course CAD offers on programs/non-degree/,
+# named Director authorship on 2026-11/, and zero duplicate <img> HTML attributes sitewide.
+for bot in ('GoogleOther', 'anthropic-ai', 'BraveBot'):
+    if f'User-agent: {bot}' not in robots:
+        fail(f"[AEO Gate 13 Bot Roster] robots.txt missing explicit Allow for {bot}")
+
+for f in pages:
+    txt = open(f, encoding='utf-8').read()
+    for m in re.finditer(r'<img\b([^>]*)>', txt, re.I):
+        attrs = m.group(1)
+        for attr in ('width', 'height', 'alt', 'src'):
+            if len(re.findall(rf'\b{attr}="', attrs, re.I)) > 1:
+                fail(f"[AEO Gate 13 Clean HTML] {f}: duplicate {attr} attribute on <img>")
+
+def _graph_nodes(rel_path: str) -> list[dict]:
+    txt = open(rel_path, encoding='utf-8').read()
+    out = []
+    for blk in re.findall(r'<script\s+type="application/ld\+json"[^>]*>([\s\S]*?)</script>', txt, re.I):
+        d = json.loads(blk)
+        out.extend(d.get('@graph', [d]))
+    return out
+
+for pref in ('', 'hk/', 'en/'):
+    for proc in (f'{pref}give/index.html', f'{pref}install/index.html'):
+        howtos = [n for n in _graph_nodes(proc) if n.get('@type') == 'HowTo']
+        if not howtos or not howtos[0].get('step'):
+            fail(f"[AEO Gate 13 HowTo] {proc}: missing HowTo schema with steps")
+
+    fac = f'{pref}faculty/index.html'
+    f_persons = [n for n in _graph_nodes(fac) if n.get('@type') == 'Person']
+    if len(f_persons) < 3 or any(not p.get('@id') or not p.get('hasCredential') for p in f_persons):
+        fail(f"[AEO Gate 13 Author Entity] {fac}: core faculty Person missing @id or hasCredential")
+
+    pub = f'{pref}publications/index.html'
+    p_nodes = _graph_nodes(pub)
+    p_books = [n for n in p_nodes if n.get('@type') == 'Book']
+    p_articles = [n for n in p_nodes if n.get('@type') == 'ScholarlyArticle']
+    p_people = [n for n in p_nodes if n.get('@type') == 'Person']
+    if len(p_books) < 6 or len(p_articles) < 4 or len(p_people) < 3:
+        fail(f"[AEO Gate 13 Scholarly Graph] {pub}: expected >=3 Person, >=6 Book, >=4 ScholarlyArticle")
+
+    deg = f'{pref}programs/degree/index.html'
+    d_faqs = [n for n in _graph_nodes(deg) if n.get('@type') == 'FAQPage']
+    if not d_faqs or len(d_faqs[0].get('mainEntity', [])) < 5:
+        fail(f"[AEO Gate 13 Degree FAQ] {deg}: missing embedded FAQPage with >=5 Q&As")
+
+    ndeg = f'{pref}programs/non-degree/index.html'
+    nd_courses = [n for n in _graph_nodes(ndeg) if n.get('@type') == 'Course']
+    if len(nd_courses) < 2 or any(not c.get('offers') for c in nd_courses):
+        fail(f"[AEO Gate 13 Non-Degree Courses] {ndeg}: expected >=2 Course nodes with CAD offers")
+
+    news = f'{pref}2026-11/index.html'
+    n_nodes = _graph_nodes(news)
+    n_arts = [n for n in n_nodes if n.get('@type') == 'Article']
+    n_pers = [n for n in n_nodes if n.get('@type') == 'Person' and n.get('@id') == 'https://tedsmandarin.ca/faculty/#jordan-wang']
+    auth_str = json.dumps(n_arts[0].get('author', '')) if n_arts else ''
+    if not n_pers or 'jordan-wang' not in auth_str:
+        fail(f"[AEO Gate 13 Named Authorship] {news}: Article author missing linked Director Person entity")
+
 if errors:
-    print(f"SEO/GEO AUDIT FAILED ({len(errors)} issue(s)):")
+    print(f"SEO/GEO/AEO AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:
         print("  -", e)
     sys.exit(1)
 
 print(
-    f"SEO/GEO AUDIT PASSED (12/12 gates): {len(pages)} unique-title/meta/freshness pages, {total_imgs} images with alt & "
-    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/feed/GEO parity, {len(sm_locs)} sitemap URLs, "
-    f"0 orphan/dead-end pages, 0 duplicate schemas, and 0 broken links!"
+    f"SEO/GEO/AEO AUDIT PASSED (13/13 gates): {len(pages)} unique-title/meta/freshness pages, {total_imgs} images with alt & "
+    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/feed/GEO/AEO parity, {len(sm_locs)} sitemap URLs, "
+    f"0 orphan/dead-end pages, 0 duplicate schemas/attrs, and 0 broken links!"
 )
+
