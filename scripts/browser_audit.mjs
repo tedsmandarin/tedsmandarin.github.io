@@ -295,6 +295,13 @@ try {
         }
       }
     }
+    const lsItems = res.lhr.audits['layout-shift-elements']?.details?.items || [];
+    for (const it of lsItems.slice(0, 3)) {
+      if (it.score > 0.01) {
+        const sel = it.node?.selector || it.node?.snippet || 'unknown';
+        diag.push(`cls(${it.score.toFixed(3)}):${sel.slice(0, 60)}`);
+      }
+    }
 
     lhRows.push({
       route,

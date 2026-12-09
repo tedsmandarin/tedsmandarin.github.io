@@ -5212,10 +5212,10 @@ html.dark .nav-search-btn .ns-kbd {
   margin-bottom: 8px;
 }
 #pf-app {
-  min-height: 620px;
+  min-height: 760px;
 }
 @media (max-width: 780px) {
-  #pf-app { min-height: 760px; }
+  #pf-app { min-height: 920px; }
 }
 .pf-lead {
   color: var(--muted);
