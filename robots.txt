@@ -106,4 +106,13 @@ Allow: /
 User-agent: DeepSeekBot
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: BraveBot
+Allow: /
+
 Sitemap: https://tedsmandarin.ca/sitemap.xml
