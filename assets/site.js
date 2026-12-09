@@ -8,11 +8,13 @@
   var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].forEach(function(l){l.classList.remove('on')})});(links[e.target.id]||[]).forEach(function(l){l.classList.add('on')});var bar=document.querySelector('.issue-bar ul'),cur=bar&&bar.querySelector('a.on');if(cur&&bar.scrollWidth>bar.clientWidth){bar.scrollTo({left:cur.offsetLeft-bar.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
   Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s)});
 
-  // reveal
+  // reveal (progressive enhancement: visible by default without JS)
   var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(el){ro.observe(el)});
+  if(els.length&&'IntersectionObserver' in window&&!(matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){
+    document.documentElement.classList.add('has-reveal');
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px'});
+    els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight){el.classList.add('in')}else{ro.observe(el)}});
+    setTimeout(function(){els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*1.2)el.classList.add('in')})},1200);
   }else els.forEach(function(el){el.classList.add('in')});
 
   // tabs (arrow keys supported)
@@ -227,11 +229,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var isHome=/^\/(hk\/|en\/)?$/.test(location.pathname);var isShortHub=/\/(about-us|programs|contact|give|archive|notices)\/?$/.test(location.pathname);var isFaq=document.querySelectorAll("h2.faq-cat").length>=3;if(!bar&&!isFaq&&(isHome||isShortHub||items.length<5))return;
     var btn=document.createElement('button');btn.type='button';btn.className='pg-toc-tab';btn.textContent=label;btn.setAttribute('aria-expanded','false');
     var nav=document.createElement('nav');nav.className='pg-toc';nav.setAttribute('aria-label',label);
-    nav.innerHTML='<b>'+label+'</b><ul>'+items.map(function(x){return '<li><a href="'+(x.href||'#'+x.id)+'">'+x.text.replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
+    nav.innerHTML='<div class="pg-toc-hd"><b>'+label+'</b><button type="button" class="pg-toc-close" aria-label="收起目录" title="收起目录">‹</button></div><ul>'+items.map(function(x){return '<li><a href="'+(x.href||'#'+x.id)+'">'+x.text.replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
     document.body.appendChild(btn);document.body.appendChild(nav);
     var KEY='teds-toc-closed';
     function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('toc-pinned',o);try{localStorage.setItem(KEY,o?'':'1')}catch(e){}}
-    btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
+    btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});var xbtn=nav.querySelector('.pg-toc-close');if(xbtn)xbtn.addEventListener('click',function(){set(false)});
     var closed=false;try{closed=localStorage.getItem(KEY)==='1'}catch(e){}
     set(!closed);
     var links=[].slice.call(nav.querySelectorAll('a'));
