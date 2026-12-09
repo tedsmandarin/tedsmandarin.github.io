@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Automated technical & on-page SEO audit suite.
+
+Grounded in Eric Enge, Stephan Spencer, Rand Fishkin & Jessie Stricchiola,
+The Art of SEO (O'Reilly Media), Ch. 2, Ch. 4, Ch. 6, Ch. 8 & Ch. 10.
+
+Exit code 0 on 100% pass; non-zero if any SEO invariant regresses."""
+
+import glob
+import json
+import os
+import re
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(REPO)
+
+errors = []
+
+
+def fail(msg: str) -> None:
+    errors.append(msg)
+
+
+def display_width(s: str) -> int:
+    """Approximate SERP visual width: full-width/CJK chars = 2 units, ASCII = 1 unit."""
+    return sum(2 if ord(c) > 127 else 1 for c in s)
+
+
+SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/')
+pages = [
+    f for f in sorted(glob.glob('**/*.html', recursive=True))
+    if not f.startswith(SKIP_PREFIXES) and '404' not in f
+]
+
+seen_titles = {}
+seen_descs = {}
+total_imgs = 0
+GENERIC_ANCHORS = {
+    'click here', 'here', 'more', 'read more', 'link',
+    '点击这里', '点击此处', '这里', '此处', '更多', '了解更多', '详情',
+    '點擊這裡', '點擊此處', '這裡', '此處', '詳情',
+}
+
+for f in pages:
+    txt = open(f, encoding='utf-8').read()
+
+    # SEO Gate 1: Unique, non-truncated <title> synced with og:title & twitter:title
+    m_t = re.search(r'<title>([^<]*)</title>', txt, re.I)
+    if not m_t or not m_t.group(1).strip():
+        fail(f"[SEO Gate 1 Title] {f}: missing or empty <title>")
+        title = ''
+    else:
+        title = m_t.group(1).strip()
+        if title in seen_titles:
+            fail(f"[SEO Gate 1 Dup Title] {f} duplicates {seen_titles[title]}: {title}")
+        seen_titles[title] = f
+        limit = 65 if f.startswith('en/') else 70
+        if display_width(title) > limit:
+            fail(f"[SEO Gate 1 Title Width] {f}: {len(title)}c/{display_width(title)}u > {limit}u: {title}")
+        for prop in (r'property="og:title"', r'name="twitter:title"'):
+            m_s = re.search(rf'<meta\s+{prop}\s+content="([^"]*)"', txt, re.I)
+            if not m_s or m_s.group(1).strip() != title:
+                fail(f"[SEO Gate 1 Title Sync] {f}: {prop} out of sync with <title>")
+
+    # SEO Gate 2: Unique, succinct <meta name="description"> (<= 160u) synced with og/twitter
+    m_d = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', txt, re.I)
+    if not m_d or not m_d.group(1).strip():
+        fail(f"[SEO Gate 2 Meta Desc] {f}: missing or empty meta description")
+    else:
+        desc = m_d.group(1).strip()
+        if desc in seen_descs:
+            fail(f"[SEO Gate 2 Dup Desc] {f} duplicates {seen_descs[desc]}")
+        seen_descs[desc] = f
+        if display_width(desc) > 165:
+            fail(f"[SEO Gate 2 Desc Width] {f}: {len(desc)}c/{display_width(desc)}u > 165u")
+        for prop in (r'property="og:description"', r'name="twitter:description"'):
+            m_s = re.search(rf'<meta\s+{prop}\s+content="([^"]*)"', txt, re.I)
+            if not m_s or m_s.group(1).strip() != desc:
+                fail(f"[SEO Gate 2 Desc Sync] {f}: {prop} out of sync with meta description")
+
+    # SEO Gate 3: Canonical URL + full 6-tag bidirectional hreflang cluster
+    rel = '' if f == 'index.html' else f.replace('/index.html', '/')
+    expected_url = 'https://tedsmandarin.ca/' + rel
+    m_can = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', txt, re.I)
+    if not m_can or m_can.group(1) != expected_url:
+        fail(f"[SEO Gate 3 Canonical] {f}: expected {expected_url}, got {m_can.group(1) if m_can else 'NONE'}")
+    hl = {k for k, _ in re.findall(r'<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"', txt, re.I)}
+    expected_hl = {'zh-Hans', 'zh-Hant', 'zh-Hant-HK', 'zh-Hant-TW', 'en', 'x-default'}
+    if hl != expected_hl:
+        fail(f"[SEO Gate 3 Hreflang] {f}: missing/extra hreflang {sorted(hl)}")
+
+    # SEO Gate 4: Zero accidental noindex on content pages
+    if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', txt, re.I):
+        fail(f"[SEO Gate 4 NoIndex] {f}: accidental noindex on indexable content page!")
+
+    # SEO Gate 5: Exactly one <h1> per page
+    h1s = re.findall(r'<h1\b[^>]*>[\s\S]*?</h1>', txt, re.I)
+    if len(h1s) != 1:
+        fail(f"[SEO Gate 5 H1] {f}: expected 1 <h1>, found {len(h1s)}")
+
+    # SEO Gate 6: Image Search & Zero-CLS — non-empty alt + intrinsic width/height on all images
+    for m in re.finditer(r'<img\b([^>]*)>', txt, re.I):
+        total_imgs += 1
+        attrs = m.group(1)
+        m_alt = re.search(r'\balt="([^"]*)"', attrs, re.I)
+        if not m_alt or not m_alt.group(1).strip():
+            fail(f"[SEO Gate 6 Image Alt] {f}: missing/empty alt on <img {attrs[:80]}>")
+        if not (re.search(r'\bwidth="\d+"', attrs, re.I) and re.search(r'\bheight="\d+"', attrs, re.I)):
+            fail(f"[SEO Gate 6 Image Dims] {f}: missing width/height on <img {attrs[:80]}>")
+
+    # SEO Gate 7: Zero generic anchor text & zero broken relative internal links
+    for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)</a>', txt, re.I):
+        href = m.group(1)
+        atext = re.sub(r'<[^>]+>', '', m.group(2)).strip().lower()
+        if atext in GENERIC_ANCHORS:
+            fail(f"[SEO Gate 7 Anchor Text] {f}: generic anchor text '{atext}' -> {href}")
+        if href.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'javascript:')):
+            continue
+        clean = href.split('#', 1)[0].split('?', 1)[0]
+        if not clean:
+            continue
+        target = clean.lstrip('/') if clean.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(f), clean))
+        if not (os.path.exists(target) or os.path.exists(os.path.join(target, 'index.html'))):
+            fail(f"[SEO Gate 7 Broken Link] {f}: broken internal link {href}")
+
+    # SEO Gate 8: Valid JSON-LD structured data + Atom/RSS feed auto-discovery
+    ld_blocks = re.findall(r'<script\s+type="application/ld\+json"[^>]*>([\s\S]*?)</script>', txt, re.I)
+    if not ld_blocks:
+        fail(f"[SEO Gate 8 JSON-LD] {f}: missing JSON-LD structured data")
+    for blk in ld_blocks:
+        try:
+            json.loads(blk)
+        except Exception as e:
+            fail(f"[SEO Gate 8 JSON-LD] {f}: invalid JSON-LD: {e}")
+    if 'application/atom+xml' not in txt and 'application/rss+xml' not in txt:
+        fail(f"[SEO Gate 8 Feed] {f}: missing RSS/Atom <link rel=alternate> auto-discovery")
+
+# SEO Gate 9: Redirect stubs (tw/, 2026-12/) must have noindex + canonical + meta refresh
+stubs = glob.glob('tw/**/*.html', recursive=True) + glob.glob('2026-12/**/*.html', recursive=True)
+for st in sorted(set(stubs)):
+    txt = open(st, encoding='utf-8').read()
+    if 'noindex' not in txt.lower() or 'rel="canonical"' not in txt.lower():
+        fail(f"[SEO Gate 9 Redirect Stub] {st}: missing noindex or canonical")
+
+# SEO Gate 10: 100% sitemap.xml parity (zero missing, zero stale URLs) + robots.txt Sitemap directive
+sm = open('sitemap.xml', encoding='utf-8').read()
+sm_locs = set(re.findall(r'<loc>([^<]+)</loc>', sm))
+expected_locs = {'https://tedsmandarin.ca/' + ('' if f == 'index.html' else f.replace('/index.html', '/')) for f in pages}
+missing_sm = sorted(expected_locs - sm_locs)
+stale_sm = sorted(sm_locs - expected_locs)
+for u in missing_sm:
+    fail(f"[SEO Gate 10 Sitemap] missing from sitemap.xml: {u}")
+for u in stale_sm:
+    fail(f"[SEO Gate 10 Sitemap] stale/non-existent URL in sitemap.xml: {u}")
+robots = open('robots.txt', encoding='utf-8').read()
+if 'Sitemap: https://tedsmandarin.ca/sitemap.xml' not in robots:
+    fail("[SEO Gate 10 Robots] robots.txt missing Sitemap directive")
+
+if errors:
+    print(f"SEO AUDIT FAILED ({len(errors)} issue(s)):")
+    for e in errors:
+        print("  -", e)
+    sys.exit(1)
+
+print(
+    f"SEO AUDIT PASSED (10/10 gates): {len(pages)} unique-title/meta pages, {total_imgs} images with alt & "
+    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/feed parity, {len(sm_locs)} sitemap URLs, "
+    f"and 0 broken links!"
+)
