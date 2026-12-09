@@ -253,12 +253,20 @@ def main() -> int:
     if sync_sitemap(changed_urls, today, args.dry_run):
         print(f"[auto_freshness] synced sitemap.xml ({len(changed_urls)} updated URL(s))")
 
-    # 5. deterministically recompile llms-full.txt & sync llms.txt from live HTML whenever content changed
+    # 5. Deterministically recompile llms-full.txt & sync llms.txt from live HTML whenever content changed
     if content_changed or "llms.txt" in changed_set or "llms-full.txt" in changed_set:
         cmd = [sys.executable, "scripts/generate_llms_full.py", "--date", today]
         if args.dry_run:
             cmd.append("--dry-run")
         subprocess.run(cmd, check=True)
+
+    # 6. Auto-sync Atom feed.xml whenever any newsletter issue (YYYY-MM/index.html) is added or edited
+    newsletter_changed = any(re.match(r"^20\d\d-[01]\d/index\.html$", f) for f in changed_set)
+    if newsletter_changed or "feed.xml" in changed_set:
+        fcmd = [sys.executable, "scripts/generate_feed.py"]
+        if args.dry_run:
+            fcmd.append("--dry-run")
+        subprocess.run(fcmd, check=True)
 
     return 0
 
