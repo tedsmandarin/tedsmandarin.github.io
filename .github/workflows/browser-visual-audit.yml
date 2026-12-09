@@ -1,0 +1,58 @@
+name: Browser Visual, Accessibility & Lighthouse Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "assets/*.css"
+      - "assets/*.js"
+      - "scripts/browser_audit.mjs"
+      - ".github/workflows/browser-visual-audit.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "assets/*.css"
+      - "assets/*.js"
+      - "scripts/browser_audit.mjs"
+      - ".github/workflows/browser-visual-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-visual-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright Core & Lighthouse in isolated temp directory
+        run: |
+          mkdir -p /tmp/audit-tools
+          npm --prefix /tmp/audit-tools install --no-save --no-audit --no-fund playwright-core@1.50.1 lighthouse@12.4.0
+
+      - name: Run Multi-Breakpoint Overflow & Lighthouse Audit
+        run: |
+          set +e
+          node scripts/browser_audit.mjs \
+            --tools-dir /tmp/audit-tools \
+            --chrome /usr/bin/google-chrome \
+            --summary /tmp/browser-audit.md
+          STATUS=$?
+          set -e
+          if [ -f /tmp/browser-audit.md ]; then
+            cat /tmp/browser-audit.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $STATUS
