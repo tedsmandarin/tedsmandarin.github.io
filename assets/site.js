@@ -415,15 +415,15 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var L = {
     btnText: '搜索',
     btnAria: '站内搜索',
-    btnTitle: '站内搜索（快捷键 /）',
+    btnTitle: '站内搜索（快捷键/）',
     placeholder: '搜索学位课程、学杂费、师资、常见问题…',
     close: '关闭搜索',
     quickTitle: '常用搜索',
     quick: ['道学硕士', '神学硕士', '学杂费', '奖助学金', '三一教师', '招生说明会'],
     loading: '正在载入搜索索引…',
-    empty: '未找到与“{q}”相关的内容，请尝试其他关键词（如 MDiv、学杂费、奖助学金）。',
+    empty: '未找到与“{q}”相关的内容，请尝试其他关键词（如MDiv、学杂费、奖助学金）。',
     err: '搜索索引暂时无法载入，请稍后重试。',
-    hint: '按 ↑ ↓ 选择，Enter 跳转，Esc 关闭'
+    hint: '按↑↓选择，Enter跳转，Esc关闭'
   };
   var nav = document.getElementById('navlist');
 
