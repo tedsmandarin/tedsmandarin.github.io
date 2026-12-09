@@ -664,7 +664,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function loadIndex(){
     if (indexData || loading) return;
     loading = true;
-    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209l')
+    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209m')
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(d){ if (!Array.isArray(d)) throw new Error('Invalid index'); indexData = d; loading = false; if (!dlg.hidden && inp.value.trim()) renderResults(inp.value); })
       .catch(function(){ loading = false; setMsg(L.err); });
