@@ -1,0 +1,107 @@
+name: Auto Freshness, Sitemap & SRI Sync
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - ".github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: auto-freshness-main
+  cancel-in-progress: false
+
+jobs:
+  sync-freshness:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'chore(auto):')
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync CSS parity, SRI hashes, selective dateModified, sitemap & llms dates
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          python3 scripts/auto_freshness.py --before "${BEFORE_SHA}" --after HEAD
+
+      - name: Check for generated updates
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify all 25 Security + SEO/GEO audit gates before committing
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python3 scripts/security_audit.py
+          python3 scripts/seo_audit.py
+
+      - name: Commit and push synchronized metadata
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(auto): sync dateModified, sitemap lastmod, SRI & llms freshness"
+          git push origin HEAD:main
+
+      - name: Trigger GitHub Pages rebuild for auto-synced commit
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
+          sleep 75
+
+      - name: Notify IndexNow (Bing & ChatGPT Search) after auto-sync
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          host = pathlib.Path("CNAME").read_text(encoding="utf-8").strip()
+          key = pathlib.Path("7d3f2c8a91b64e5fa0c2d4e6b8a1f305.txt").read_text(encoding="utf-8").strip()
+
+          tree = ET.parse("sitemap.xml")
+          urls = [
+              loc.text.strip()
+              for loc in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+              if loc.text and loc.text.strip()
+          ]
+          for extra in (f"https://{host}/llms.txt", f"https://{host}/llms-full.txt"):
+              if extra not in urls:
+                  urls.append(extra)
+
+          payload = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              body = resp.read().decode("utf-8", "ignore")
+              print(f"IndexNow submitted {len(urls)} URLs -> HTTP {resp.status} {body}")
+              if resp.status not in (200, 202):
+                  sys.exit(1)
+          PY
