@@ -3251,3 +3251,134 @@ html[lang="en"] main li {
   font-size: 1.0625rem;
   line-height: 1.42;
 }
+
+/* ==========================================================================
+   SYSTEMATIC OVERLAP & COLLISION FIXES (ALL 20 PAGES x 3 VIEWPORTS)
+   ========================================================================== */
+
+/* 1. /2026-11/ journal article cards (.card.pub) vs /publications/ book cards (li.pub) */
+article.card.pub {
+  display: block !important;
+  grid-template-columns: none !important;
+  padding: 24px 26px !important;
+}
+article.card.pub .venue {
+  display: block;
+  margin-bottom: 8px;
+}
+article.card.pub h4 {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+article.card.pub .en-t {
+  margin: 0 0 8px;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+article.card.pub .by {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+article.card.pub details {
+  margin-top: 8px;
+}
+
+/* 2. /programs/degree/ expanded course checklists (.ck-t inside .ck-or / .ck-or.n3) */
+.ck-g {
+  overflow-x: auto;
+}
+.ck-alt {
+  min-width: 0;
+  overflow: hidden;
+}
+table.ck-t {
+  min-width: 0 !important;
+  width: 100% !important;
+  table-layout: auto;
+}
+table.ck-t td {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.ck-or .ck-t td.c {
+  width: 7.2em;
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: top;
+}
+.ck-or.n3 .ck-t tbody tr {
+  display: block;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ck-or.n3 .ck-t tbody tr:last-child {
+  border-bottom: 0;
+}
+.ck-or.n3 .ck-t td {
+  display: block;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.ck-or.n3 .ck-t td.c {
+  font-size: 0.82rem;
+  margin-bottom: 2px;
+  color: var(--gold-d);
+}
+
+/* 3. /faculty/ core faculty card portrait safe lane (no overlap with title/name) */
+.fc li:has(.fc-ph) > em,
+.fc li:has(.fc-ph) > i,
+.fc li:has(.fc-ph) > b {
+  padding-right: 0 !important;
+  margin-right: 84px !important;
+}
+
+/* 4. Desktop .pg-toc stops cleanly above .fs-ctl; toggle tab sits cleanly outside rail */
+@media (min-width: 1024px) {
+  .pg-toc {
+    top: var(--nav-h) !important;
+    bottom: 68px !important;
+    padding-bottom: 24px !important;
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-toc-tab[aria-expanded="true"] {
+    left: 224px !important;
+    top: calc(var(--nav-h) + 20px) !important;
+    bottom: auto !important;
+    border-radius: 0 6px 6px 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+/* 5. Strict non-overlapping vertical stack for bottom-right fixed controls across all viewports */
+.chat-fab {
+  right: 20px;
+  bottom: 18px;
+}
+.top {
+  right: 20px;
+  bottom: 72px;
+}
+.toc-fab {
+  right: 20px !important;
+  bottom: 124px !important;
+}
+@media (max-width: 768px) {
+  .chat-fab {
+    right: 14px !important;
+    bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+  }
+  .top {
+    right: 17px !important;
+    bottom: calc(124px + env(safe-area-inset-bottom)) !important;
+  }
+  .toc-fab {
+    right: 14px !important;
+    bottom: calc(174px + env(safe-area-inset-bottom)) !important;
+  }
+}
