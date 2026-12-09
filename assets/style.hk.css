@@ -3486,3 +3486,10 @@ footer .foot-copy {
     margin-right: auto;
   }
 }
+
+/* Slightly slimmer row-header column in degree comparison table for cleaner single-line cells */
+@media (min-width: 761px) {
+  .pg .ftable tbody th {
+    width: 14%;
+  }
+}
