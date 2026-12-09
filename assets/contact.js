@@ -9,25 +9,25 @@
     zh: {
       ok: '已发送，谢谢！我们会回复到：{a}。如果这个地址有误，请重新填写并再发送一次。',
       badName: '请先填写您的姓名。',
-      badEmail: '请填写有效的 Email 地址（例如 name@example.com）。',
+      badEmail: '请填写有效的Email地址（例如name@example.com）。',
       badMsg: '请填写您想询问的问题。',
-      mis: '两次输入的 Email 不一致，请检查。',
-      dym: '您是不是想填 {s}？',
-      dymUse: '改用 {s}',
-      dymKeep: '保留 {a} 并发送',
-      err: '暂时无法发送，请直接发邮件到 mandarin.teds@twu.ca。',
+      mis: '两次输入的Email不一致，请检查。',
+      dym: '您是不是想填{s}？',
+      dymUse: '改用{s}',
+      dymKeep: '保留{a}并发送',
+      err: '暂时无法发送，请直接发邮件到mandarin.teds@twu.ca。',
       wait: '发送中…'
     },
     hk: {
       ok: '已發送，謝謝！我們會回覆到：{a}。如果這個地址有誤，請重新填寫並再發送一次。',
       badName: '請先填寫您的姓名。',
-      badEmail: '請填寫有效的 Email 地址（例如 name@example.com）。',
+      badEmail: '請填寫有效的Email地址（例如name@example.com）。',
       badMsg: '請填寫您想詢問的問題。',
-      mis: '兩次輸入的 Email 不一致，請檢查。',
-      dym: '您是不是想填 {s}？',
-      dymUse: '改用 {s}',
-      dymKeep: '保留 {a} 並發送',
-      err: '暫時無法發送，請直接發郵件到 mandarin.teds@twu.ca。',
+      mis: '兩次輸入的Email不一致，請檢查。',
+      dym: '您是不是想填{s}？',
+      dymUse: '改用{s}',
+      dymKeep: '保留{a}並發送',
+      err: '暫時無法發送，請直接發郵件到mandarin.teds@twu.ca。',
       wait: '發送中…'
     },
     en: {
@@ -83,8 +83,8 @@
         }
       }[lang];
       var RES = {
-        zh: { intl: '国际学生（含全线上海外修读）', ca: '加拿大永居 / 公民' },
-        hk: { intl: '國際學生（含全線上海外修讀）', ca: '加拿大永居 / 公民' },
+        zh: { intl: '国际学生（含全线上海外修读）', ca: '加拿大永居／公民' },
+        hk: { intl: '國際學生（含全線上海外修讀）', ca: '加拿大永居／公民' },
         en: { intl: 'International / Online Abroad', ca: 'Canadian PR / Citizen' }
       }[lang];
       var bannerText = '';
