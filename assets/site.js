@@ -303,10 +303,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       if (!el.offsetParent || !CJK.test(el.textContent)) continue;
       if (el.querySelector("p,li,ul,ol,table,div,blockquote")) continue;
       var info = orphanInfo(el);
-      if (!info || info.count === 0 || info.count > 2) continue;
+      if (!info || info.count !== 1) continue;
       var steps = (el.tagName === "TD" || el.tagName === "H3" || el.tagName === "H4")
-        ? ["-0.01em", "-0.02em", "-0.03em", "-0.04em", "-0.05em"]
-        : ["-0.008em", "-0.016em", "-0.024em", "-0.032em", "-0.04em"];
+        ? ["-0.008em", "-0.016em", "-0.025em"]
+        : ["-0.006em", "-0.012em", "-0.018em"];
       var fixed = false;
       for (var k = 0; k < steps.length; k++) {
         el.style.letterSpacing = steps[k];
