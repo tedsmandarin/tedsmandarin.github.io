@@ -3494,3 +3494,157 @@ footer .foot-copy {
     width: 14%;
   }
 }
+
+/* ==========================================================================
+   UNIFIED SITE-WIDE TYPOGRAPHIC PROPORTIONS & HIERARCHY
+   Eliminates inverted hierarchies & tiny labels across all 20 pages (ZH/HK/EN)
+   ========================================================================== */
+
+/* 1. Navigation bar: legible 15px ZH / 14px EN without crowding >= 1160px */
+@media (min-width: 1160px) {
+  .nav ul a {
+    font-size: 15px;
+  }
+  html[lang="en"] .nav ul a {
+    font-size: 14px;
+  }
+  .nav ul.sub a {
+    font-size: 14.5px;
+  }
+  .nav ul.sub2 a {
+    font-size: 14px;
+  }
+  .nav .lang-dd summary,
+  .nav > .wrap > .btn {
+    font-size: 14px;
+  }
+}
+
+/* 2. Hero secondary elements (calligraphy caption & bottom quick links) */
+.hero.slim#home .ha-k {
+  font-size: 0.9375rem; /* 15px */
+}
+.hero.slim#home .ha-go {
+  font-size: 0.9375rem; /* 15px */
+}
+.hero.slim#home .hero-links {
+  font-size: 0.96875rem; /* 15.5px */
+}
+
+/* 3. Newsletter cover hero: harmonize with homepage classical proportions */
+.hero:not(.slim) h1 {
+  font-size: clamp(2.05rem, 4.1vw, 3.4rem) !important; /* ~54.4px max */
+  line-height: 1.18 !important;
+}
+.hero:not(.slim) h1 small {
+  font: 600 clamp(0.9375rem, 1.15vw, 1.0625rem)/1.25 var(--sans) !important; /* 17px max */
+  letter-spacing: 0.22em !important;
+}
+html[lang="en"] .hero:not(.slim) h1 small {
+  font-size: clamp(0.875rem, 1.05vw, 0.96875rem) !important;
+  letter-spacing: 0.18em !important;
+}
+.hero:not(.slim) .ib-theme {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem); /* 36px max, clearly below 54px H1 */
+}
+
+/* 4. Clear H1 -> H2 -> H3 -> H4 hierarchy on all inner & landing pages */
+.sec-head h1 {
+  font-size: clamp(1.8rem, 3.2vw, 2.65rem) !important; /* 42.4px max */
+  line-height: 1.2 !important;
+}
+.sec-head h2 {
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem) !important; /* 33.6px max */
+  line-height: 1.25 !important;
+}
+.sec-head .eyebrow {
+  font-size: 0.875rem; /* 14px */
+  letter-spacing: 0.16em;
+}
+.pg h2,
+.faq-cat {
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem); /* 29.6px max */
+  line-height: 1.3;
+}
+.pg h3 {
+  font-size: 1.375rem; /* 22px */
+  line-height: 1.38;
+}
+.pg h4,
+.fp h4 {
+  font-size: 1.15625rem; /* 18.5px (never smaller than 17.5px body!) */
+  line-height: 1.45;
+}
+.mission-about h2 {
+  font-size: 1.4375rem; /* 23px (clearly above 18.5px prose) */
+  line-height: 1.35;
+}
+
+/* 5. Homepage & inner cards: crisp >= 1.22x heading-to-body ratio, no inverted H3 > H2 */
+.feature .date {
+  font-size: 0.9375rem; /* 15px */
+  letter-spacing: 0.12em;
+}
+.feature h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.875rem) !important; /* 30px max, cleanly below 33.6px H2 */
+  line-height: 1.28;
+}
+.notice:has(.pin):not(.past) h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem); /* 29.6px max */
+  line-height: 1.3;
+}
+.notice h3,
+#notices .notice:not(:has(.pin)) h3 {
+  font-size: 1.21875rem; /* 19.5px over 16px body (1.22x) */
+  line-height: 1.4;
+}
+.notice .tag,
+.notice:has(.pin):not(.past) .pin {
+  font-size: 0.84375rem; /* 13.5px */
+}
+.notice .notice-link {
+  font-size: 0.96875rem; /* 15.5px */
+}
+.card.subscribe h3 {
+  font-size: 1.28125rem !important; /* 20.5px */
+  line-height: 1.38;
+}
+.faq h3 {
+  font-size: 1.25rem !important; /* 20px over 16px answer (1.25x) */
+  line-height: 1.45;
+}
+.course h4,
+.e-head h4,
+.gc h4,
+.pub h3,
+.issue-card h3 {
+  font-size: 1.21875rem; /* 19.5px */
+  line-height: 1.42;
+}
+.issue-card h3.ic-theme {
+  font-size: 1.5rem; /* 24px */
+}
+.crumbs,
+figcaption,
+.en-fig figcaption {
+  font-size: 0.90625rem; /* 14.5px */
+}
+
+/* 6. Fix inverted headings in Footer (h2 > links) and Left Outline (.pg-toc b >= links) */
+footer h2,
+.foot-grid h2,
+.foot-rel h2,
+.foot-legal .legal-col h2 {
+  font-size: 0.96875rem !important; /* 15.5px bold gold over 15px links */
+  letter-spacing: 0.1em;
+}
+@media (min-width: 1024px) {
+  .pg-toc b {
+    font-size: 0.90625rem; /* 14.5px bold title */
+    letter-spacing: 0.1em;
+  }
+  .pg-toc a {
+    font-size: 0.90625rem; /* 14.5px links */
+    line-height: 1.48;
+  }
+}
