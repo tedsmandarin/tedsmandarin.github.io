@@ -40,7 +40,7 @@ def resolve_local(html_file: str, url: str):
 
 
 # Gates 1–6. HTML Security Audit (Zero inline JS/handlers, Strict CSP + Trusted Types, SRI, HTTPS, noopener)
-SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/')
+SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/', 'apply/', 'info/', 'forum/')
 tag_re = re.compile(
     r'<(script\b[^>]*\bsrc=|link\b[^>]*\brel=["\']stylesheet["\'][^>]*\bhref=)["\']([^"\']+)["\']([^>]*)>',
     re.I,

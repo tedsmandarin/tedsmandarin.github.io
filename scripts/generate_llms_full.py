@@ -145,14 +145,17 @@ def extract_faculty() -> str:
             em = re.search(r"<em[^>]*>([\s\S]*?)</em>", li, re.I)
             it = re.search(r"<i[^>]*>([\s\S]*?)</i>", li, re.I)
             b = re.search(r"<b[^>]*>([\s\S]*?)</b>", li, re.I)
-            sp = re.findall(r"<span[^>]*>([\s\S]*?)</span>", li, re.I)
+            sp_deg = re.findall(r"<span>([\s\S]*?)</span>", li, re.I)
+            sp_tags = re.findall(r'<span\s+class="fc-tag"[^>]*>([\s\S]*?)</span>', li, re.I)
             href = re.search(r'href="([^"]+)"', b.group(1), re.I) if b else None
             name = clean_text(b.group(1)) if b else ""
             role_parts = [clean_text(x.group(1)) for x in (em, it) if x and clean_text(x.group(1))]
-            degree = clean_text(sp[-1]) if sp else ""
+            degree = clean_text(sp_deg[0]) if sp_deg else ""
+            topics = "、".join(clean_text(t) for t in sp_tags if clean_text(t))
             link_str = f"（TWU 教师页：{href.group(1)}）" if href else ""
             role_str = "、".join(role_parts)
-            detail = "，".join(x for x in (role_str, degree) if x)
+            detail_parts = [x for x in (role_str, degree, f"研究与演讲领域：{topics}" if topics else "") if x]
+            detail = "，".join(detail_parts)
             if name:
                 lines.append(f"- **{name}**：{detail}{link_str}")
 

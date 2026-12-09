@@ -27,7 +27,7 @@ def display_width(s: str) -> int:
     return sum(2 if ord(c) > 127 else 1 for c in s)
 
 
-SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/')
+SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/', 'apply/', 'info/', 'forum/')
 pages = [
     f for f in sorted(glob.glob('**/*.html', recursive=True))
     if not f.startswith(SKIP_PREFIXES) and '404' not in f
@@ -312,15 +312,74 @@ for pref in ('', 'hk/', 'en/'):
     if not n_pers or 'jordan-wang' not in auth_str:
         fail(f"[AEO Gate 13 Named Authorship] {news}: Article author missing linked Director Person entity")
 
+# PR / Content Gate 14: New Rules of Marketing & PR (David Meerman Scott, 8th Ed., 2022)
+# Verifies zero cross-language link leaks in hk/ & en/, trilingual Atom 1.0 newsroom feeds,
+# low-bandwidth brochure PDF (<= 3.5 MB), Online Newsroom filter & Media Kit,
+# Faculty Expert publications cross-links, and spoken short-URL redirect stubs.
+import xml.etree.ElementTree as _ET
+
+for pref in ('hk/', 'en/'):
+    for f in [p for p in pages if p.startswith(pref)]:
+        txt = open(f, encoding='utf-8').read()
+        for sec in ('main', 'footer'):
+            m_sec = re.search(rf'<{sec}\b[^>]*>([\s\S]*?)</{sec}>', txt, re.I)
+            if not m_sec:
+                continue
+            for href in re.findall(r'<a\b[^>]*href="([^"]+)"', m_sec.group(1), re.I):
+                if href.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'javascript:')):
+                    continue
+                clean = href.split('#', 1)[0].split('?', 1)[0]
+                if not clean:
+                    continue
+                target = clean.lstrip('/') if clean.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(f), clean))
+                if target.startswith(('assets/', 'downloads/', '2026-11/img')):
+                    continue
+                if not target.startswith(pref.rstrip('/')):
+                    fail(f"[PR Gate 14 Cross-Lang Leak] {f} ({sec}): {href} escapes {pref}")
+
+for feed_f in ('feed.xml', 'hk/feed.xml', 'en/feed.xml'):
+    if not os.path.isfile(feed_f):
+        fail(f"[PR Gate 14 Trilingual RSS] missing {feed_f}")
+    else:
+        try:
+            root = _ET.fromstring(open(feed_f, encoding='utf-8').read())
+            entries = root.findall('{http://www.w3.org/2005/Atom}entry')
+            if len(entries) < 5:
+                fail(f"[PR Gate 14 Trilingual RSS] {feed_f}: expected >=5 entries (newsletters+notices), found {len(entries)}")
+        except Exception as e:
+            fail(f"[PR Gate 14 Trilingual RSS] {feed_f}: invalid XML: {e}")
+
+brochure_pdf = 'downloads/teds-mandarin-admissions-brochure.pdf'
+if os.path.isfile(brochure_pdf) and os.path.getsize(brochure_pdf) > 3_500_000:
+    fail(f"[PR Gate 14 Low-Bandwidth PDF] {brochure_pdf} exceeds 3.5 MB ({os.path.getsize(brochure_pdf)} bytes)")
+
+for pref in ('', 'hk/', 'en/'):
+    nr = open(f'{pref}notices/index.html', encoding='utf-8').read()
+    for token in ('id="nr-controls"', 'id="media-kit"', 'id="forum"', 'assets/newsroom.js'):
+        if token not in nr:
+            fail(f"[PR Gate 14 Newsroom] {pref}notices/index.html missing {token}")
+    fc = open(f'{pref}faculty/index.html', encoding='utf-8').read()
+    for anchor in ('../publications/#wang', '../publications/#ge', '../publications/#tong', 'topic=speaking'):
+        if anchor not in fc:
+            fail(f"[PR Gate 14 Faculty Expert] {pref}faculty/index.html missing {anchor}")
+
+for short_stub in ('apply/index.html', 'info/index.html', 'forum/index.html'):
+    if not os.path.isfile(short_stub):
+        fail(f"[PR Gate 14 Short URL] missing {short_stub}")
+    else:
+        st_txt = open(short_stub, encoding='utf-8').read()
+        if 'noindex' not in st_txt.lower() or 'rel="canonical"' not in st_txt.lower():
+            fail(f"[PR Gate 14 Short URL] {short_stub} missing noindex or canonical")
+
 if errors:
-    print(f"SEO/GEO/AEO AUDIT FAILED ({len(errors)} issue(s)):")
+    print(f"SEO/GEO/AEO/PR AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:
         print("  -", e)
     sys.exit(1)
 
 print(
-    f"SEO/GEO/AEO AUDIT PASSED (13/13 gates): {len(pages)} unique-title/meta/freshness pages, {total_imgs} images with alt & "
-    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/feed/GEO/AEO parity, {len(sm_locs)} sitemap URLs, "
-    f"0 orphan/dead-end pages, 0 duplicate schemas/attrs, and 0 broken links!"
+    f"SEO/GEO/AEO/PR AUDIT PASSED (14/14 gates): {len(pages)} unique-title/meta/freshness pages, {total_imgs} images with alt & "
+    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/trilingual-feed/GEO/AEO/PR parity, {len(sm_locs)} sitemap URLs, "
+    f"0 cross-lang leaks, 0 orphan/dead-end pages, 0 duplicate schemas/attrs, and 0 broken links!"
 )
 

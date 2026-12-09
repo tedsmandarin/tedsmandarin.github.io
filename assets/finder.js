@@ -378,11 +378,22 @@
     var acts = el('div', 'pf-actions');
     var a1 = el('a', 'btn btn-navy', tr.cta); a1.setAttribute('href', tr.href);
     var a2 = el('a', 'btn btn-line', DATA.ctaDl); a2.setAttribute('href', '../downloads/');
-    var a3 = el('a', 'btn btn-line', DATA.ctaAsk); a3.setAttribute('href', '../contact/');
+    var q = '?track=' + encodeURIComponent(tr.id);
+    if (!tr.fixed) q += '&res=' + encodeURIComponent(state.res);
+    if (tr.multi) q += '&courses=' + encodeURIComponent(String(state.courses));
+    var a3 = el('a', 'btn btn-line', DATA.ctaAsk); a3.setAttribute('href', '../contact/' + q);
     acts.appendChild(a1); acts.appendChild(a2); acts.appendChild(a3);
     result.appendChild(acts);
     result.appendChild(el('p', 'pf-note', DATA.note));
   }
+
+  try {
+    var usp = new URLSearchParams(window.location.search);
+    var initTrack = usp.get('track');
+    var initRes = usp.get('res');
+    if (initTrack && DATA.tracks.some(function (t) { return t.id === initTrack; })) state.track = initTrack;
+    if (initRes === 'ca' || initRes === 'intl') state.res = initRes;
+  } catch (_) {}
 
   render();
 })();
