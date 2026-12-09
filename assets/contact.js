@@ -93,7 +93,7 @@
         var parts = [TRACKS[track]];
         if (res && Object.prototype.hasOwnProperty.call(RES, res)) parts.push(RES[res]);
         if (courses && /^[1-3]$/.test(courses)) {
-          parts.push(lang === 'en' ? (courses + ' course(s)') : lang === 'hk' ? (courses + ' 門課') : (courses + ' 门课'));
+          parts.push(lang === 'en' ? (courses + ' course(s)') : lang === 'hk' ? (courses + '門課') : (courses + '门课'));
         }
         var summary = parts.join(' · ');
         bannerText = lang === 'en'
@@ -106,17 +106,6 @@
           : lang === 'hk'
             ? '您好，我剛在網站試算了【' + summary + '】，想進一步了解申請資格、獎助學金或修課安排：\n\n'
             : '您好，我刚在网站试算了【' + summary + '】，想进一步了解申请资格、奖助学金或修课安排：\n\n';
-      } else if (topic === 'media' || topic === 'speaking') {
-        bannerText = lang === 'en'
-          ? (topic === 'media' ? 'Media, Podcast & Church Publication Inquiry' : 'Faculty Speaking, Lecture & Interview Inquiry')
-          : lang === 'hk'
-            ? (topic === 'media' ? '媒體、播客與教會刊物採訪聯絡' : '教授專題演講、教會講台與媒體採訪邀約')
-            : (topic === 'media' ? '媒体、播客与教会刊物采访联络' : '教授专题演讲、教会讲台与媒体采访邀约');
-        starter = lang === 'en'
-          ? 'Hello, I am reaching out regarding a media interview, podcast conversation, or speaking invitation with TEDS Mandarin faculty:\n\n'
-          : lang === 'hk'
-            ? '您好，我想聯繫三一神學院中文部洽詢專題演講、公開講座或媒體採訪邀約：\n\n'
-            : '您好，我想联系三一神学院中文部洽询专题演讲、公开讲座或媒体采访邀约：\n\n';
       }
       if (bannerText) {
         var box = document.createElement('div');
