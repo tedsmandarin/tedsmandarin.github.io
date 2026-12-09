@@ -1,8 +1,8 @@
 # 三一神学院中文部｜三一神學院中文部（TEDS Mandarin Theology Program）
 
-> 西三一大学（Trinity Western University，加拿大卑诗省）三一神学院（Trinity Evangelical Divinity School, TEDS）中文部官方资讯与通讯平台。提供获美加神学院协会（ATS）认证的全普通话授课道学硕士（MDiv）、基督教研究文学硕士（MACS）、神学硕士（ThM）、非学位课程，以及与香港播道神学院合办的粤语圣经证书课程。支持全线上修读，也可申请学生签证赴大温哥华地区（列治文／兰里校区）线下修读。提供简体中文、繁體中文、English 三语版本。
+> 西三一大学（Trinity Western University，加拿大卑诗省）三一神学院（Trinity Evangelical Divinity School, TEDS）中文部官方资讯与通讯平台——致力于成为研究中国基督教和华人教会神学的全球学术重镇。提供获美加神学院协会（ATS）认证的全普通话授课道学硕士（MDiv）、基督教研究文学硕士（MACS）、神学硕士（ThM）、非学位课程，以及与香港播道神学院合办的粤语圣经证书课程。支持全线上修读，也可申请学生签证赴大温哥华地区（列治文／兰里校区）线下修读。提供简体中文、繁體中文、English 三语版本。
 >
-> Official information and newsletter platform of the TEDS Mandarin Theology Program at Trinity Evangelical Divinity School (TEDS), Trinity Western University (British Columbia, Canada). Accredited by the Association of Theological Schools (ATS), offering Mandarin-taught MDiv, MACS, and ThM degrees, non-degree studies, and a Cantonese Bible Certificate (with Evangel Seminary, Hong Kong), available fully online or on campus in Greater Vancouver.
+> Official information and newsletter platform of the TEDS Mandarin Theology Program at Trinity Evangelical Divinity School (TEDS), Trinity Western University (British Columbia, Canada)—a leading global center for the study of Chinese Christianity and Chinese ecclesial theology. Accredited by the Association of Theological Schools (ATS), offering Mandarin-taught MDiv, MACS, and ThM degrees, non-degree studies, and a Cantonese Bible Certificate (with Evangel Seminary, Hong Kong), available fully online or on campus in Greater Vancouver.
 
 ## 完整知识手册 · Full Machine-Readable Handbook
 - [完整中文部资讯与课程手册 (llms-full.txt)](https://tedsmandarin.ca/llms-full.txt): 含机构背景、ATS 认证、MDiv/MACS/ThM 课程学分、申请资格、学费与截止日期、奖助学金、核心师资及常见问答全文。
