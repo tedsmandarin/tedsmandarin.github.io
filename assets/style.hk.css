@@ -5448,3 +5448,60 @@ html.dark .pf-badge {
 }
 html.dark .next-card .nc-go { color: var(--gold-m); }
 
+/* GEO (Ross Hudgens): Static HTML Program Comparison Table & Contact Self-Attribution Select */
+.geo-cmp-sec { margin-top: 40px; }
+.geo-cmp-sec > h2 { margin-bottom: 8px; }
+.geo-cmp { table-layout: auto; }
+.geo-cmp th, .geo-cmp td {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  line-height: 1.55;
+}
+.geo-cmp thead th { text-align: left; white-space: nowrap; }
+.geo-cmp tbody th { width: 21%; }
+.geo-cmp tbody th a { color: var(--navy); text-decoration: none; border-bottom: 1px solid rgba(201, 153, 58, .55); }
+.geo-cmp tbody th a:hover { color: var(--gold-d); border-bottom-color: var(--gold); }
+html.dark .geo-cmp { background: var(--card); border-color: var(--line); }
+html.dark .geo-cmp tbody th { background: rgba(255, 255, 255, .04); color: #f4efe6; }
+html.dark .geo-cmp tbody th a { color: #f6e2b3; }
+html.dark .geo-cmp tbody td { color: var(--ink); }
+@media (max-width: 780px) {
+  .geo-cmp, .geo-cmp tbody, .geo-cmp tr, .geo-cmp th, .geo-cmp td { display: block; width: 100%; }
+  .geo-cmp thead { position: absolute; left: -9999px; }
+  .geo-cmp { border: 0; background: none; border-radius: 0; }
+  .geo-cmp tr { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 14px; background: var(--card); }
+  .geo-cmp tbody th { width: 100%; border-bottom: 1px solid var(--line); padding: 12px 14px; }
+  .geo-cmp td { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 10px 14px; }
+  .geo-cmp td::before { content: attr(data-label); font: 600 0.8125rem/1.3 var(--sans); color: var(--muted); }
+}
+
+.cform .cf-opt {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.cform select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #b9c0cc;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cform select:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+html.dark .cform select {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+
