@@ -163,7 +163,7 @@ h1{line-height:1.25}h2{line-height:1.3}
 .article>summary:hover{background:var(--paper)}
 .article .body{padding:8px 32px 48px;border-top:1px solid var(--line)}
 .prose{max-width:36em;margin-inline:auto;font:400 18px/2 var(--serif);padding-top:24px}
-.prose p{margin-bottom:1.2em;text-align:justify;text-justify:inter-ideograph}
+.prose p{margin-bottom:1.2em;text-align:left}
 .prose .lead{font:400 16px var(--sans);color:var(--muted);border-left:4px solid var(--gold);padding-left:16px;margin-bottom:24px}
 .prose .note{font:400 14px/1.7 var(--sans);color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 .prose .closing-prayer{background:var(--paper-2);border-left:4px solid var(--gold);padding:16px 24px;border-radius:0 14px 14px 0;font-style:normal}
@@ -3185,7 +3185,7 @@ main a[href^="mailto"],
   max-width: 42rem;
 }
 
-/* 4. Chinese (ZH / HK): Book-grade crisp left+right justification & natural heading flow */
+/* 4. Chinese (ZH / HK): Strictly uniform character spacing (flush-left, no justification stretching) */
 html:not([lang="en"]) h1,
 html:not([lang="en"]) h2,
 html:not([lang="en"]) h3,
@@ -3209,9 +3209,8 @@ html:not([lang="en"]) .card.prog > p:not(.en):not(.actions),
 html:not([lang="en"]) .card.prog > ul li,
 html:not([lang="en"]) .foot-priv,
 html:not([lang="en"]) .foot-last {
-  text-align: justify;
-  text-justify: inter-ideograph;
-  text-align-last: left;
+  text-align: left;
+  text-justify: auto;
   text-wrap: normal;
   line-break: strict;
   hanging-punctuation: allow-end;
