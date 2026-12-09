@@ -3382,3 +3382,87 @@ table.ck-t td {
     bottom: calc(174px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* ==========================================================================
+   HARVARD / GOV.UK / CJK READABILITY TYPE SCALE
+   Calibrated to Harvard HUIT (18px baseline) & GOV.UK (16px minimum floor)
+   ========================================================================== */
+
+/* Body baseline: 17.5px CJK / 16.5px EN — comfortable for 40+ readers & Traditional Chinese strokes */
+body {
+  font-size: 1.09375rem; /* 17.5px */
+  line-height: 1.82;
+}
+html[lang="en"] body {
+  font-size: 1.03125rem; /* 16.5px */
+  line-height: 1.7;
+}
+
+/* Long-form editorial reading (Director's letter, prose, mission essays): 18.5px */
+.prose,
+.letter,
+.mission-about p {
+  font-size: 1.15625rem !important; /* 18.5px */
+  line-height: 1.92 !important;
+}
+
+/* Hero bullets & quick-entry strip: >= 16px floor while preserving above-the-fold balance */
+.hero.slim#home ul.blurb {
+  font-size: 1.03125rem !important; /* 16.5px */
+  line-height: 1.68;
+}
+.path b {
+  font-size: 1.1875rem; /* 19px */
+}
+.path span {
+  font-size: 0.96875rem; /* 15.5px */
+}
+
+/* Cards, notices, newsletters, FAQs, tables: strict 16px+ readable floor */
+.notice p,
+.feature li,
+.card.subscribe .meta,
+.ftable,
+.faq p,
+.faq li,
+.card.prog p,
+.card.prog li,
+.card.prog-card p,
+.m-card p,
+article.card.pub .by {
+  font-size: 1rem !important; /* 16px */
+  line-height: 1.76;
+}
+.notice:has(.pin):not(.past) p,
+.feature p,
+.pg-lead {
+  font-size: 1.0625rem !important; /* 17px */
+  line-height: 1.78;
+}
+.notice h3 {
+  font-size: 1.125rem; /* 18px */
+}
+#notices .notice:not(:has(.pin)) h3 {
+  font-size: 1.09375rem; /* 17.5px */
+}
+.faq h3 {
+  font-size: 1.1875rem !important; /* 19px */
+}
+.btn {
+  font-size: 0.96875rem; /* 15.5px */
+}
+
+/* Footer: comfortable 15px links/addresses (14px legal), never squint-inducing */
+footer,
+footer .foot-sub,
+footer p,
+footer li,
+footer address {
+  font-size: 0.9375rem !important; /* 15px */
+  line-height: 1.68;
+}
+footer .foot-last,
+footer .foot-priv,
+footer .foot-copy {
+  font-size: 0.875rem !important; /* 14px */
+}
