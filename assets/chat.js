@@ -1,8 +1,20 @@
 /* Website assistant widget: answers only from this site (see /chatbot). Loaded only when site.json has "chat_api".
    Nothing is sent to be stored: the conversation is kept only in this browser tab (sessionStorage) so it survives page changes, and is gone when the tab is closed. */
 (function () {
-  var cfg = window.TEDS_CHAT;
+  var cfg = window.TEDS_CHAT || { api: "https://chat.tedsmandarin.ca/chat" };
   if (!cfg || !cfg.api) return;
+  function safeUrl(u) {
+    if (typeof u !== "string") return "";
+    var s = u.trim();
+    if (!s || /^\/\//.test(s)) return "";
+    try {
+      var parsed = new URL(s, location.origin);
+      if (parsed.protocol === "https:" || (parsed.protocol === "http:" && parsed.origin === location.origin)) {
+        return parsed.href;
+      }
+    } catch (e) {}
+    return "";
+  }
   var L = (document.documentElement.lang || "zh").toLowerCase();
   var lang = L.indexOf("en") === 0 ? "en" : L.indexOf("zh-hant") === 0 ? "hk" : "zh";
   var T = {
@@ -11,7 +23,7 @@
           pv: "隐私", pvt: "本助手不保存对话，也不收集个人资料。您输入的问题会发送到 Cloudflare 的 AI 服务生成回答，请勿输入个人资料。对话只暂存在您自己浏览器的这个标签页里，关闭标签页即清除。", pvl: "完整隐私说明", copy: "© 2026 三一神学院中文部。版权所有。",
           err: "暂时无法回答，请稍后再试，或发邮件到 mandarin.teds@twu.ca。", neterr: "暂时连不上小助手服务（在部分网络环境，例如中国大陆，可能无法使用）。您可以先看常见问答，或发邮件到 mandarin.teds@twu.ca。", faq: "常见问答", ex: ["学杂费是多少？", "怎样申请入学？", "可以全线上修读吗？", "怎么申请学生宿舍？"] },
     hk: { fab: "三一小助手", title: "三一小助手", close: "關閉", clr: "清空", ph: "輸入問題，例如：學雜費是多少？", send: "發送", think: "正在查找網站內容…", src: "來源：",
-          note: "AI 回答，僅供參考，請以官方網站為準。只回答本網站及西三一大學官網上與中文部、三一神學院有關的內容。請勿輸入個人資料。", hi: "你好，我是三一小助手。我可以回答本網站和西三一大學官網上與中文部有關的內容，例如課程、招生、學雜費、宿舍、獎助學金、休學和畢業。",
+          note: "AI 回答，僅供參考，請以官方網站為準。只回答本網站及西三一大學官網上與中文部、三一神學院有關的內容。請勿輸入個人資料。", hi: "你好，我是三一小助手。我可以回答本網站和西三一大學官網上與中文部有關的內容，比如課程、招生、學雜費、宿舍、獎助學金、休學和畢業。",
           pv: "隱私", pvt: "本助手不儲存對話，也不收集個人資料。您輸入的問題會傳送到 Cloudflare 的 AI 服務生成回答，請勿輸入個人資料。對話只暫存在您自己瀏覽器的這個分頁裡，關閉分頁即清除。", pvl: "完整隱私說明", copy: "© 2026 三一神學院中文部。版權所有。",
           err: "暫時無法回答，請稍後再試，或電郵到 mandarin.teds@twu.ca。", neterr: "暫時連不上小助手服務（在部分網絡環境，例如中國大陸，可能無法使用）。您可以先看常見問答，或電郵到 mandarin.teds@twu.ca。", faq: "常見問答", ex: ["學雜費是多少？", "怎樣申請入學？", "可以全線上修讀嗎？", "怎麼申請學生宿舍？"] },
     en: { fab: "TEDS AI Assistant", title: "TEDS AI Assistant", close: "Close", clr: "Clear", ph: "Type a question, e.g. How much is tuition?", send: "Send", think: "Looking through the website…", src: "Sources: ",
@@ -21,7 +33,16 @@
   }[lang];
 
   var KEY = "teds-chat-v1", saved = { log: [], hist: [], open: false };
-  try { var _s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (_s && _s.log) saved = _s; } catch (e) {}
+  try {
+    var _s = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    if (_s && Array.isArray(_s.log)) {
+      saved = {
+        log: _s.log.filter(function (o) { return o && typeof o.r === "string" && typeof o.t === "string"; }),
+        hist: Array.isArray(_s.hist) ? _s.hist.filter(function (m) { return m && typeof m.role === "string" && typeof m.content === "string"; }) : [],
+        open: Boolean(_s.open)
+      };
+    }
+  } catch (e) {}
   function persist() { try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
   var hist = saved.hist || [], busy = false, open = false;
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
@@ -51,36 +72,53 @@
     var re = /(https?:\/\/[^\s)），。]+)/g, last = 0, m;
     while ((m = re.exec(text))) {
       parent.appendChild(document.createTextNode(text.slice(last, m.index)));
-      var a = el("a", "", m[1].replace(/^https?:\/\//, "").replace(/\/$/, "").slice(0, 48)); a.href = m[1]; a.target = "_blank"; a.rel = "noopener";
-      parent.appendChild(a); last = m.index + m[1].length;
+      var clean = safeUrl(m[1]);
+      if (clean) {
+        var a = el("a", "", m[1].replace(/^https?:\/\//, "").replace(/\/$/, "").slice(0, 48));
+        a.href = clean; a.target = "_blank"; a.rel = "noopener noreferrer";
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(m[1]));
+      }
+      last = m.index + m[1].length;
     }
     parent.appendChild(document.createTextNode(text.slice(last)));
   }
   function add(role, text, sources, nosave) {
-    var m = el("div", "chat-m " + role);
-    text.split("\n").forEach(function (line, i) { if (i) m.appendChild(document.createElement("br")); linkify(m, line.replace(/\*\*/g, "")); });
-    if (sources && sources.length) {
+    var safeRole = (role === "user" || role === "bot" || role === "bot wait") ? role : "bot";
+    var m = el("div", "chat-m " + safeRole);
+    String(text || "").split("\n").forEach(function (line, i) { if (i) m.appendChild(document.createElement("br")); linkify(m, line.replace(/\*\*/g, "")); });
+    var validSources = Array.isArray(sources) ? sources.filter(function (o) { return o && safeUrl(o.url); }) : [];
+    if (validSources.length) {
       var s = el("div", "chat-src", T.src);
-      sources.forEach(function (o, i) { var a = el("a", "", (o.title || "").split(" · ").pop().replace(/\s*\((policy|TWU faculty profile)\)\s*$/, "").slice(0, 44) || "link"); a.href = o.url; if (i) s.appendChild(document.createTextNode(" · ")); s.appendChild(a); });
+      validSources.forEach(function (o, i) {
+        var clean = safeUrl(o.url);
+        var a = el("a", "", (String(o.title || "")).split(" · ").pop().replace(/\s*\((policy|TWU faculty profile)\)\s*$/, "").slice(0, 44) || "link");
+        a.href = clean;
+        if (clean.indexOf(location.origin) !== 0) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        if (i) s.appendChild(document.createTextNode(" · "));
+        s.appendChild(a);
+      });
       m.appendChild(s);
     }
-    if (!nosave && role.indexOf("wait") < 0) {
-      saved.log.push({ r: role, t: text, s: (sources || []).map(function (o) { return { title: o.title, url: o.url }; }) });
+    if (!nosave && safeRole.indexOf("wait") < 0) {
+      saved.log.push({ r: safeRole, t: String(text || ""), s: validSources.map(function (o) { return { title: String(o.title || ""), url: safeUrl(o.url) }; }) });
       if (saved.log.length > 40) saved.log = saved.log.slice(-40); persist();
     }
     log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
   }
   function ask(q) {
-    q = (q || "").trim(); if (!q || busy) return;
+    q = (q || "").trim().slice(0, 300); if (!q || busy) return;
     busy = true; chips.hidden = true; add("user", q); inp.value = "";
     hist.push({ role: "user", content: q }); if (hist.length > 6) hist = hist.slice(-6); saved.hist = hist; persist();
     var wait = add("bot wait", T.think);
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
     fetch(cfg.api, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lang: lang, messages: hist }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         wait.remove();
-        var a = j.answer || T.err; add("bot", a, j.sources);
+        var a = (j && typeof j.answer === "string" && j.answer.trim()) ? j.answer : T.err;
+        add("bot", a, j && j.sources);
         hist.push({ role: "assistant", content: a.slice(0, 500) }); saved.hist = hist; persist();
       })
       .catch(function () { wait.remove(); var m = add("bot", T.neterr); var f = el("a", "", T.faq); f.href = faqUrl; f.style.display = "block"; m.appendChild(f); })
