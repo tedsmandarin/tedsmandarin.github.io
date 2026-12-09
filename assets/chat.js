@@ -28,7 +28,7 @@
 
   var ico = ((document.currentScript && document.currentScript.src) || "").replace(/chat\.js.*$/, "icon-192.png");
   function avatar(cls) { var i = el("img", cls); i.src = ico; i.alt = ""; i.width = 36; i.height = 36; return i; }
-  var fab = el("button", "chat-fab"); fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog");
+  var fab = el("button", "chat-fab"); fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-label", T.fab);
   fab.appendChild(avatar("chat-av")); fab.appendChild(el("span", "", T.fab));
   var box = el("div", "chat-box"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", T.title); box.hidden = true;
   var head = el("div", "chat-head"); var ttl = el("b", "", T.title); head.appendChild(avatar("chat-av")); head.appendChild(ttl); ttl.style.flex = "1";

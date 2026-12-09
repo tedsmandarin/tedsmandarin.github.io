@@ -39,13 +39,6 @@
   var top=document.querySelector('.top');
   if(!top){top=document.createElement('button');top.className='top';top.type='button';top.textContent='\u2191';top.setAttribute('aria-label',document.documentElement.lang.toLowerCase().indexOf('en')===0?'Back to top':'\u56de\u5230\u9876\u90e8');top.addEventListener('click',function(){window.scrollTo({top:0})});document.body.appendChild(top)}
   if(top)addEventListener('scroll',function(){top.classList.toggle('show',scrollY>900)},{passive:true});
-  // jump-to-bottom button (every page)
-  var en=document.documentElement.lang.toLowerCase().indexOf('en')===0,bot=document.createElement('button');
-  bot.className='bot';bot.type='button';bot.textContent='\u2193';bot.setAttribute('aria-label',en?'Jump to bottom':'\u8df3\u5230\u5e95\u90e8');
-  bot.addEventListener('click',function(){window.scrollTo({top:document.documentElement.scrollHeight})});
-  document.body.appendChild(bot);
-  function bs(){var h=document.documentElement.scrollHeight-innerHeight;bot.classList.toggle('show',h>600&&h-scrollY>400)}
-  addEventListener('scroll',bs,{passive:true});addEventListener('resize',bs);bs();
 })();
 
 // notices: mark expired ones (home page hides them, the notices page greys them out)
@@ -74,6 +67,7 @@
   var d=document.createElement('div');d.className='fs-ctl';d.setAttribute('role','group');d.setAttribute('aria-label','調整字號');
   d.innerHTML='<span>字號</span>'+sizes.map(function(s,i){return '<button type="button" aria-label="字號：'+s+'" aria-pressed="false">A</button>'}).join('');
   document.body.appendChild(d);
+  (function(){var mq=window.matchMedia("(max-width:768px)"),np=document.getElementById("navpanel");function place(){if(!np)return;if(mq.matches){if(d.parentNode!==np)np.insertBefore(d,np.firstChild)}else{if(d.parentNode!==document.body)document.body.appendChild(d)}}place();if(mq.addEventListener)mq.addEventListener("change",place);else window.addEventListener("resize",place)})();
   d.querySelectorAll('button').forEach(function(b,i){b.addEventListener('click',function(){set(i)})});
   set(get());
 })();
@@ -230,7 +224,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         var lk=h.closest('a[href]');items.push({id:h.id,text:h.textContent.trim(),el:h,href:lk?lk.getAttribute('href'):''});
       });
     }
-    if(items.length<3)return;
+    var isHome=/^\/(hk\/|en\/)?$/.test(location.pathname);var isShortHub=/\/(about-us|programs|contact|give|archive|notices)\/?$/.test(location.pathname);var isFaq=document.querySelectorAll("h2.faq-cat").length>=3;if(!bar&&!isFaq&&(isHome||isShortHub||items.length<5))return;
     var btn=document.createElement('button');btn.type='button';btn.className='pg-toc-tab';btn.textContent=label;btn.setAttribute('aria-expanded','false');
     var nav=document.createElement('nav');nav.className='pg-toc';nav.setAttribute('aria-label',label);
     nav.innerHTML='<b>'+label+'</b><ul>'+items.map(function(x){return '<li><a href="'+(x.href||'#'+x.id)+'">'+x.text.replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
@@ -258,7 +252,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     return !!(a && b && a.top - b.top > 6);
   }
   function fix() {
-    var els = document.querySelectorAll("main p, main li, main blockquote");
+    var els = document.querySelectorAll(".prose p, .letter p, .mission-about p");
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (el.style.paddingRight) el.style.paddingRight = "";
