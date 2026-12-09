@@ -4633,16 +4633,40 @@ html.dark .prose a:not(.btn):visited {
   color: #b8a4eb;
 }
 
-/* Keep hero links & dark-band links bright on navy backgrounds */
+/* Keep hero, dark-band, and dark core-faculty card links crisp white/gold on navy backgrounds (even when :visited) */
+.fc b a,
+.fc b a:visited,
+html.dark .fc b a,
+html.dark .fc b a:visited {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  background: linear-gradient(var(--gold-m), var(--gold-m)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 3px;
+}
+.fc b a:hover,
+html.dark .fc b a:hover {
+  color: #101622 !important;
+  background-size: 100% 100%;
+  text-decoration: none !important;
+}
 .hero .hero-links a,
+.hero .hero-links a:visited,
 .navy-band p a:not(.btn),
-.navy-band li a:not(.btn) {
+.navy-band p a:not(.btn):visited,
+.navy-band li a:not(.btn),
+.navy-band li a:not(.btn):visited,
+.adm a:not(.btn),
+.adm a:not(.btn):visited,
+.mstl li:last-child .m-card a:not(.btn),
+.mstl li:last-child .m-card a:not(.btn):visited {
   color: var(--on-navy-1);
   text-decoration-color: rgba(232, 195, 106, .55);
 }
 .hero .hero-links a:hover,
 .navy-band p a:not(.btn):hover,
-.navy-band li a:not(.btn):hover {
+.navy-band li a:not(.btn):hover,
+.adm a:not(.btn):hover,
+.mstl li:last-child .m-card a:not(.btn):hover {
   color: var(--gold-m);
   text-decoration-color: var(--gold-m);
 }
