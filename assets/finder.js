@@ -48,7 +48,7 @@
         {
           id: 'cantonese', short: '粤语圣经证书', sub: '粤语授课・5 门课系统读经',
           name: '粤语圣经证书课程', href: 'cantonese/',
-          credits: 13, rateCa: 518, rateIntl: 518, fixed: 6734,
+          credits: 13, rateCa: 561, rateIntl: 571,
           badges: ['ATS 认可学分', '可全数转入 MACS / MDiv', '全线上或温哥华面授', '与香港播道神学院合办'],
           pace: '部分时间 · 预计约一年半完成（5 门课共 13 学分）',
           req: '具研究生修读预备之基督徒；全年接受申请。',
@@ -126,7 +126,7 @@
         {
           id: 'cantonese', short: '粵語聖經證書', sub: '粵語授課・5 門課系統讀經',
           name: '粵語聖經證書課程', href: 'cantonese/',
-          credits: 13, rateCa: 518, rateIntl: 518, fixed: 6734,
+          credits: 13, rateCa: 561, rateIntl: 571,
           badges: ['ATS 認可學分', '可全數轉入 MACS / MDiv', '全線上或溫哥華面授', '與香港播道神學院合辦'],
           pace: '部分時間 · 預計約一年半完成（5 門課共 13 學分）',
           req: '具研究生修讀預備之基督徒；全年接受申請。',
@@ -204,7 +204,7 @@
         {
           id: 'cantonese', short: 'Cantonese Certificate', sub: '5-course Scripture foundation',
           name: 'Certificate in Scriptures (Cantonese)', href: 'cantonese/',
-          credits: 13, rateCa: 518, rateIntl: 518, fixed: 6734,
+          credits: 13, rateCa: 561, rateIntl: 571,
           badges: ['ATS-Recognized Credits', 'Transfers into MACS / MDiv', 'Fully Online or Vancouver', 'With Evangel Seminary HK'],
           pace: 'Part-time · ~1.5 years (5 courses, 13 credits)',
           req: 'Graduate-ready believers seeking systematic Scripture study; rolling admissions.',
