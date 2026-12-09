@@ -1802,8 +1802,9 @@ details.cl .note{margin:12px 16px 16px}
   --line: #e2dacb;
   --line-2: #cec4b1;
 
-  /* Crisp Bilingual Editorial Typography */
+  /* Three-Voice Editorial Chinese Typography: Display Songti (--serif) + Literary WenKai (--kai) + Crisp UI Sans (--sans) */
   --serif: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --kai: "Source Serif 4", "LXGW WenKai", "Kaiti SC", "STKaiti", "BiauKai", Georgia, serif;
   --sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
 
   /* Architectural Geometry & Subtle Elevation */
@@ -1819,11 +1820,13 @@ details.cl .note{margin:12px 16px 16px}
 
 html[lang^="zh-Hant"] {
   --serif: "Source Serif 4", "Noto Serif TC", "Songti TC", "PMingLiU", "Noto Serif CJK TC", Georgia, serif;
+  --kai: "Source Serif 4", "LXGW WenKai TC", "Kaiti TC", "STKaiti", "BiauKai", Georgia, serif;
   --sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "微軟正黑體", system-ui, -apple-system, sans-serif;
 }
 
 html[lang="en"] {
   --serif: "Source Serif 4", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --kai: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -6024,6 +6027,74 @@ html.dark .rpt-insight h3 { color: #f6e2b3; }
   .rpt-hero-acts { display: none !important; }
   .rpt-card, .rpt-kpi, .rpt-insight, .rpt-quote { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   THREE-VOICE CHINESE EDITORIAL TYPOGRAPHY
+   1) Display & Headings (--serif): Source Serif 4 + Noto Serif SC/TC (book authority)
+   2) Literary, Pastoral & Narrative Reading (--kai): Source Serif 4 + LXGW WenKai SC/TC
+      (warmth & bookish scholarliness for hero vision, letters, essays, mission, quotes)
+   3) UI, Tables, Navigation & Forms (--sans): Inter + Noto Sans SC/TC (tabular clarity)
+   ========================================================================== */
+html:not([lang="en"]) h1,
+html:not([lang="en"]) h2 {
+  letter-spacing: 0.02em;
+}
+html:not([lang="en"]) .hero h1,
+html:not([lang="en"]) .rpt-hero h1 {
+  letter-spacing: 0.03em;
+}
+
+/* Literary & Scholarly Reading Voice (LXGW WenKai / 霞鹜文楷) */
+html:not([lang="en"]) .hero.slim#home .slogan,
+html:not([lang="en"]) .hero.slim#home ul.blurb li,
+html:not([lang="en"]) .hero .sub,
+html:not([lang="en"]) .sec-head p,
+html:not([lang="en"]) .pg-lead,
+html:not([lang="en"]) .rpt-sub,
+html:not([lang="en"]) .mission blockquote,
+html:not([lang="en"]) .mission-about p,
+html:not([lang="en"]) .letter,
+html:not([lang="en"]) .letter p,
+html:not([lang="en"]) .prose,
+html:not([lang="en"]) .prose p,
+html:not([lang="en"]) .prose .lead,
+html:not([lang="en"]) .feature p,
+html:not([lang="en"]) .m-card p,
+html:not([lang="en"]) .rpt-quote,
+html:not([lang="en"]) .rpt-insight p,
+html:not([lang="en"]) .pg-sec > p,
+html:not([lang="en"]) blockquote {
+  font-family: var(--kai);
+  letter-spacing: 0.015em;
+}
+html:not([lang="en"]) .letter,
+html:not([lang="en"]) .prose,
+html:not([lang="en"]) .mission blockquote,
+html:not([lang="en"]) .mission-about p,
+html:not([lang="en"]) .rpt-quote {
+  line-height: 1.92;
+}
+html:not([lang="en"]) .hero.slim#home .slogan {
+  font-family: var(--kai) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+}
+html:not([lang="en"]) .letter strong,
+html:not([lang="en"]) .prose strong,
+html:not([lang="en"]) .mission-about strong,
+html:not([lang="en"]) .pg-sec > p strong,
+html:not([lang="en"]) .rpt-insight strong {
+  font-weight: 600;
+}
+
+/* Crisp Tabular Numerals for Tables, KPI Cards & Charts */
+.rpt-kpi-val,
+.rpt-bar-num,
+.geo-cmp td,
+table td {
+  font-variant-numeric: tabular-nums;
+}
+
 
 
 
