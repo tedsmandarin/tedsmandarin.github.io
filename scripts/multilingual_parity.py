@@ -23,7 +23,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 
-SKIP_PREFIXES = ("google", "tw/", "2026-12/", "hk/2026-12/", "en/2026-12/")
+SKIP_PREFIXES = ("google", "tw/", "2026-12/", "hk/2026-12/", "en/2026-12/", "apply/", "info/", "forum/")
 LANG_LABELS = {
     "zh": "简体中文 (`/`) ",
     "hk": "繁體中文 (`/hk/`)",

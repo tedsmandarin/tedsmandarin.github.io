@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 
-SKIP_PREFIXES = ("google", "tw/", "2026-12/", "hk/2026-12/", "en/2026-12/")
+SKIP_PREFIXES = ("google", "tw/", "2026-12/", "hk/2026-12/", "en/2026-12/", "apply/", "info/", "forum/")
 SITE_ORIGIN = "https://tedsmandarin.ca/"
 
 
@@ -260,9 +260,13 @@ def main() -> int:
             cmd.append("--dry-run")
         subprocess.run(cmd, check=True)
 
-    # 6. Auto-sync Atom feed.xml whenever any newsletter issue (YYYY-MM/index.html) is added or edited
-    newsletter_changed = any(re.match(r"^20\d\d-[01]\d/index\.html$", f) for f in changed_set)
-    if newsletter_changed or "feed.xml" in changed_set:
+    # 6. Auto-sync trilingual Atom feeds (feed.xml, hk/feed.xml, en/feed.xml) whenever any newsletter or notices page changes
+    feed_source_changed = any(
+        re.match(r"^(?:hk/|en/)?(?:20\d\d-[01]\d|notices)/index\.html$", f)
+        or f in ("feed.xml", "hk/feed.xml", "en/feed.xml")
+        for f in changed_set
+    )
+    if feed_source_changed:
         fcmd = [sys.executable, "scripts/generate_feed.py"]
         if args.dry_run:
             fcmd.append("--dry-run")
