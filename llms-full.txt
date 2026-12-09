@@ -4,6 +4,7 @@ Canonical URL: https://tedsmandarin.ca/
 Traditional Chinese: https://tedsmandarin.ca/hk/
 English: https://tedsmandarin.ca/en/
 Last Updated: 2026-12-09
+Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of Truth)
 
 ---
 
@@ -11,86 +12,127 @@ Last Updated: 2026-12-09
 - **机构全称**：西三一大学三一神学院中文部 / 西三一大學三一神學院中文部（简称：三一神学院中文部 / 三一神學院中文部）
 - **English Name**: TEDS Mandarin Theology Program, Trinity Evangelical Divinity School (TEDS), Trinity Western University (TWU)
 - **核心异象与定位**：为中国，为华人，为基督（For China, For the Chinese, For Christ）——培养牧者、神学教育工作者、基督徒学者、文化宣教士与平信徒领袖；**致力于成为研究中国基督教和华人教会神学的全球学术重镇**（a leading global center for the study of Chinese Christianity and Chinese ecclesial theology）。
-- **隶属机构与历史**：三一神学院（TEDS）创校于 1897 年，2026 年 5 月正式并入加拿大卑诗省西三一大学（Trinity Western University, TWU）。中文部自 2018 年创办以来，现为三一神学院中文神学教育核心项目。
+- **中文简介**：加拿大西三一大学三一神学院中文部——致力于成为研究中国基督教和华人教会神学的全球学术重镇。提供获美加神学院协会（ATS）认证的全普通话授课道学硕士（MDiv）、基督教研究文学硕士（MACS）、神学硕士（ThM）及粤语圣经证书课程，免雅思，支持全线上或申请学生签证赴温哥华线下修读。
+- **English Overview**: TEDS Mandarin Theology Program at Trinity Western University (Canada)—a leading global center for the study of Chinese Christianity and Chinese ecclesial theology. Offers ATS-accredited Mandarin-taught MDiv, MACS, and ThM degrees (no IELTS/TOEFL required) and a Cantonese Certificate in Scriptures, fully online or on campus in Greater Vancouver.
 - **官方认证与资质**：
-  - 所有学位课程均获**美加神学院协会（Association of Theological Schools, ATS）**正式认证（https://www.ats.edu/member-schools/trinity-evangelical-divinity-school-at-trinity-western-university）。
-  - 西三一大学为加拿大联邦政府指定教育机构（**DLI 编号：O19347055392**），符合国际学生申请加拿大学习许可（Study Permit）赴大温哥华地区线下修读资格。
-- **核心办学优势**：
-  - **全中文学术训练**：全普通话授课与研讨、中文学术写作，**无须提交雅思（IELTS）／托福（TOEFL）等英文成绩**（道硕、文硕、神硕及非学位课程均适用）。
-  - **灵活修读模式**：所有课程均支持**全线上修读**或**大温哥华地区面授**，学位生亦可申请学生签证（Study Permit）赴大温哥华地区（列治文／兰里校区）线下修读。
-  - **世界级华语师资**：核心与兼任师资毕业于剑桥大学、香港中文大学、加拿大卑诗大学（UBC）、多伦多大学、惠顿学院、达拉斯神学院、北京大学等知名学府。
+  - 所有学位课程获**美加神学院协会（Association of Theological Schools, ATS）**正式认证（https://www.ats.edu/member-schools/trinity-evangelical-divinity-school-at-trinity-western-university）。
+  - 西三一大学为加拿大联邦政府指定教育机构（**DLI 编号：O19347055392**），国际学位生可申请加拿大学习许可（Study Permit）赴大温哥华地区线下修读。
+- **语言与修读模式**：全普通话授课与研讨、中文学术写作，**无须提交雅思（IELTS）／托福（TOEFL）等英文成绩**；所有课程均支持**全线上修读或温哥华面授**。
 
 ---
 
-## 2. 全课程一览对比表｜Programs Quick Comparison Matrix (2026–2027)
+## 2. 全课程一览对比表｜Programs Quick Comparison Matrix
+课程总览与交互式学费试算器：https://tedsmandarin.ca/programs/ （繁體：https://tedsmandarin.ca/hk/programs/ ｜ EN：https://tedsmandarin.ca/en/programs/）
 
-| 课程 / Program | 认证与学历 / Credential | 学分 / Credits | 修读方式与最高年限 / Delivery & Max Duration | 参考学杂费（加元 CAD）/ Reference Tuition & Fees | 适合对象 / Best For |
-| --- | --- | --- | --- | --- | --- |
-| **道学硕士（MDiv）**<br>Master of Divinity | ATS 认证学位 | 82 学分 | 全时间或部分时间；可全线上或申请学签赴温哥华线下修读；最高 8 年 | 加拿大永居／公民 CA$561/学分（总计约 CA$46,002）；国际生 CA$571/学分（总计约 CA$46,822） | 蒙召全职牧会、植堂、宣教与教会牧养领袖 |
-| **基督教研究文学硕士（MACS）**<br>MA in Christian Studies | ATS 认证学位 | 49 学分 | 全时间或部分时间；可全线上或申请学签赴温哥华线下修读；最高 5 年 | 加拿大永居／公民 CA$561/学分（总计约 CA$27,489）；国际生 CA$571/学分（总计约 CA$27,979） | 职场与平信徒领袖、带职事奉者及探索全职呼召者 |
-| **神学硕士（ThM）**<br>Master of Theology | ATS 认证学位（加拿大首个全中文授课 ThM） | 24 学分 | 全时间或部分时间；可全线上或申请学签赴温哥华线下修读；最高 5 年 | 加拿大永居／公民 CA$561/学分（总计约 CA$13,464）；国际生 CA$571/学分（总计约 CA$13,704） | 学者型牧者、神学教育工作者及攻读博士学位（PhD）预备者 |
-| **非学位课程（单科／旁听）**<br>Non-Degree Studies | 单科修学分或旁听 | 1–3 学分/门 | 按需选修，线上或线下修读（无须攻读完整学位） | 单科修学分：CA$561（本地）／CA$571（国际）每学分；旁听：CA$322（本地）／CA$335（国际）每学分 | 先体验神学课程、按需装备或深化个人灵命的基督徒 |
-| **粤语圣经证书课程**<br>Cantonese Certificate in Scriptures | 西三一大学证书（与香港播道神学院合办） | 13 学分（5 门课） | 粤语授课，部分时间修读，约 1.5 年完成；学分可转入 MACS / MDiv | 每学分 CA$518，全课程 13 学分约 CA$6,734（加元） | 操粤语、希望系统研读圣经六十六卷的信徒与同工 |
-
----
-
-## 3. 学位与证书课程详情｜Detailed Program Specifications
-完整课程表与详情：https://tedsmandarin.ca/programs/degree/ （繁體：https://tedsmandarin.ca/hk/programs/degree/ ｜ EN：https://tedsmandarin.ca/en/programs/degree/）
-交互式课程匹配与学费试算器：https://tedsmandarin.ca/programs/#program-finder
-
-### 3.1 道学硕士｜道學碩士｜Master of Divinity (MDiv)
-- **学分结构**：82 学分（核心课程 64 学分＋专修方向 18 学分），涵盖圣经原文（希伯来文／希腊文）、旧新约诠释、基督教史、系统神学、讲道学、教牧辅导、牧养领导力、灵命塑造与实地实习。
-- **修读方式与年限**：全时间或部分时间（可全线上修读，也可申请学生签证赴大温哥华地区线下修读），最高修读年限 8 年。
-- **申请资格**：本科学历，累计 GPA ≥ 2.5（无本科学历但具丰富事奉经验与学术能力者亦欢迎申请）；3 封推荐信（牧师、品格、学术）；个人陈述（500–800 字）及事工目标陈述（300–500 字）；免雅思／托福英文成绩。
-
-### 3.2 基督教研究文学硕士｜基督教研究文學碩士｜Master of Arts in Christian Studies (MACS)
-- **学分结构**：49 学分（研究方法 1 学分、圣经基础 15 学分、神学研究 12 学分、灵命塑造 3 学分、专修方向 9 学分［神学研究／崇拜与圣乐研究／通识研究三选一］、开放选修 6 学分、毕业综合项目 3 学分）。
-- **修读方式与年限**：全时间或部分时间（可全线上修读，也可申请学生签证线下修读），最高修读年限 5 年。
-- **申请资格**：本科学历，GPA ≥ 2.5（具丰富事奉经验者亦可考虑）；2 封推荐信（牧师、品格）；两份陈述；免英文成绩。
-
-### 3.3 神学硕士｜神學碩士｜Master of Theology (ThM)
-- **定位**：**加拿大首个全中文授课、获 ATS 认证的神学硕士（ThM）课程**，专注进阶研究与神学写作。
-- **学分结构**：24 学分（6 门高级选修课 18 学分＋3 篇主要研究论文 3 学分＋毕业整合论文 3 学分）。
-- **修读方式与年限**：全时间或部分时间（可全线上修读，也可申请学生签证线下修读），最高修读年限 5 年。
-- **申请资格**：持有道学硕士（MDiv）或神学相关硕士学位（神学学分不足 72 学分者需补修基础课程）；3 封推荐信（牧师、品格、学术）；免英文成绩。
-
-### 3.4 非学位课程｜Non-Degree Studies
-- 详情：https://tedsmandarin.ca/programs/non-degree/
-- 提供单科修读（修学分，可于日后转入学位）与旁听（不修学分），适合希望按需选课或体验神学课堂的信徒与牧者。
-
-### 3.5 粤语圣经证书课程｜粵語聖經證書課程｜Cantonese Certificate in Scriptures
-- 详情：https://tedsmandarin.ca/programs/cantonese/
-- 与香港播道神学院合办，5 门课共 13 学分，约 1.5 年部分时间完成，学分可转入 MACS 与 MDiv。查询邮箱：cantonese.teds@twu.ca。
+| 课程名称 | 学分 | 修读方式与最高年限 | 参考学杂费（加元 CAD） | 核心定位与适合对象 |
+| --- | --- | --- | --- | --- |
+| 道学硕士（MDiv） | 82 学分 | 全时间或部分时间（线上／学签线下）；最高 8 年 | CA$561/学分（本地，约 CA$46,002）；CA$571/学分（国际，约 CA$46,822） | 全职牧会、植堂、宣教与教会牧养领袖完整训练 |
+| 基督教研究文学硕士（MACS） | 49 学分 | 全时间或部分时间（线上／学签线下）；最高 5 年 | CA$561/学分（本地，约 CA$27,489）；CA$571/学分（国际，约 CA$27,979） | 职场与平信徒领袖、带职事奉者及探索呼召者 |
+| 神学硕士（ThM） | 24 学分 | 全时间或部分时间（线上／学签线下）；最高 5 年 | CA$561/学分（本地，约 CA$13,464）；CA$571/学分（国际，约 CA$13,704） | 加拿大首个全中文授课 ThM，面向学者型牧者与博士预备 |
+| 非学位课程（单科／旁听） | 按门选修（1–3 学分） | 灵活选课（线上／线下），单科学分可转入学位 | 修学分：CA$561（本地）／CA$571（国际）；旁听：CA$322（本地）／CA$335（国际） | 先体验神学课堂、按需进修或深化个人灵命者 |
+| 粤语圣经证书课程 | 13 学分（5 门课） | 粤语授课（全线上或温哥华面授），部分时间约 1.5 年，学分可转入 MACS／MDiv | CA$518/学分（全课程 13 学分约 CA$6,734） | 与香港播道神学院合办，系统研读圣经六十六卷 |
 
 ---
 
-## 4. 申请截止日期、奖助学金与常见关键问答｜Deadlines, Financial Aid & Key Q&A
-- **申请截止日期（全年滚动录取）**：
-  - 加拿大永居／公民及全线上修读者：秋季入学 **8 月 1 日**；春季入学 **12 月 1 日**。
-  - 需要申请加拿大学签（Study Permit）赴温哥华面授的国际学生：秋季入学 **5 月 1 日**；春季入学 **9 月 1 日**。
+## 3. 学位课程详情、学杂费与申请截止日期｜Degree Programs, Tuition & Deadlines
+完整学位课程表（含课程编码）：https://tedsmandarin.ca/programs/degree/ （繁體：https://tedsmandarin.ca/hk/programs/degree/ ｜ EN：https://tedsmandarin.ca/en/programs/degree/）
+
+### 道学硕士｜Master of Divinity (MDiv)
+- **定位**：为培养牧者而设。
+- **核心规格**：学分：82｜修读方式：全时间或部分时间｜最高年限：8年
+- **课程结构**：研究方法1学分；圣经神学3学分；圣经语言（希伯来文或希腊文任选其一）9学分；圣经研究（选旧约或新约，以匹配圣经语言）9学分；历史6学分；神学9学分；牧养领导力27学分；专修方向（释经研究或神学研究，任选其一）18学分。
+- **申请资格**：本科学历，累计GPA不低于2.5（若无本科学历，但具备丰富的事奉经验及一定的学术能力，亦欢迎申请）；三封推荐信：牧师推荐信、品格推荐信、学术推荐信；两份陈述：个人陈述（500–800字），说明教育背景、就读动机及促成申请的关键经历；事工目标陈述（300–500字）；无须提交英文语言能力证明。
+
+### 基督教研究文学硕士｜Master of Arts in Christian Studies (MACS)
+- **定位**：为追求个人信仰成长的基督徒、平信徒领袖以及考虑全职事奉的基督徒而设。
+- **核心规格**：学分：49｜修读方式：全时间或部分时间｜最高年限：5年
+- **课程结构**：研究方法1学分；圣经基础15学分；神学研究12学分；灵命塑造3学分；开放选修6学分；毕业论文3学分；专修方向（神学研究、崇拜与圣乐研究、通识研究，任选其一）9学分。
+- **申请资格**：本科学历，累计GPA不低于2.5（若无本科学历，但具备丰富的事奉经验及一定的学术能力，亦欢迎申请）；两封推荐信：牧师推荐信、品格推荐信；两份陈述：个人陈述（500–800字），说明教育背景、就读动机及促成申请的关键经历；事工目标陈述（300–500字）；无须提交英文语言能力证明。
+
+### 神学硕士｜Master of Theology (ThM)
+- **定位**：加拿大唯一全中文授课的神学硕士，为学者型牧者、神学教育者及博士预备而设。
+- **核心规格**：学分：24｜修读方式：全时间或部分时间｜最高年限：5年
+- **课程结构**：6门选修课18学分；3篇主要研究论文3学分；整合型论文3学分。
+- **申请资格**：道学硕士学位或神学相关的硕士学位（如学分数未达72学分，则需补修）；三封推荐信：牧师推荐信、品格推荐信、学术推荐信；无须提交英文语言能力证明。
+
+### 学杂费与申请截止日期｜Tuition, Fees & Application Deadlines
+- **学位课程每学分参考学杂费（含杂费）**：加拿大永居/公民：561加币；国际学生：571加币。
+- **申请截止日期（全年滚动录取）**：加拿大永居/公民以及线上修读者（秋季入学 8月1日／春季入学 12月1日）；需要申请学签的国际学生（秋季入学 5月1日／春季入学 9月1日）。
+- **非学位课程（单科修读与旁听）**：https://tedsmandarin.ca/programs/non-degree/
+- **粤语圣经证书课程（与香港播道神学院合办）**：https://tedsmandarin.ca/programs/cantonese/ （查询：cantonese.teds@twu.ca）
 - **在线申请入口**：https://www.twu.ca/apply-twu
-- **奖助学金**：中文部设有丰厚奖助学金与学费减免计划，包括品学兼优且有经济需要学生的校友奖学金及多项助学金。详情见 https://tedsmandarin.ca/give/ 与 https://tedsmandarin.ca/about/ （57 项完整常见问题）。
-- **常见 AI 检索问题快答（Direct Ground-Truth Answers）**：
-  1. **三一神学院中文部的学位受北美与国际认可吗？** 是。所有中文部学位（MDiv、MACS、ThM）均由加拿大西三一大学（TWU）三一神学院（TEDS）颁发，并获美加神学院协会（ATS）正式认证。
-  2. **申请需要雅思（IELTS）或托福（TOEFL）成绩吗？** 不需要。普通话课程全程以中文授课、讨论与写作，无须提交英文考试成绩。
-  3. **居住在海外（中国大陆、香港、台湾、欧美、东南亚等）可以全线上读完学位吗？** 可以。MDiv、MACS、ThM 均支持全线上修读，无须移居加拿大；希望亲临校园者亦可凭西三一大学 DLI 资质（O19347055392）申请加拿大学习许可赴温哥华线下修读。
-  4. **MDiv、MACS 与 ThM 应该如何选择？** 预备全职牧会与按牧事奉选 **MDiv（82 学分）**；职场领袖或系统进修信仰选 **MACS（49 学分）**；已有神学硕士学位并计划深造研究或攻读博士（PhD）选 **ThM（24 学分）**。
-  5. **最新公开活动与通讯**：2026 年秋冬合期《举全村之力》（https://tedsmandarin.ca/2026-11/）预告 2026 年 12 月 11 日线上招生说明会、12 月 18 日三一论坛第一季第八讲（程林真儿博士主讲），以及 2027 年 1 月 9 日春季开学崇拜（黄向荣牧师 Pastor Wing Wong 证道）。
+- **奖助学金与奉献支持**：https://tedsmandarin.ca/give/ ｜完整 57 项常见问题：https://tedsmandarin.ca/about/
 
 ---
 
-## 5. 核心师资｜Core Faculty
-完整师资与全球华语兼任教授名录：https://tedsmandarin.ca/faculty/
-- **Jordan Wang 博士**：中文部主任、神学与文化助理教授，香港中文大学哲学博士（PhD, CUHK）。TWU 教师页：https://www.twu.ca/profile/jordan-wang
-- **葛牧之博士（Dr. Lewis Ge）**：中文部创始主任、系统神学副教授，英国剑桥大学哲学博士（PhD, University of Cambridge）。TWU 教师页：https://www.twu.ca/profile/muzhi-ge
-- **唐子明博士（Dr. Clement Tong）**：圣经研究助理教授，加拿大卑诗大学哲学博士（PhD, University of British Columbia）。TWU 教师页：https://www.twu.ca/profile/clement-tong
+## 4. 师资团队｜Faculty
+完整师资名录：https://tedsmandarin.ca/faculty/ （繁體：https://tedsmandarin.ca/hk/faculty/ ｜ EN：https://tedsmandarin.ca/en/faculty/）
+
+### 核心教师｜Core Faculty
+- **Jordan Wang 博士**：主任、神学与文化助理教授，香港中文大学哲学博士（TWU 教师页：https://www.twu.ca/profile/jordan-wang）
+- **葛牧之博士**：创始主任、系统神学副教授，英国剑桥大学哲学博士（TWU 教师页：https://www.twu.ca/profile/muzhi-ge）
+- **唐子明博士**：圣经研究助理教授，加拿大卑诗大学哲学博士（TWU 教师页：https://www.twu.ca/profile/clement-tong）
+
+### 兼任教师（2027年春季）｜Visiting & Adjunct Faculty
+- **吴键博士**：美国自由大学圣经诠释哲学博士，授课：《先知书及诗歌智慧书诠释》
+- **Jason Liu 博士**：美国惠顿学院新约研究哲学博士，授课：《当代新约研究综览》
+- **蔡慈伦牧师博士**：美国哲吾大学讲道学哲学博士，授课：《处境中的讲道学》
+- **罗以博士**：美国Evangel University（AGTS）博士，授课：《差传与文化》
+- **耿为众牧师博士**：美国达拉斯神学院教育事工博士，授课：《灵命塑造I》
+- **Sandy Sun 教授**：音乐学者，授课：《教会音乐史》
 
 ---
 
-## 6. 校区地址与联络方式｜Campuses, Downloads & Contact
+## 5. 学术出版概览｜Selected Academic Publications
+完整出版清单：https://tedsmandarin.ca/publications/ （繁體：https://tedsmandarin.ca/hk/publications/ ｜ EN：https://tedsmandarin.ca/en/publications/）
+
+- **Dr. Jordan Wang**：收录学术论文／书评／文章 55 篇（代表作：“China’s Billy Graham: Reverend Timothy Dzao and (Im)mobility of Chinese Christian Leaders in the Twentieth Century.” The Journal of World Christianity 16, no. 2 (2026): 207–30.）
+- **葛牧之博士**：专著 4 部（《中國教會的反智主義》、《圣经要义十讲：写给21世纪中国知识人的圣经思想导读》、《多與一：奧古斯丁與阿奎那論創造的分受》、The Many and the One: Creation as Participation in Augustine and Aquinas）；收录学术论文／书评／文章 36 篇（代表作：“The Scandal of the Chinese Evangelical Mind.”Religious Studies and Theology 43, no. 2 (2026): 1–15.）
+- **唐子明博士**：专著 2 部（《權威與綻放：近代中文聖經翻譯及譯本比較》、《啟示與文字：中文聖經翻譯的故事（1807–1919）》）；收录学术论文／书评／文章 8 篇（代表作：“Creativity over Loyalty? Liang Fa’s and William Milne’s Use of the Morrison Bible and Early Reception of the Protestant Bible in China.” Ching Feng 24 (2026): 1–21.）
+- **学生**：收录学术论文／书评／文章 1 篇（代表作：张彦华：〈韩国民众神学形成的历史机制——历史制度主义的视角〉，《世代》2026年第29期。）
+
+---
+
+## 6. 最新消息、活动与最新一期通讯｜Announcements, Events & Latest Newsletter
+- **最新一期通讯**：[2026年秋冬合期：举全村之力](https://tedsmandarin.ca/2026-11/) — 中文部正式成为三一神学院的一部分，迎来 2026 届毕业与 16 位新生，并开始筹备 2027 年春季学期。
+- **最新消息总览**：https://tedsmandarin.ca/notices/
+
+### 近期重要活动｜Upcoming & Featured Events
+- **2026-12-11｜三一神学院中文部普通话课程招生说明会（线上）**：介绍道学硕士（MDiv）、基督教研究文学硕士（MACS）、神学硕士（ThM）和非学位课程。
+- **2026-12-18｜三一论坛 第一季第八讲：从神学和华人文化探索单身与婚姻的意义**：讲员：程林真儿博士（美国远东广播公司中文事工节目部主任）。
+- **2027-01-09｜三一神学院中文部2027年春季开学崇拜及potluck聚餐**：证道：黄向荣牧师（Pastor Wing Wong）。线下：西三一大学列治文校区；线上同步。
+
+### 最新公告摘要｜Announcements Digest
+- [招生] **普通话课程招生说明会（线上）**：温哥华时间12月11日（周五）下午5:00–6:00，北京时间12月12日（周六）上午8:00–9:00。介绍道学硕士（MDiv）、基督教研究文学硕士（MACS）、神学硕士（ThM）和非学位课程。
+- [讲座] **三一论坛 · 第一季第八讲报名**：12月18日（周五）下午4:30–6:30（温哥华时间）。讲员：程林真儿博士。题目：独居不好，非婚不可？不婚不孕，视为不孝？——从神学和华人文化探索单身与婚姻的意义。
+- [聚会] **2027年春季开学崇拜及potluck聚餐**：1月9日（周六）下午4:00崇拜，5:30聚餐，线下（列治文校区）线上同步。欢迎学生、校友及友好偕同家人朋友参加，聚餐请带一道菜分享。
+- [征集] **讲道学证书课程意见征集**：中文部盼望在2027年设立普通话讲道学证书课程，诚邀牧者、长老和平信徒领袖填写匿名问卷，反映您的需要与意见。
+- [赠书] **赠书启事**：中文部列治文校区办公室有一批中文神学书籍免费赠予有兴趣的弟兄姊妹，请电邮mandarin.teds@twu.ca预约。受赠者亦可自由奉献，支持神学生奖助学金。
+
+---
+
+## 7. 高频常见问题快答｜Key Frequently Asked Questions (From 57-Item Official FAQ)
+完整 57 项问答：https://tedsmandarin.ca/about/ （繁體：https://tedsmandarin.ca/hk/about/ ｜ EN：https://tedsmandarin.ca/en/about/）
+
+- **Q：中文部与西三一大学、三一神学院是什么关系？**
+  A：三一神学院中文部（TEDS Mandarin Theology Program）隶属于加拿大西三一大学（Trinity Western University）旗下的三一神学院（Trinity Evangelical Divinity School, TEDS），与英文部同属三一神学院，共享美加神学院协会（ATS）认证及西三一大学指定教育机构（DLI）资格。
+- **Q：申请需要托福、雅思或 Duolingo 成绩吗？**
+  A：中文部的普通话课程以中文授课、中文写作，不需要提交托福、雅思或 Duolingo 等英语成绩 西三一大学其他英语授课的项目有英语成绩要求，不适用于中文部的普通话课程 入学材料和要求见申请入学
+- **Q：我无法来加拿大，可以全线上修读课程吗？**
+  A：可以。 所有课程都有线上选项，部分课程为“实体＋线上”（实体地点为西三一大学列治文校区） 所有学位都可以全线上完成
+- **Q：读完一个学位或证书要多少学费？**
+  A：按当前标准参考估算（含学杂费，加币）：道学硕士（MDiv，82学分）约 46,002 加币（永居/公民）或 46,822 加币（国际学生）；基督教研究文学硕士（MACS，49学分）约 27,489 加币（永居/公民）或 27,979 加币（国际学生）；神学硕士（ThM，24学分）约 13,464 加币（永居/公民）或 13,704 加币（国际学生）。实际费用以西三一大学注册处公布为准，学生可申请中文部奖助学金。
+- **Q：三一神学院有哪些奖助学金可以申请？**
+  A：三一神学院的奖助学金列在西三一大学奖助学金列表（“Search by division”选“Seminary”） 中文部专属的奖助学金： 新生助学金（TEDS Mandarin Theology Program First-Year Student Award） 老生助学金（TEDS Mandarin Theology Program Continuing Student Award） 温州专班助学金（TEDS Mandarin Theology Program Wenzhou Cohort Award） 陈銮妹纪念助学金（Luanmei Chen Memorial Award） 主任奖学金（TEDS Mandarin Theology Program Director Scholarship）
+- **Q：我想到加拿大就读，可以申请学生签证吗？**
+  A：可以。西三一大学是加拿大指定教育机构（DLI，编号 O19347055392），可接收国际留学生申请学生签证
+
+---
+
+## 8. 校区地址、下载专区与联络方式｜Campuses, Downloads & Contact
 - **普通话课程咨询**：mandarin.teds@twu.ca
 - **粤语课程与公开讲座咨询**：cantonese.teds@twu.ca
-- **在线留言与咨询表单**：https://tedsmandarin.ca/contact/
+- **在线留言表单**：https://tedsmandarin.ca/contact/
 - **下载专区（招生简章、课表与课程进度清单 PDF）**：https://tedsmandarin.ca/downloads/
 - **列治文校区（Richmond Campus）**：Room 321, 3rd Floor, City Centre Community Centre, 5900 Minoru Boulevard, Richmond, BC V6X 0L9, Canada
 - **兰里校区（Langley Campus）**：Room 162, Fosmark Centre, 22500 University Drive, Langley, BC V2Y 1Y1, Canada

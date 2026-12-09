@@ -253,11 +253,12 @@ def main() -> int:
     if sync_sitemap(changed_urls, today, args.dry_run):
         print(f"[auto_freshness] synced sitemap.xml ({len(changed_urls)} updated URL(s))")
 
-    # 5. Refresh llms.txt & llms-full.txt Last Updated date if content changed
+    # 5. deterministically recompile llms-full.txt & sync llms.txt from live HTML whenever content changed
     if content_changed or "llms.txt" in changed_set or "llms-full.txt" in changed_set:
-        llms_touched = sync_llms_dates(today, args.dry_run)
-        if llms_touched:
-            print(f"[auto_freshness] updated freshness date in {llms_touched}")
+        cmd = [sys.executable, "scripts/generate_llms_full.py", "--date", today]
+        if args.dry_run:
+            cmd.append("--dry-run")
+        subprocess.run(cmd, check=True)
 
     return 0
 
