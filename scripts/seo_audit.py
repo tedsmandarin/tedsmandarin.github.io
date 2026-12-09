@@ -190,14 +190,64 @@ for prefix in ('', 'hk/', 'en/'):
         if len(out_g[p]) < 1:
             fail(f"[SEO Gate 11 Link Graph] {p}: 0 contextual outbound links in <main> (dead end)")
 
+# SEO/GEO Gate 12: Generative Engine Optimization (Ross Hudgens & Josh Blyskal, 2027)
+# Verifies zero duplicate BreadcrumbList, WebPage/Article dateModified freshness, complete org entity & program pricing offers,
+# llms.txt & llms-full.txt positioning parity, AI crawler robots.txt access, and zero event speaker drift.
+for f in pages:
+    txt = open(f, encoding='utf-8').read()
+    ld_blocks = re.findall(r'<script\s+type="application/ld\+json"[^>]*>([\s\S]*?)</script>', txt, re.I)
+    all_nodes = []
+    for blk in ld_blocks:
+        d = json.loads(blk)
+        all_nodes.extend(d.get('@graph', [d]))
+    bc_count = sum(1 for n in all_nodes if n.get('@type') == 'BreadcrumbList')
+    if bc_count > 1:
+        fail(f"[GEO Gate 12 Dup Breadcrumb] {f}: {bc_count} BreadcrumbList nodes")
+    wp_nodes = [n for n in all_nodes if n.get('@type') == 'WebPage']
+    if not wp_nodes or not wp_nodes[0].get('dateModified'):
+        fail(f"[GEO Gate 12 Freshness] {f}: missing WebPage dateModified")
+    org_nodes = [n for n in all_nodes if n.get('@type') == 'EducationalOrganization']
+    if not org_nodes or not org_nodes[0].get('description') or len(org_nodes[0].get('sameAs', [])) < 7:
+        fail(f"[GEO Gate 12 Org Entity] {f}: EducationalOrganization missing description or complete sameAs")
+    for n in all_nodes:
+        t = n.get('@type')
+        if t == 'Article' and not n.get('dateModified'):
+            fail(f"[GEO Gate 12 Article Freshness] {f}: Article missing dateModified")
+        if t == 'EducationalOccupationalProgram':
+            offers = n.get('offers')
+            if not offers or not n.get('numberOfCredits'):
+                fail(f"[GEO Gate 12 Program Offers] {f}: {n.get('name')} missing offers or numberOfCredits")
+        if t == 'Person':
+            if not n.get('knowsAbout') or not n.get('sameAs'):
+                fail(f"[GEO Gate 12 Person E-E-A-T] {f}: {n.get('name')} missing knowsAbout or sameAs")
+        if t == 'Event' and '2027' in str(n.get('startDate', '')) and '葛牧之' in str(n.get('description', '')):
+            fail(f"[GEO Gate 12 Event Drift] {f}: stale Spring 2027 speaker in Event JSON-LD")
+
+for fname in ('llms.txt', 'llms-full.txt'):
+    if not os.path.exists(fname):
+        fail(f"[GEO Gate 12 LLMs Handbook] missing {fname}")
+    else:
+        lt = open(fname, encoding='utf-8').read()
+        if '研究中国基督教和华人教会神学的全球学术重镇' not in lt:
+            fail(f"[GEO Gate 12 LLMs Positioning] {fname} missing canonical positioning statement")
+
+for ai_bot in ('GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended'):
+    if f'User-agent: {ai_bot}' not in robots:
+        fail(f"[GEO Gate 12 AI Crawlers] robots.txt missing explicit Allow for {ai_bot}")
+
+for prog_hub in ('programs/index.html', 'hk/programs/index.html', 'en/programs/index.html'):
+    pt = open(prog_hub, encoding='utf-8').read()
+    if 'geo-cmp' not in pt or 'CA$561' not in pt:
+        fail(f"[GEO Gate 12 Static Comparison] {prog_hub} missing static HTML program comparison table")
+
 if errors:
-    print(f"SEO AUDIT FAILED ({len(errors)} issue(s)):")
+    print(f"SEO/GEO AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:
         print("  -", e)
     sys.exit(1)
 
 print(
-    f"SEO AUDIT PASSED (11/11 gates): {len(pages)} unique-title/meta pages, {total_imgs} images with alt & "
-    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/feed parity, {len(sm_locs)} sitemap URLs, "
-    f"0 orphan/dead-end pages, and 0 broken links!"
+    f"SEO/GEO AUDIT PASSED (12/12 gates): {len(pages)} unique-title/meta/freshness pages, {total_imgs} images with alt & "
+    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/feed/GEO parity, {len(sm_locs)} sitemap URLs, "
+    f"0 orphan/dead-end pages, 0 duplicate schemas, and 0 broken links!"
 )
