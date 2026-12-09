@@ -344,7 +344,7 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 ---
 
 ## 3. 学位课程详情、学杂费与申请截止日期｜Degree Programs, Tuition & Deadlines
-完整学位课程表（含课程编码）：https://tedsmandarin.ca/programs/degree/ （繁體：https://tedsmandarin.ca/hk/programs/degree/ ｜ EN：https://tedsmandarin.ca/en/programs/degree/）
+完整学位课程表：https://tedsmandarin.ca/programs/degree/ （繁體：https://tedsmandarin.ca/hk/programs/degree/ ｜ EN：https://tedsmandarin.ca/en/programs/degree/）
 
 {degree_md}
 
