@@ -1,0 +1,78 @@
+name: Multilingual Parity Guard
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/*.html"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: multilingual-parity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parity-guard:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'chore(auto):')
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Check ZH / HK / EN sibling page parity
+        id: parity
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          BASE_SHA="${PR_BASE:-$PUSH_BEFORE}"
+          set +e
+          python3 scripts/multilingual_parity.py --base "${BASE_SHA}" --head HEAD --report parity-report.md
+          CODE=$?
+          set -e
+          cat parity-report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "exit_code=${CODE}" >> "$GITHUB_OUTPUT"
+
+      - name: Post or update PR reminder comment (non-blocking)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUM: ${{ github.event.pull_request.number }}
+          EXIT_CODE: ${{ steps.parity.outputs.exit_code }}
+        run: |
+          existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUM}/comments" \
+            --jq '.[] | select(.body | contains("<!-- multilingual-parity-guard -->")) | .id' | head -n 1)
+          if [ "$EXIT_CODE" = "2" ]; then
+            if [ -n "$existing" ]; then
+              gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" -F body=@parity-report.md >/dev/null
+            else
+              gh pr comment "$PR_NUM" --body-file parity-report.md
+            fi
+          elif [ -n "$existing" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" -F body=@parity-report.md >/dev/null
+          fi
+
+      - name: Open or update GitHub Issue on direct main push with missing language editions
+        if: github.event_name == 'push' && steps.parity.outputs.exit_code == '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open --search "[Multilingual Parity] in:title" --json number --jq '.[0].number // ""')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file parity-report.md
+          else
+            gh issue create \
+              --title "[Multilingual Parity] 有網頁更新尚未同步其他語系" \
+              --body-file parity-report.md
+          fi
