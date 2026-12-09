@@ -1,3 +1,48 @@
+/* Navigation active state, back button, bottom nav, and A2HS prompt (externalized for strict CSP script-src 'self'). */
+(function(){
+  var p=location.pathname,nl=document.querySelectorAll('#navlist a');
+  [].forEach.call(nl,function(a){
+    var h=a.getAttribute('href');if(!h||h.charAt(0)==='#')return;
+    var u=new URL(h,location.href).pathname;
+    if(u===p||(u.length>4&&p.indexOf(u)===0&&!/^\/(hk\/|en\/)?$/.test(u)))a.setAttribute('aria-current','page');
+  });
+  var mn=document.getElementById('main');
+  if(mn&&!/^\/(hk\/|en\/)?$/.test(p)&&!document.querySelector('.backrow')){
+    var homeHref=/^\/(hk|en)\//.test(p)?('/'+p.split('/')[1]+'/'):'/';
+    var r=document.createElement('div');r.className='wrap backrow';
+    var ba=document.createElement('a');ba.className='backbtn';ba.href=homeHref;ba.textContent='← 返回';
+    ba.addEventListener('click',function(e){if(history.length>1){e.preventDefault();history.back()}});
+    r.appendChild(ba);mn.parentNode.insertBefore(r,mn);
+  }
+  var n=document.querySelector('.bnav');
+  if(n){
+    var m=p.match(/\/\d{4}-\d{2}\//);
+    var k=m?'issue':/\/give\//.test(p)?'give':/\/programs\//.test(p)?'apply':/\/install\//.test(p)?'install':/\/notices\//.test(p)?'events':'';
+    var e=k&&n.querySelector('[data-k="'+k+'"]');if(e)e.setAttribute('aria-current','page');
+  }
+  var ib=document.querySelector('.bnav [data-k="install"]');
+  if(ib)ib.addEventListener('click',function(e){
+    if(window.__dp){e.preventDefault();window.__dp.prompt();return}
+    if(navigator.share&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){
+      e.preventDefault();
+      navigator.share({title:document.title,url:location.origin+'/'+(/^\/(hk|en)\//.test(p)?p.split('/')[1]+'/':'')}).catch(function(){});
+    }
+  });
+  window.addEventListener('beforeinstallprompt',function(ev){ev.preventDefault();window.__dp=ev});
+  var b=document.querySelector('.a2hs');if(!b)return;
+  var st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  var home=/^\/(hk\/|en\/)?$/.test(p);
+  var gone=0;try{gone=localStorage.getItem('a2hs-x')}catch(x){}
+  var dp=null;
+  window.addEventListener('beforeinstallprompt',function(ev){
+    ev.preventDefault();dp=ev;
+    var g=b.querySelector('.a2-go');
+    if(g){g.textContent='安裝';g.removeAttribute('href');g.setAttribute('role','button');g.addEventListener('click',function(){dp.prompt();b.hidden=true})}
+  });
+  if(!st&&home&&!gone&&window.innerWidth<=760)setTimeout(function(){b.hidden=false},4000);
+  var ax=b.querySelector('.a2-x');if(ax)ax.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('a2hs-x','1')}catch(x){}});
+})();
+
 (function(){
   var btn=document.querySelector('.menu-btn'),panel=document.getElementById('navpanel');
   btn.addEventListener('click',function(){var o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('menu-open',o)});
@@ -39,7 +84,7 @@
   // back-to-top
   var top=document.querySelector('.top');
   if(!top){top=document.createElement('button');top.className='top';top.type='button';top.textContent='\u2191';top.setAttribute('aria-label',document.documentElement.lang.toLowerCase().indexOf('en')===0?'Back to top':'\u56de\u5230\u9876\u90e8');top.addEventListener('click',function(){window.scrollTo({top:0})});document.body.appendChild(top)}
-  if(top)addEventListener('scroll',function(){top.classList.toggle('show',scrollY>900)},{passive:true});
+  if(top){if(!top.__wired){top.addEventListener('click',function(){window.scrollTo({top:0})});top.__wired=1}addEventListener('scroll',function(){top.classList.toggle('show',scrollY>900)},{passive:true});}
 })();
 
 // notices: mark expired ones (home page hides them, the notices page greys them out)
@@ -135,7 +180,7 @@
   var src=document.querySelector('.grp-issue ul.issue-links'),tocLabel='本期目錄';
   if(!src){ // FAQ page: use its category headings
     var cats=[].slice.call(document.querySelectorAll('h2.faq-cat[id]'));
-    if(cats.length>2){src=document.createElement('ul');src.innerHTML=cats.map(function(h){return '<li><a href="#'+h.id+'">'+h.textContent.trim()+'</a></li>'}).join('');tocLabel='問答分類'}
+    if(cats.length>2){src=document.createElement('ul');src.innerHTML=cats.map(function(h){var _e=function(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};return '<li><a href="#'+_e(h.id)+'">'+_e(h.textContent.trim())+'</a></li>'}).join('');tocLabel='問答分類'}
   }
   if(src){
     var fab=document.createElement('button');fab.type='button';fab.className='toc-fab';fab.innerHTML='<span aria-hidden="true">☰</span> '+tocLabel;fab.setAttribute('aria-haspopup','dialog');
@@ -228,7 +273,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var isHome=/^\/(hk\/|en\/)?$/.test(location.pathname);var isShortHub=/\/(about-us|programs|contact|give|archive|notices)\/?$/.test(location.pathname);var isFaq=document.querySelectorAll("h2.faq-cat").length>=3;if(!bar&&!isFaq&&(isHome||isShortHub||items.length<5))return;
     var btn=document.createElement('button');btn.type='button';btn.className='pg-toc-tab';btn.textContent=label;btn.setAttribute('aria-expanded','false');
     var nav=document.createElement('nav');nav.className='pg-toc';nav.setAttribute('aria-label',label);
-    nav.innerHTML='<div class="pg-toc-hd"><b>'+label+'</b><button type="button" class="pg-toc-close" aria-label="收起目錄" title="收起目錄">‹</button></div><ul>'+items.map(function(x){return '<li><a href="'+(x.href||'#'+x.id)+'">'+x.text.replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>';
+    nav.innerHTML='<div class="pg-toc-hd"><b>'+label+'</b><button type="button" class="pg-toc-close" aria-label="收起目錄" title="收起目錄">‹</button></div><ul>'+items.map(function(x){var _e=function(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};return '<li><a href="'+_e(x.href||'#'+x.id)+'">'+_e(x.text)+'</a></li>'}).join('')+'</ul>';
     document.body.appendChild(btn);document.body.appendChild(nav);
     var KEY='teds-toc-closed';
     function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('toc-pinned',o);try{localStorage.setItem(KEY,o?'':'1')}catch(e){}}
@@ -531,7 +576,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function loadIndex(){
     if (indexData || loading) return;
     loading = true;
-    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209g')
+    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209h')
       .then(function(r){ return r.json(); })
       .then(function(d){ indexData = d; loading = false; if (!dlg.hidden && inp.value.trim()) renderResults(inp.value); })
       .catch(function(){ loading = false; body.innerHTML = '<p class="smodal-empty">' + L.err + '</p>'; });

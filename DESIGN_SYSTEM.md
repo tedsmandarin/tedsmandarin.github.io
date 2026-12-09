@@ -94,5 +94,7 @@ Applied in strict priority order:
 1. Keep `assets/style.css` and `assets/style.hk.css` byte-for-byte identical (`diff -q assets/style.css assets/style.hk.css`).
 2. Always use semantic tokens (`--card`, `--paper-2`, `--surface-navy`, `--line`, `--gold-dd`) instead of raw hex colors, and `rem` instead of `px` for all font sizes.
 3. Update all three editions (`/`, `/hk/`, `/en/`) together, rebuild `assets/search-{zh,hk,en}.json` when adding new pages or newsletter issues, and bump `?v=YYYYMMDDx` + `sw.js` `V` whenever CSS/JS changes.
-4. Test both Light & Dark modes across Marcotte's breakpoints (`320px`, `480px`, `768px`, `1024px`, `1440px`) and Krug's Trunk Test before merging to `main`.
+4. Run `python3 scripts/update_sri.py` after any CSS or JS edit to refresh all SHA-384 Subresource Integrity (`integrity="sha384-..."`) hashes, and keep all JS external (never add inline `<script>` or `on*=` handlers, as the site enforces strict CSP `script-src 'self'`).
+5. Test both Light & Dark modes across Marcotte's breakpoints (`320px`, `480px`, `768px`, `1024px`, `1440px`) and Krug's Trunk Test before merging to `main`.
+
 
