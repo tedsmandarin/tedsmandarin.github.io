@@ -240,3 +240,98 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* InDesign-style CJK orphan composer: pull 1-2 character orphan last lines onto the previous line
+   using subtle micro-tracking (never changing right margins/padding). */
+(function () {
+  var CJK = /[\u3400-\u9FFF]/;
+  var PUNCT = /[\s。，、；：？！…—–·「」『』《》〈〉（）()【】\[\]“”‘’.,;:?!]/;
+  function lastTextNode(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var last = null, n;
+    while ((n = w.nextNode())) {
+      if (n.nodeValue && n.nodeValue.trim()) last = n;
+    }
+    return last;
+  }
+  function charRect(node, idx) {
+    var r = document.createRange();
+    r.setStart(node, idx);
+    r.setEnd(node, idx + 1);
+    var rects = r.getClientRects();
+    return rects.length ? rects[rects.length - 1] : null;
+  }
+  function firstLineTop(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      var s = n.nodeValue;
+      for (var i = 0; i < s.length; i++) {
+        if (!/\s/.test(s[i])) {
+          var rc = charRect(n, i);
+          if (rc) return rc.top;
+        }
+      }
+    }
+    return null;
+  }
+  function orphanInfo(el) {
+    var t = lastTextNode(el);
+    if (!t) return null;
+    var s = t.nodeValue;
+    var end = s.length - 1;
+    while (end >= 0 && /\s/.test(s[end])) end--;
+    if (end < 2) return null;
+    var lastRc = charRect(t, end);
+    if (!lastRc) return null;
+    var top0 = firstLineTop(el);
+    if (top0 === null || lastRc.top - top0 < 8) return null; // single line already
+    var count = 0;
+    for (var i = end; i >= 0 && count <= 3; i--) {
+      if (/\s/.test(s[i])) continue;
+      var rc = charRect(t, i);
+      if (!rc) continue;
+      if (Math.abs(rc.top - lastRc.top) > 6) break;
+      if (!PUNCT.test(s[i])) count++;
+    }
+    return { count: count, lastTop: lastRc.top };
+  }
+  function compose() {
+    var els = document.querySelectorAll("main p, main li, main td, main h3, main h4, main blockquote, main figcaption");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.style.letterSpacing) el.style.letterSpacing = "";
+      if (!el.offsetParent || !CJK.test(el.textContent)) continue;
+      if (el.querySelector("p,li,ul,ol,table,div,blockquote")) continue;
+      var info = orphanInfo(el);
+      if (!info || info.count === 0 || info.count > 2) continue;
+      var steps = (el.tagName === "TD" || el.tagName === "H3" || el.tagName === "H4")
+        ? ["-0.01em", "-0.02em", "-0.03em", "-0.04em", "-0.05em"]
+        : ["-0.008em", "-0.016em", "-0.024em", "-0.032em", "-0.04em"];
+      var fixed = false;
+      for (var k = 0; k < steps.length; k++) {
+        el.style.letterSpacing = steps[k];
+        var t = lastTextNode(el);
+        if (!t) break;
+        var s = t.nodeValue, end = s.length - 1;
+        while (end >= 0 && /\s/.test(s[end])) end--;
+        var rc = end >= 0 ? charRect(t, end) : null;
+        if (rc && rc.top < info.lastTop - 6) {
+          fixed = true;
+          break;
+        }
+      }
+      if (!fixed) el.style.letterSpacing = "";
+    }
+  }
+  var tm;
+  function run() { clearTimeout(tm); tm = setTimeout(compose, 100); }
+  window.__tedsCompose = run;
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(run);
+  window.addEventListener("load", run);
+  window.addEventListener("resize", run);
+  document.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".fs-ctl button, summary, [role=tab]")) {
+      setTimeout(run, 60);
+    }
+  });
+})();
