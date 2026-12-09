@@ -467,7 +467,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   sBtn.className = 'nav-search-btn';
   sBtn.setAttribute('aria-label', L.btnAria);
   sBtn.setAttribute('title', L.btnTitle);
-  sBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="ns-lbl">' + L.btnText + '</span>';
+  sBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="ns-lbl">' + L.btnText + '</span><kbd class="ns-kbd" aria-hidden="true">/</kbd>';
 
   var langDd = headerWrap.querySelector('.lang-dd');
   if (langDd) headerWrap.insertBefore(sBtn, langDd);
@@ -576,7 +576,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function loadIndex(){
     if (indexData || loading) return;
     loading = true;
-    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209i')
+    fetch(ROOT + 'assets/search-' + LANG + '.json?v=20261209j')
       .then(function(r){ return r.json(); })
       .then(function(d){ indexData = d; loading = false; if (!dlg.hidden && inp.value.trim()) renderResults(inp.value); })
       .catch(function(){ loading = false; body.innerHTML = '<p class="smodal-empty">' + L.err + '</p>'; });
