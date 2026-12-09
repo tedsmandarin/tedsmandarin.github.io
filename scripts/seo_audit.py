@@ -371,6 +371,47 @@ for short_stub in ('apply/index.html', 'info/index.html', 'forum/index.html'):
         if 'noindex' not in st_txt.lower() or 'rel="canonical"' not in st_txt.lower():
             fail(f"[PR Gate 14 Short URL] {short_stub} missing noindex or canonical")
 
+# Gate 15: Chinese Editorial Typography Guard (zero CJK-ASCII/digit Pangu spaces in ZH/HK; standard “” quotes in ZH)
+from html.parser import HTMLParser as _HTMLParser
+
+class _VisibleTextExtractor(_HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self._skip = 0
+        self.chunks = []
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style', 'code', 'address'):
+            self._skip += 1
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style', 'code', 'address') and self._skip:
+            self._skip -= 1
+    def handle_data(self, data):
+        if not self._skip:
+            self.chunks.append(data)
+
+_pangu_re = re.compile(
+    r'([\u4e00-\u9fff]) (?!(?:https?://|mailto:))([0-9A-Za-z%$])'
+    r'|(?<!https:)(?<!http:)([0-9A-Za-z%$]) ([\u4e00-\u9fff])'
+    r'|(?<![A-Za-z])[Nn] = \d+'
+)
+_zh_corner_re = re.compile(r'[「」『』]')
+
+for p in pages:
+    if p.startswith('en/'):
+        continue
+    _te = _VisibleTextExtractor()
+    _te.feed(open(p, encoding='utf-8').read())
+    _txt = '\n'.join(_te.chunks)
+    _pm = _pangu_re.search(_txt)
+    if _pm:
+        _ctx = _txt[max(0, _pm.start() - 8):min(len(_txt), _pm.end() + 8)].replace('\n', ' ')
+        fail(f"[Typography Gate 15 No Pangu Space] {p}: unexpected CJK/ASCII space near {_ctx!r}")
+    if not p.startswith('hk/'):
+        _cm = _zh_corner_re.search(_txt)
+        if _cm:
+            _ctx = _txt[max(0, _cm.start() - 8):min(len(_txt), _cm.end() + 8)].replace('\n', ' ')
+            fail(f"[Typography Gate 15 ZH Quotes] {p}: use “” instead of 「」 near {_ctx!r}")
+
 if errors:
     print(f"SEO/GEO/AEO/PR AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:
@@ -378,8 +419,9 @@ if errors:
     sys.exit(1)
 
 print(
-    f"SEO/GEO/AEO/PR AUDIT PASSED (14/14 gates): {len(pages)} unique-title/meta/freshness pages, {total_imgs} images with alt & "
-    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/trilingual-feed/GEO/AEO/PR parity, {len(sm_locs)} sitemap URLs, "
+    f"SEO/GEO/AEO/PR AUDIT PASSED (15/15 gates): {len(pages)} unique-title/meta/freshness pages, {total_imgs} images with alt & "
+    f"intrinsic width/height, 100% hreflang/canonical/JSON-LD/trilingual-feed/GEO/AEO/PR/typography parity, {len(sm_locs)} sitemap URLs, "
     f"0 cross-lang leaks, 0 orphan/dead-end pages, 0 duplicate schemas/attrs, and 0 broken links!"
 )
+
 

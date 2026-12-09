@@ -152,7 +152,7 @@ def extract_faculty() -> str:
             role_parts = [clean_text(x.group(1)) for x in (em, it) if x and clean_text(x.group(1))]
             degree = clean_text(sp_deg[0]) if sp_deg else ""
             topics = "、".join(clean_text(t) for t in sp_tags if clean_text(t))
-            link_str = f"（TWU 教师页：{href.group(1)}）" if href else ""
+            link_str = f"（TWU教师页：{href.group(1)}）" if href else ""
             role_str = "、".join(role_parts)
             detail_parts = [x for x in (role_str, degree, f"研究与演讲领域：{topics}" if topics else "") if x]
             detail = "，".join(detail_parts)
@@ -328,7 +328,7 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 - **English Overview**: {desc_en}
 - **官方认证与资质**：
   - 所有学位课程获**美加神学院协会（Association of Theological Schools, ATS）**正式认证（https://www.ats.edu/member-schools/trinity-evangelical-divinity-school-at-trinity-western-university）。
-  - 西三一大学为加拿大联邦政府指定教育机构（**DLI 编号：O19347055392**），国际学位生可申请加拿大学习许可（Study Permit）赴大温哥华地区线下修读。
+  - 西三一大学为加拿大联邦政府指定教育机构（**DLI编号：O19347055392**），国际学位生可申请加拿大学习许可（Study Permit）赴大温哥华地区线下修读。
 - **权威知识图谱实体（Wikidata）**：
   - 三一神学院中文部（TEDS Mandarin Theology Program）：https://www.wikidata.org/wiki/Q142438427
   - 母校西三一大学（Trinity Western University）：https://www.wikidata.org/wiki/Q6569551
@@ -353,7 +353,7 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 - **非学位课程（单科修读与旁听）**：https://tedsmandarin.ca/programs/non-degree/
 - **粤语圣经证书课程（与香港播道神学院合办）**：https://tedsmandarin.ca/programs/cantonese/ （查询：cantonese.teds@twu.ca）
 - **在线申请入口**：https://www.twu.ca/apply-twu
-- **奖助学金与奉献支持**：https://tedsmandarin.ca/give/ ｜完整 57 项常见问题：https://tedsmandarin.ca/about/
+- **奖助学金与奉献支持**：https://tedsmandarin.ca/give/ ｜完整57项常见问题：https://tedsmandarin.ca/about/
 
 ---
 
@@ -384,7 +384,7 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 ---
 
 ## 7. 高频常见问题快答｜Key Frequently Asked Questions (From 57-Item Official FAQ)
-完整 57 项问答：https://tedsmandarin.ca/about/ （繁體：https://tedsmandarin.ca/hk/about/ ｜ EN：https://tedsmandarin.ca/en/about/）
+完整57项问答：https://tedsmandarin.ca/about/ （繁體：https://tedsmandarin.ca/hk/about/ ｜ EN：https://tedsmandarin.ca/en/about/）
 
 {faq_md}
 
@@ -394,10 +394,10 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 - **普通话课程咨询**：mandarin.teds@twu.ca
 - **粤语课程与公开讲座咨询**：cantonese.teds@twu.ca
 - **在线留言表单**：https://tedsmandarin.ca/contact/
-- **下载专区（招生简章、课表与课程进度清单 PDF）**：https://tedsmandarin.ca/downloads/
+- **下载专区（招生简章、课表与课程进度清单PDF）**：https://tedsmandarin.ca/downloads/
 - **列治文校区（Richmond Campus）**：Room 321, 3rd Floor, City Centre Community Centre, 5900 Minoru Boulevard, Richmond, BC V6X 0L9, Canada
 - **兰里校区（Langley Campus）**：Room 162, Fosmark Centre, 22500 University Drive, Langley, BC V2Y 1Y1, Canada
-- **YouTube 频道（三一论坛）**：https://www.youtube.com/@twuteds
+- **YouTube频道（三一论坛）**：https://www.youtube.com/@twuteds
 - **官方母校页面**：https://www.twu.ca/academics/trinity-evangelical-divinity-school
 """
     return out.strip() + "\n"
