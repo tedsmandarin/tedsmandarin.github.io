@@ -80,12 +80,16 @@ Applied in strict priority order:
 - **Featured Newsletter (`.feature`)**: Asymmetric editorial preview pairing cover photography with issue highlights.
 - **Degree Comparison & Checklist (`.ftable` + `details.cl > .ck-g`)**: Responsive comparison table + expandable curriculum checklist with tactile open state and zero dark-mode leaks.
 - **Left Outline TOC (`.pg-toc`)**: Desktop-only (`>=1024px`) navigation rail for long-form pages (`.issue-bar`, FAQ, or `>=5` H2s), with an in-panel collapse button (`.pg-toc-close`) so it never overlaps breadcrumbs or `.backbtn`.
+- **Trunk Test Navigation & Breadcrumbs (`.nav`, `.crumbs`)**: Multi-cue "You Are Here" highlight (bold + subtle tinted pill + `3px` gold bottom accent) applied to both the active page and its parent category (`li.has-sub.on-parent > a`, including newsletter issues highlighting `archive/`), touch-safe first-tap dropdown reveal (`.sub-open`), and boldfaced non-link current breadcrumb item.
+- **Instant Site-Wide Search (`.nav-search-btn`, `.smodal`)**: Zero-dependency static search modal lazy-loading `assets/search-{zh,hk,en}.json` on first click or `/` / `⌘K`, with highlighted snippets, popular quick-searches, and full keyboard navigation (`↑`/`↓`/`Enter`/`Esc`).
+- **Physical Folder Tabs (`.tabs`)**: Connected folder-style tabs whose active tab fuses physically into the panel surface with a `3px` gold top bar, eliminating needless "click to switch" instructions.
 - **Progressive Reveal (`.reveal`)**: Visible by default without JavaScript; animates smoothly only when `html.has-reveal` is activated by `assets/site*.js`.
 
 ---
 
 ## 6. Maintenance Checklist · 维护规范
 1. Keep `assets/style.css` and `assets/style.hk.css` byte-for-byte identical (`diff -q assets/style.css assets/style.hk.css`).
-2. Always use semantic tokens (`--card`, `--paper-2`, `--surface-navy`, `--line`) instead of raw hex colors, and `rem` instead of `px` for all font sizes.
-3. Update all three editions (`/`, `/hk/`, `/en/`) together and bump `?v=YYYYMMDDx` + `sw.js` `V` whenever CSS/JS changes.
-4. Test both Light & Dark modes across Marcotte's breakpoints (`320px`, `480px`, `768px`, `1024px`, `1440px`) before merging to `main`.
+2. Always use semantic tokens (`--card`, `--paper-2`, `--surface-navy`, `--line`, `--gold-dd`) instead of raw hex colors, and `rem` instead of `px` for all font sizes.
+3. Update all three editions (`/`, `/hk/`, `/en/`) together, rebuild `assets/search-{zh,hk,en}.json` when adding new pages or newsletter issues, and bump `?v=YYYYMMDDx` + `sw.js` `V` whenever CSS/JS changes.
+4. Test both Light & Dark modes across Marcotte's breakpoints (`320px`, `480px`, `768px`, `1024px`, `1440px`) and Krug's Trunk Test before merging to `main`.
+
