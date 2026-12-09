@@ -106,6 +106,12 @@
           : lang === 'hk'
             ? '您好，我剛在網站試算了【' + summary + '】，想進一步了解申請資格、獎助學金或修課安排：\n\n'
             : '您好，我刚在网站试算了【' + summary + '】，想进一步了解申请资格、奖助学金或修课安排：\n\n';
+      } else if (topic === 'media' || topic === 'speaking') {
+        starter = lang === 'en'
+          ? 'Hello, I am reaching out to the TEDS Mandarin Theology Program regarding a Sunday school class or theological lecture:\n\n'
+          : lang === 'hk'
+            ? '您好，我想聯繫三一神學院中文部洽詢主日學課程或神學講座：\n\n'
+            : '您好，我想联系三一神学院中文部洽询主日学课程或神学讲座：\n\n';
       }
       if (bannerText) {
         var box = document.createElement('div');
@@ -117,8 +123,8 @@
         var intro = f.querySelector('.cf-intro');
         if (intro && intro.nextSibling) f.insertBefore(box, intro.nextSibling);
         else f.insertBefore(box, f.firstChild);
-        if (f.message && !f.message.value.trim()) f.message.value = starter;
       }
+      if (starter && f.message && !f.message.value.trim()) f.message.value = starter;
     } catch (_) {}
   })();
 
