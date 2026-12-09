@@ -23,3 +23,6 @@ jobs:
 
       - name: Run static security analysis & vulnerability regression suite
         run: python3 scripts/security_audit.py
+
+      - name: Run technical & on-page SEO audit suite
+        run: python3 scripts/seo_audit.py
