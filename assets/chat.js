@@ -1,8 +1,8 @@
 /* Website assistant widget: answers only from this site (see /chatbot). Loaded only when site.json has "chat_api".
    Nothing is sent to be stored: the conversation is kept only in this browser tab (sessionStorage) so it survives page changes, and is gone when the tab is closed. */
 (function () {
+  "use strict";
   var cfg = window.TEDS_CHAT || { api: "https://chat.tedsmandarin.ca/chat" };
-  if (!cfg || !cfg.api) return;
   function safeUrl(u) {
     if (typeof u !== "string") return "";
     var s = u.trim();
@@ -15,6 +15,8 @@
     } catch (e) {}
     return "";
   }
+  var apiUrl = cfg && safeUrl(cfg.api);
+  if (!apiUrl) return;
   var L = (document.documentElement.lang || "zh").toLowerCase();
   var lang = L.indexOf("en") === 0 ? "en" : L.indexOf("zh-hant") === 0 ? "hk" : "zh";
   var T = {
@@ -37,8 +39,8 @@
     var _s = JSON.parse(sessionStorage.getItem(KEY) || "null");
     if (_s && Array.isArray(_s.log)) {
       saved = {
-        log: _s.log.filter(function (o) { return o && typeof o.r === "string" && typeof o.t === "string"; }),
-        hist: Array.isArray(_s.hist) ? _s.hist.filter(function (m) { return m && typeof m.role === "string" && typeof m.content === "string"; }) : [],
+        log: _s.log.filter(function (o) { return o && (o.r === "user" || o.r === "bot") && typeof o.t === "string"; }),
+        hist: Array.isArray(_s.hist) ? _s.hist.filter(function (m) { return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string"; }) : [],
         open: Boolean(_s.open)
       };
     }
@@ -113,7 +115,7 @@
     hist.push({ role: "user", content: q }); if (hist.length > 6) hist = hist.slice(-6); saved.hist = hist; persist();
     var wait = add("bot wait", T.think);
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-    fetch(cfg.api, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lang: lang, messages: hist }) })
+    fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ lang: lang, messages: hist }) })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         wait.remove();
