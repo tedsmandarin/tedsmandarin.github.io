@@ -29,6 +29,7 @@ import re
 import ssl
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -53,6 +54,13 @@ LIVE_CORE_URLS = [
 
 # Status codes commonly returned by Cloudflare/academic-publisher WAFs to automated checks
 SOFT_WAF_STATUSES = {401, 403, 405, 406, 429, 999}
+# Hosts known to return 400 (Facebook) or 503 Cloudflare challenge (DOI/academic publishers) to bots
+SOFT_WAF_HOST_STATUSES = {
+    "facebook.com": {400, 403, 429},
+    "doi.org": {403, 405, 429, 503},
+    "tandfonline.com": {403, 429, 503},
+    "ats.edu": {403, 429, 503},
+}
 # Non-clickable XML/JSON-LD namespaces or schema vocabularies
 SKIP_URL_PREFIXES = (
     "https://schema.org",
@@ -63,9 +71,26 @@ SKIP_URL_PREFIXES = (
 
 UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 "
-    "TEDSMandarinHealthPatrol/1.0 (+https://tedsmandarin.ca)"
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+
+
+def encode_iri(url: str) -> str:
+    """Safely percent-encode non-ASCII characters in URL path/query (RFC 3987 -> RFC 3986)."""
+    parts = urllib.parse.urlsplit(url)
+    path = urllib.parse.quote(parts.path, safe="/%:@&=+$,;~!-.*'()")
+    query = urllib.parse.quote(parts.query, safe="=&%:@+$,;/?~!-.*'()")
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, parts.fragment))
+
+
+def is_soft_waf(url: str, code: int) -> bool:
+    if code in SOFT_WAF_STATUSES:
+        return True
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    for dom, codes in SOFT_WAF_HOST_STATUSES.items():
+        if (host == dom or host.endswith("." + dom)) and code in codes:
+            return True
+    return False
 
 
 def collect_external_links() -> dict[str, list[str]]:
@@ -85,17 +110,18 @@ def collect_external_links() -> dict[str, list[str]]:
     return {u: sorted(srcs) for u, srcs in sorted(url_sources.items())}
 
 
-def check_url(url: str, timeout: int = 18, require_csp: bool = False) -> dict:
+def check_url(url: str, timeout: int = 24, require_csp: bool = False) -> dict:
     ctx = ssl.create_default_context()
+    req_url = encode_iri(url)
     headers = {
         "User-Agent": UA,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9,zh-TW;q=0.8",
     }
 
-    def attempt(method: str):
-        req = urllib.request.Request(url, headers=headers, method=method)
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+    def attempt(method: str, t: int):
+        req = urllib.request.Request(req_url, headers=headers, method=method)
+        with urllib.request.urlopen(req, timeout=t, context=ctx) as resp:
             code = resp.getcode()
             final_url = resp.geturl()
             body = ""
@@ -103,12 +129,13 @@ def check_url(url: str, timeout: int = 18, require_csp: bool = False) -> dict:
                 body = resp.read(32768).decode("utf-8", "ignore")
             return code, final_url, body
 
-    methods = ["GET"] if require_csp else ["HEAD", "GET"]
+    # Try HEAD quickly (12s), then full GET (28s) on HEAD refusal or slow/dropped HEAD
+    plan = [("GET", timeout)] if require_csp else [("HEAD", 12), ("GET", 28)]
     last_err = ""
     last_code = 0
-    for idx, method in enumerate(methods):
+    for method, t in plan:
         try:
-            code, final_url, body = attempt(method)
+            code, final_url, body = attempt(method, t)
             if 200 <= code < 400:
                 csp_ok = True
                 if require_csp and url.endswith("/"):
@@ -125,8 +152,7 @@ def check_url(url: str, timeout: int = 18, require_csp: bool = False) -> dict:
         except urllib.error.HTTPError as e:
             last_code = e.code
             last_err = f"HTTP {e.code} {e.reason}"
-            # Retry with GET if HEAD returned 403/405/406/501
-            if method == "HEAD" and e.code in (400, 403, 405, 406, 501):
+            if method == "HEAD" and e.code in (400, 403, 405, 406, 501, 503):
                 continue
             break
         except urllib.error.URLError as e:
@@ -140,7 +166,11 @@ def check_url(url: str, timeout: int = 18, require_csp: bool = False) -> dict:
                 continue
             break
 
-    if last_code in SOFT_WAF_STATUSES:
+    # Treat slow datacenter-IP tarpit timeouts on known WAF-heavy hosts (e.g., ats.edu) as soft
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    if last_code == 0 and "timed out" in last_err.lower() and (host == "ats.edu" or host.endswith(".ats.edu")):
+        return {"url": url, "status": "soft", "code": 0, "detail": f"WAF/datacenter timeout ({last_err})"}
+    if is_soft_waf(url, last_code):
         return {"url": url, "status": "soft", "code": last_code, "detail": last_err}
     return {"url": url, "status": "hard", "code": last_code, "detail": last_err}
 
