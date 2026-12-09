@@ -3466,3 +3466,14 @@ footer .foot-priv,
 footer .foot-copy {
   font-size: 0.875rem !important; /* 14px */
 }
+
+/* Course cards: align time boxes & footers across every card in a row */
+.course {
+  border: 1px solid var(--line);
+}
+.course h4 {
+  text-wrap: normal !important;
+}
+.course .times {
+  margin-top: auto;
+}
