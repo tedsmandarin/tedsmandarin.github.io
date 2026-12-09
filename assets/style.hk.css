@@ -4236,3 +4236,530 @@ html.dark .menu-btn {
   color: var(--ink);
   border-color: var(--line-2);
 }
+/* ==========================================================================
+   Usability & Clarity Layer (Steve Krug — Don't Make Me Think, Revisited)
+   1. Trunk Test "You Are Here" (parent + child multi-cue active states & bold breadcrumbs)
+   2. Instant Site-Wide Search trigger + accessible modal (Light & Dark)
+   3. Billboard Design 101: physical connected tabs, distinct prose links + :visited, anti-float headings
+   4. Touch-safe dropdowns (.sub-open) + Dark Mode .tag WCAG AA+ contrast + polite form errors
+   ========================================================================== */
+
+/* 1. Trunk Test "You Are Here": uniform default weight so active section genuinely stands out */
+@media (min-width: 1160px) {
+  .nav li.has-sub > a {
+    font-weight: 500;
+  }
+  .nav ul a[aria-current="page"],
+  .nav ul a.on,
+  .nav li.has-sub.on-parent > a {
+    color: var(--navy);
+    font-weight: 700;
+    background: rgba(19, 38, 74, .065);
+    box-shadow: inset 0 -3px 0 var(--gold);
+    border-radius: var(--r-btn) var(--r-btn) 0 0;
+  }
+  html.dark .nav ul a[aria-current="page"],
+  html.dark .nav ul a.on,
+  html.dark .nav li.has-sub.on-parent > a {
+    color: var(--gold-m);
+    background: rgba(215, 171, 84, .14);
+    box-shadow: inset 0 -3px 0 var(--gold);
+  }
+  .nav ul.sub a[aria-current="page"] {
+    background: var(--gold-wash);
+    box-shadow: inset 3px 0 0 var(--gold);
+    border-radius: var(--r-btn);
+  }
+  html.dark .nav ul.sub a[aria-current="page"] {
+    background: rgba(215, 171, 84, .16);
+    color: #f5dda0;
+  }
+  /* Touch-safe dropdown open state */
+  .nav li.has-sub.sub-open > ul.sub {
+    display: flex;
+  }
+  .nav li.has-sub.sub-open > a::after {
+    transform: translateY(1px) rotate(225deg);
+    opacity: .95;
+  }
+}
+
+/* Mobile drawer active highlight */
+@media (max-width: 1159px) {
+  .nav li.has-sub.on-parent > a {
+    color: var(--navy);
+    font-weight: 700;
+  }
+  html.dark .nav li.has-sub.on-parent > a {
+    color: var(--gold-m);
+  }
+}
+
+/* Breadcrumbs (Krug p. 80: boldface current non-link item; subtle affordance on parent links) */
+.crumbs [aria-current="page"] {
+  font-weight: 700;
+  color: var(--navy);
+}
+.crumbs a {
+  text-decoration: underline;
+  text-decoration-color: rgba(91, 99, 116, .35);
+  text-underline-offset: .2em;
+}
+.crumbs a:hover {
+  color: var(--navy);
+  text-decoration-color: currentColor;
+}
+
+/* 2. Trunk Test #6: Header Site Search Button + Accessible Search Modal */
+.nav-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-btn);
+  background: transparent;
+  color: var(--navy);
+  font: 600 0.875rem/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.nav-search-btn:hover {
+  background: var(--paper-2);
+  border-color: var(--gold);
+}
+.nav-search-btn:active {
+  transform: translateY(1px);
+}
+.nav-search-btn .ns-lbl {
+  display: none;
+}
+@media (min-width: 1320px) {
+  html:not([lang="en"]) .nav-search-btn .ns-lbl {
+    display: inline;
+  }
+}
+@media (max-width: 1159px) {
+  .nav-search-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 9px;
+  }
+}
+html.dark .nav-search-btn {
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+html.dark .nav-search-btn:hover {
+  background: var(--paper-2);
+  border-color: var(--gold);
+  color: var(--gold-m);
+}
+
+.smodal {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  background: rgba(12, 19, 34, .62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(11vh, 88px) 16px 24px;
+}
+.smodal[hidden] {
+  display: none;
+}
+.smodal-box {
+  width: min(640px, 100%);
+  max-height: min(76vh, 620px);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  box-shadow: var(--sh-4);
+  overflow: hidden;
+}
+.smodal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.smodal-ic {
+  color: var(--muted);
+  flex: none;
+}
+.smodal-in {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 1.0625rem/1.4 var(--sans);
+  padding: 4px 2px;
+  outline: none;
+}
+.smodal-in::placeholder {
+  color: var(--muted);
+}
+.smodal-x {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.smodal-x:hover {
+  background: var(--paper-2);
+  color: var(--navy);
+}
+.smodal-body {
+  overflow-y: auto;
+  padding: 14px 16px 18px;
+  flex: 1;
+}
+.smodal-sec {
+  margin: 0 0 10px;
+  font: 700 0.8125rem/1.3 var(--sans);
+  letter-spacing: .04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.smodal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.smodal-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-btn);
+  background: var(--paper);
+  color: var(--navy);
+  font: 600 0.9375rem/1.2 var(--sans);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.smodal-chip:hover {
+  background: var(--gold-wash);
+  border-color: var(--gold);
+}
+.smodal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.smodal-item {
+  display: block;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-btn);
+  text-decoration: none;
+  color: var(--ink);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.smodal-item:hover,
+.smodal-item.is-active {
+  background: var(--paper);
+  border-color: var(--gold);
+}
+.sm-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sm-t {
+  font: 700 1rem/1.35 var(--sans);
+  color: var(--navy);
+}
+.sm-c {
+  font: 600 0.75rem/1.2 var(--sans);
+  padding: 3px 8px;
+  border-radius: var(--r-tag);
+  background: var(--paper-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sm-d {
+  display: block;
+  margin-top: 4px;
+  font: 400 0.875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.smodal-item mark {
+  background: var(--gold-l);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+.smodal-empty {
+  margin: 14px 4px;
+  font: 400 0.9375rem/1.6 var(--sans);
+  color: var(--muted);
+}
+.smodal-foot {
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  font: 400 0.8125rem/1.3 var(--sans);
+  color: var(--muted);
+}
+html.dark .smodal-chip {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+html.dark .smodal-chip:hover {
+  background: rgba(215, 171, 84, .18);
+  color: #f5dda0;
+}
+html.dark .smodal-item:hover,
+html.dark .smodal-item.is-active {
+  background: var(--paper-2);
+}
+html.dark .smodal-item mark {
+  background: rgba(215, 171, 84, .32);
+  color: #fff3d1;
+}
+
+/* 3. Billboard Design 101: True Physical Connected Folder Tabs (Krug Ch. 6, pp. 80-81) */
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--line-2);
+  margin-bottom: 20px !important;
+  padding-top: 20px !important;
+}
+.tabs button {
+  position: relative;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--r-btn) var(--r-btn) 0 0;
+  padding: 11px 18px;
+  font: 600 0.9375rem/1.25 var(--sans);
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 0;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.tabs button:hover {
+  color: var(--navy);
+  background: var(--paper);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--card);
+  color: var(--navy);
+  font-weight: 700;
+  border-color: var(--line-2);
+  border-top: 3px solid var(--gold);
+  margin-bottom: -2px;
+  padding-top: 10px;
+  padding-bottom: 13px;
+  z-index: 2;
+}
+html.dark .tabs button {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--muted);
+}
+html.dark .tabs button:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+html.dark .tabs button[aria-selected="true"] {
+  background: var(--card);
+  color: var(--gold-m);
+  border-color: var(--line-2);
+  border-top-color: var(--gold);
+}
+
+/* 4. Billboard Design 101: Unmistakable Clickable Prose Links + Visited Distinction (Krug Ch. 3, p. 37) */
+main p a:not(.btn):not(.path):not(.notice-link):not(.feat-link):not(.maplink):not(.backbtn):not(.hero-art),
+main li a:not(.btn):not(.path):not(.notice-link):not(.feat-link):not(.maplink):not(.ev-cal):not(.pub-cover):not(.qr-a):not([role="tab"]),
+.pg a:not(.btn):not(.copy-btn):not(.jump a):not(.ev-cal):not(.pub-cover),
+.faq a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(45, 79, 140, .42);
+  text-underline-offset: .22em;
+  transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease);
+}
+main p a:not(.btn):not(.path):not(.notice-link):not(.feat-link):not(.maplink):not(.backbtn):not(.hero-art):hover,
+main li a:not(.btn):not(.path):not(.notice-link):not(.feat-link):not(.maplink):not(.ev-cal):not(.pub-cover):not(.qr-a):not([role="tab"]):hover,
+.pg a:not(.btn):not(.copy-btn):not(.jump a):not(.ev-cal):not(.pub-cover):hover,
+.faq a:not(.btn):hover {
+  color: var(--gold-d);
+  text-decoration-color: var(--gold-d);
+}
+.pg a:not(.btn):visited,
+.faq a:not(.btn):visited,
+.prose a:not(.btn):visited {
+  color: #4a3b78;
+}
+html.dark main p a:not(.btn):not(.path):not(.notice-link):not(.feat-link):not(.maplink):not(.backbtn):not(.hero-art),
+html.dark main li a:not(.btn):not(.path):not(.notice-link):not(.feat-link):not(.maplink):not(.ev-cal):not(.pub-cover):not(.qr-a):not([role="tab"]),
+html.dark .pg a:not(.btn):not(.copy-btn):not(.jump a):not(.ev-cal):not(.pub-cover),
+html.dark .faq a:not(.btn) {
+  text-decoration-color: rgba(139, 182, 247, .48);
+}
+html.dark .pg a:not(.btn):visited,
+html.dark .faq a:not(.btn):visited,
+html.dark .prose a:not(.btn):visited {
+  color: #b8a4eb;
+}
+
+/* Keep hero links & dark-band links bright on navy backgrounds */
+.hero .hero-links a,
+.navy-band p a:not(.btn),
+.navy-band li a:not(.btn) {
+  color: var(--on-navy-1);
+  text-decoration-color: rgba(232, 195, 106, .55);
+}
+.hero .hero-links a:hover,
+.navy-band p a:not(.btn):hover,
+.navy-band li a:not(.btn):hover {
+  color: var(--gold-m);
+  text-decoration-color: var(--gold-m);
+}
+
+/* 5. Anti-Float Heading Proximity (Krug Ch. 3, p. 39: closer to what follows than what precedes) */
+.pg h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+.pg h3 {
+  margin-top: 1.85rem;
+  margin-bottom: 0.55rem;
+}
+.pg h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+.faq-cat {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.group-title {
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+/* 6. WCAG Accessibility & Dark Mode Contrast Fix (.tag & --gold-dd) + Polite Form Validation */
+html.dark {
+  --gold-dd: #f5dda0;
+}
+html.dark .tag {
+  background: rgba(215, 171, 84, .18);
+  color: #f5dda0;
+  border: 1px solid rgba(215, 171, 84, .34);
+}
+html.dark .notice:has(.pin):not(.past) .tag {
+  background: var(--gold);
+  color: #101622;
+  border-color: var(--gold);
+}
+.cf-req {
+  color: #b42318;
+  margin-left: 3px;
+  font-weight: 700;
+}
+html.dark .cf-req {
+  color: #fca5a5;
+}
+.cform [aria-invalid="true"] {
+  border-color: #b42318 !important;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, .14);
+}
+html.dark .cform [aria-invalid="true"] {
+  border-color: #f87171 !important;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, .2);
+}
+.cf-dym-btn {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 8px 0 0;
+  padding: 6px 12px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--gold);
+  background: var(--gold-wash);
+  color: var(--navy);
+  font: 600 0.875rem/1.2 var(--sans);
+  cursor: pointer;
+}
+.cf-dym-btn:hover {
+  background: var(--gold);
+  color: #101622;
+}
+html.dark .cf-dym-btn {
+  background: rgba(215, 171, 84, .18);
+  color: #f5dda0;
+}
+/* Ultra-narrow mobile (<=420px) header & English bottom-nav fit (0px horizontal overflow at 320px) */
+@media (max-width: 420px) {
+  .nav .wrap {
+    width: calc(100% - 20px) !important;
+    gap: 4px !important;
+  }
+  .nav .logo img {
+    height: 28px !important;
+  }
+  .menu-btn {
+    padding: 6px 8px !important;
+    font-size: 0.78rem !important;
+    min-height: 36px !important;
+  }
+  .nav-search-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 7px;
+  }
+  html[lang="en"] .nav .lang-dd {
+    margin-left: 0 !important;
+  }
+  html[lang="en"] .nav .lang-dd summary {
+    padding: 6px 7px !important;
+    font-size: 0.78rem !important;
+    min-height: 36px !important;
+    line-height: 1.2 !important;
+  }
+}
+@media (max-width: 380px) {
+  html[lang="en"] .bnav {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+  html[lang="en"] .bnav a {
+    font-size: 0.625rem !important;
+    line-height: 1.15 !important;
+    padding: 5px 1px !important;
+    letter-spacing: -0.02em;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}
