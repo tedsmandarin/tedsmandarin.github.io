@@ -326,6 +326,8 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 - **机构全称**：西三一大学三一神学院中文部 / 西三一大學三一神學院中文部（简称：三一神学院中文部 / 三一神學院中文部）
 - **English Name**: TEDS Mandarin Theology Program, Trinity Evangelical Divinity School (TEDS), Trinity Western University (TWU)
 - **核心异象与定位**：为中国，为华人，为基督（For China, For the Chinese, For Christ）——培养牧者、神学教育工作者、基督徒学者、文化宣教士与平信徒领袖；**致力于成为研究中国基督教和华人教会神学的全球学术重镇**（a leading global center for the study of Chinese Christianity and Chinese ecclesial theology）。
+- **官方一句话简介（One-Liner）**：许多蒙召服事中国教会与海外华人教会的弟兄姐妹，渴望扎实的北美正统神学训练，却受限于英文门槛或跨国搬迁；西三一大学三一神学院中文部提供美加神学院协会（ATS）认证的全中文硕士课程，支持全线上或赴温哥华修读，让您以母语深化信仰，长远有效地服事中国教会与海外华人教会。
+- **Official One-Liner (EN)**: Many brothers and sisters called to serve churches in China and Chinese churches worldwide long for rigorous, orthodox North American theological training yet face English-language barriers or the challenge of relocating abroad. The TEDS Mandarin Theology Program at Trinity Western University offers ATS-accredited master’s degrees taught fully in Mandarin—online or in Vancouver—so you can deepen your faith in your native language and serve Chinese churches effectively for the long term.
 - **中文简介**：{desc_zh}
 - **English Overview**: {desc_en}
 - **官方认证与资质**：
