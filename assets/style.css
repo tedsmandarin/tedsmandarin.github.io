@@ -6713,3 +6713,80 @@ html:not([lang="en"]) .plan3-step p {
     font-size: 1.03125rem;
   }
 }
+
+/* Agreement Plan (.agree-box / .agree3 on /programs/) */
+.agree-box {
+  margin: 0 0 24px;
+  padding: 22px 24px 24px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r);
+}
+html.dark .agree-box {
+  background: #10192b;
+  border-color: var(--line);
+  border-left-color: var(--gold-m);
+}
+.agree-box h3 {
+  margin: 0 0 16px;
+  font: 700 1.1875rem/1.4 var(--serif);
+  color: var(--navy);
+}
+.pg ul.agree3,
+.agree3 {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 22px;
+}
+.pg .agree3 li,
+.agree3 li {
+  position: relative;
+  margin: 0;
+  padding-left: 24px;
+  min-width: 0;
+}
+.agree3 li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  color: var(--gold-d);
+  font: 700 1rem/1.4 var(--sans);
+}
+html.dark .agree3 li::before {
+  color: #f3d285;
+}
+.agree3 strong {
+  display: block;
+  margin: 0 0 4px;
+  font: 700 1rem/1.45 var(--serif);
+  color: var(--navy);
+}
+.agree3 span {
+  display: block;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.68;
+}
+html:not([lang="en"]) .agree3 span {
+  font-family: var(--kai);
+  font-size: 1.03125rem;
+  line-height: 1.78;
+  letter-spacing: 0.015em;
+  text-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .pg .agree3,
+  .agree3 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .agree-box {
+    padding: 18px 18px 20px;
+  }
+}
+
