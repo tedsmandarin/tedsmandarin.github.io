@@ -6470,7 +6470,7 @@ html.dark .guide-band {
   border-color: var(--line);
 }
 .guide-band .sec-head {
-  margin-bottom: 0;
+  margin-bottom: 28px;
 }
 .guide-band .guide-lead {
   max-width: 52em;
