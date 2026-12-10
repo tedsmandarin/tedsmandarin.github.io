@@ -6645,3 +6645,71 @@ html:not([lang="en"]) time {
   }
 }
 
+/* ==========================================================================
+   THREE-STEP APPLICATION PROCESS PLAN (.plan3 on /programs/)
+   ========================================================================== */
+.plan3 {
+  list-style: none;
+  margin: 20px 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.plan3-step {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r);
+  padding: 20px 20px 22px;
+  box-shadow: var(--sh-1);
+  min-width: 0;
+}
+.plan3-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #122444;
+  color: #f3d285;
+  font: 700 0.875rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+html.dark .plan3-num {
+  background: #1a2f57;
+  color: #f3d285;
+  border: 1px solid rgba(243, 210, 133, .42);
+}
+.plan3-step h3 {
+  margin: 12px 0 8px;
+  font: 700 1.125rem/1.4 var(--serif);
+  color: var(--navy);
+}
+.plan3-step p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+html:not([lang="en"]) .plan3-step p {
+  font-family: var(--kai);
+  font-size: 1.0625rem;
+  line-height: 1.82;
+  letter-spacing: 0.015em;
+  text-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .plan3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  html:not([lang="en"]) .plan3-step p {
+    font-size: 1.03125rem;
+  }
+}
