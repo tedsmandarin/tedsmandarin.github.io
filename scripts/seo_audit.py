@@ -466,6 +466,11 @@ for _llms in ('llms.txt', 'llms-full.txt'):
                 fail(f"[Typography Gate 15 LLMS Pangu Space] {_llms}:L{_li}: unexpected CJK/ASCII space near {_ctx!r}")
                 break
 
+# Guard against invalid CSS `text-wrap: normal` (valid W3C value is `wrap`; `normal` silently falls back to `pretty`/`balance`)
+for _css in ('assets/style.css', 'assets/style.hk.css'):
+    if os.path.exists(_css) and re.search(r'text-wrap\s*:\s*normal\b', open(_css, encoding='utf-8').read()):
+        fail(f"[Typography Gate 15 Invalid CSS] {_css}: invalid `text-wrap: normal` (use `text-wrap: wrap`)")
+
 if errors:
     print(f"SEO/GEO/AEO/PR AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:

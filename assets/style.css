@@ -3155,7 +3155,7 @@ main p, main li, main td, main dd, main blockquote, main figcaption {
   max-width: none;
   overflow-wrap: break-word;
   word-break: normal;
-  text-wrap: normal;
+  text-wrap: wrap;
 }
 main a[href^="http"],
 main a[href^="mailto"],
@@ -3190,16 +3190,21 @@ main a[href^="mailto"],
   max-width: 42rem;
 }
 
-/* 4. Chinese (ZH / HK): Strictly uniform character spacing (flush-left, no justification stretching) */
+/* 4. Chinese (ZH / HK): Strictly uniform full-width line filling (valid text-wrap: wrap, NEVER pretty/balance!) */
 html:not([lang="en"]) h1,
 html:not([lang="en"]) h2,
 html:not([lang="en"]) h3,
 html:not([lang="en"]) h4,
 html:not([lang="en"]) .faq h3 {
-  text-wrap: normal;
+  text-wrap: wrap;
   word-break: normal;
   line-break: strict;
 }
+html:not([lang="en"]) main p,
+html:not([lang="en"]) main li,
+html:not([lang="en"]) main dd,
+html:not([lang="en"]) main blockquote,
+html:not([lang="en"]) main figcaption,
 html:not([lang="en"]) .prose p,
 html:not([lang="en"]) .letter p,
 html:not([lang="en"]) .notice p,
@@ -3216,7 +3221,7 @@ html:not([lang="en"]) .foot-priv,
 html:not([lang="en"]) .foot-last {
   text-align: left;
   text-justify: auto;
-  text-wrap: normal;
+  text-wrap: wrap;
   line-break: strict;
   hanging-punctuation: allow-end;
 }
@@ -3227,7 +3232,7 @@ html:not([lang="en"]) .feature li,
 html:not([lang="en"]) .path span,
 html:not([lang="en"]) .soon li a {
   text-align: left;
-  text-wrap: normal;
+  text-wrap: wrap;
 }
 
 /* 5. English: Crisp flush-left with clean hyphenation and balanced display headings */
@@ -3476,7 +3481,7 @@ footer .foot-copy {
   border: 1px solid var(--line);
 }
 .course h4 {
-  text-wrap: normal !important;
+  text-wrap: wrap !important;
 }
 .course .times {
   margin-top: auto;
