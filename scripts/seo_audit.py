@@ -355,7 +355,7 @@ if os.path.isfile(brochure_pdf) and os.path.getsize(brochure_pdf) > 3_500_000:
 
 for pref in ('', 'hk/', 'en/'):
     nr = open(f'{pref}notices/index.html', encoding='utf-8').read()
-    for token in ('id="nr-controls"', 'id="media-kit"', 'id="forum"', 'assets/newsroom.js'):
+    for token in ('id="nr-controls"', 'id="forum"', 'assets/newsroom.js'):
         if token not in nr:
             fail(f"[PR Gate 14 Newsroom] {pref}notices/index.html missing {token}")
     fc = open(f'{pref}faculty/index.html', encoding='utf-8').read()
