@@ -6456,8 +6456,150 @@ html.dark .ph-head .ph-n {
   color: rgba(243, 210, 133, .78) !important;
 }
 
-
-
-
-
-
+/* ==========================================================================
+   HOMEPAGE GUIDE EMPATHY, COMPETENCY PROOF BAR & GRADUATE VOICES (#voices)
+   ========================================================================== */
+.guide-band {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 64px 0;
+}
+html.dark .guide-band {
+  background: #10192b;
+  border-color: var(--line);
+}
+.guide-band .sec-head {
+  margin-bottom: 0;
+}
+.guide-band .guide-lead {
+  max-width: 52em;
+  margin: 14px 0 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.82;
+}
+html:not([lang="en"]) .guide-band .guide-lead {
+  font-family: var(--kai);
+  font-size: 1.15625rem;
+  line-height: 1.85;
+  text-wrap: wrap;
+}
+.proof-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 32px;
+}
+.proof-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  box-shadow: var(--sh-1);
+  min-width: 0;
+}
+.proof-item strong {
+  display: block;
+  font: 700 1.125rem/1.35 var(--serif);
+  color: var(--navy);
+  margin: 0 0 6px;
+}
+.proof-item span {
+  display: block;
+  font: 400 0.9375rem/1.55 var(--sans);
+  color: var(--muted);
+}
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 0 28px;
+}
+.voice-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r);
+  padding: 24px 26px;
+  box-shadow: var(--sh-1);
+  min-width: 0;
+}
+.voice-card blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  flex: 1;
+}
+.voice-card blockquote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.78;
+}
+html:not([lang="en"]) .voice-card blockquote p {
+  font-family: var(--kai);
+  font-size: 1.09375rem;
+  line-height: 1.88;
+  letter-spacing: 0.015em;
+  text-wrap: wrap;
+}
+.voice-by {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-family: var(--sans);
+}
+.voice-by strong {
+  font: 700 1rem/1.4 var(--serif);
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+.voice-by span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.guide-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 960px) {
+  .proof-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .voice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .guide-band {
+    padding: 48px 0;
+  }
+  .voice-card {
+    padding: 20px 18px;
+  }
+  html:not([lang="en"]) .guide-band .guide-lead {
+    font-size: 1.0625rem;
+  }
+  html:not([lang="en"]) .voice-card blockquote p {
+    font-size: 1.03125rem;
+  }
+}
+@media (max-width: 520px) {
+  .proof-bar {
+    grid-template-columns: 1fr;
+  }
+}
