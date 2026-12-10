@@ -7019,3 +7019,7 @@ html:not([lang="en"]) .gv-card p {
     text-align: left;
   }
 }
+
+/* About blocks: clear blank-line spacing before each section heading (heading stays closer to its own text) */
+.mission-about h2 { margin-top: 2.25rem; }
+.mission-about h2:first-child { margin-top: 4px; }
