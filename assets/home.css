@@ -1,0 +1,79 @@
+/* The campus photograph fades into the reading area. */
+@media screen {
+  #home.hero.slim { background: var(--surface-navy); }
+  #home .campus {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 61%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 35% center;
+    mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.14) 25%, #000 68%);
+  }
+  #home.hero.slim .wrap {
+    position: relative;
+    display: block;
+    padding-block: clamp(3rem, 5vw, 5rem) 5.75rem;
+  }
+  #home .home-copy { width: 55%; }
+  #home .home-lead {
+    max-width: 32em;
+    font-size: 1.125rem;
+    line-height: 1.85;
+    color: var(--on-navy-1);
+    margin: 0 0 1.6rem;
+    text-wrap: pretty;
+  }
+  #home.hero.slim .cta .btn { min-height: 46px; white-space: normal; }
+  #home.hero.slim .btn-ghost { border-color: rgba(255,255,255,.6); }
+  #home.hero.slim .hero-links { gap: .25rem 1.4rem; }
+  #home.hero.slim .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--on-navy-1);
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: .4em;
+    text-decoration-color: var(--gold-m);
+  }
+  #home.hero.slim .hero-links a:hover { color: var(--gold-m); }
+  .paths .wrap { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }
+  .paths .path { gap: .25rem; }
+  .paths .path i { top: 1.4rem; transform: none; }
+  .paths .path:hover i { transform: translateX(3px); }
+  .feature { grid-template-columns: minmax(8rem, 20%) minmax(0, 1fr); }
+  .feature .issue-art { width: 100%; height: auto; border-radius: var(--r-tag); }
+  @media (max-width: 960px) {
+    #home .home-copy { width: 66%; }
+    #home .campus { width: 47%; }
+    .paths .path { padding: 1.1rem 2.2rem 1.1rem 1rem; }
+    .paths .path i { right: .8rem; top: 1rem; }
+  }
+  @media (max-width: 768px) {
+    #home .campus {
+      width: 100%;
+      height: clamp(9rem, 36vw, 14rem);
+      object-position: center 45%;
+      mask-image: linear-gradient(#000 15%, transparent 100%);
+    }
+    #home.hero.slim .wrap { padding-block: clamp(7rem, 29vw, 11rem) 1.5rem !important; }
+    #home .home-copy { width: 100%; }
+    #home .home-lead { max-width: none; font-size: 1.0625rem; line-height: 1.75; margin-bottom: 1.2rem; }
+    #home.hero.slim .hero-links { gap: 0 1rem; }
+    .paths { padding: 1.25rem 0 3.5rem; }
+    .paths .wrap { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .paths .path { border-top: 1px solid var(--line); border-left: 3px solid var(--gold); }
+    .feature { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .feature .issue-art { width: min(8rem, 55%); margin-inline: auto; }
+  }
+  @media (max-width: 480px) {
+    #home.hero.slim .cta .btn { flex: 1 1 8em; padding-inline: .55rem; }
+    html[lang="en"] #home.hero.slim .cta .btn { flex-basis: 100%; }
+    html:not([lang="en"]) #home.hero.slim h1 { font-size: min(8.7vw, 2.3rem) !important; }
+  }
+}
+@media print {
+  #home .campus, .feature .issue-art { display: none; }
+  #home .home-lead { color: inherit; }
+}
