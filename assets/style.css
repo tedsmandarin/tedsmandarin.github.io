@@ -6322,6 +6322,141 @@ table td {
   font-variant-numeric: tabular-nums;
 }
 
+/* ==========================================================================
+   FULL-SITE WCAG AA/AAA CONTRAST INTEGRITY (LIGHT + DARK MODES, ALL 21 PAGES)
+   Eliminates dark-on-dark and light-on-light foreground/background overlaps
+   ========================================================================== */
+
+/* 1. Light Mode: Dark-navy sections (.navy-band & .adm-main) */
+.navy-band .sec-head h1,
+.navy-band .sec-head h2,
+.navy-band > .wrap > h2 {
+  color: #ffffff !important;
+}
+.navy-band .sec-head p {
+  color: #dce4f2 !important;
+}
+.adm-main .session small,
+.adm-main .eyebrow {
+  color: #f3d285 !important;
+}
+.adm-main .ev-tools a,
+.navy-band .ev-tools a {
+  background: rgba(255, 255, 255, .14) !important;
+  border-color: rgba(243, 210, 133, .62) !important;
+  color: #ffffff !important;
+}
+.adm-main .ev-tools a:hover,
+.navy-band .ev-tools a:hover {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: #1b1405 !important;
+}
+
+/* 2. Dark Mode: Keep dark-navy gradient surfaces genuinely dark (never pale --navy inversion!) */
+html.dark .fc li,
+html.dark .adm-main,
+html.dark .poem {
+  background: linear-gradient(160deg, #0b162a, #162a4d) !important;
+  color: #f4efe6 !important;
+}
+html.dark .fc li > em,
+html.dark .adm-main .session small,
+html.dark .poem h3,
+html.dark .poem .by {
+  color: #f3d285 !important;
+}
+html.dark .fc li > i,
+html.dark .fc li > span,
+html.dark .adm-main h3,
+html.dark .adm-main .session div,
+html.dark .adm-main .session b,
+html.dark .adm-main .progs span,
+html.dark .adm-main .qrs figure,
+html.dark .poem .zh {
+  color: #f4efe6 !important;
+}
+html.dark .fc .fc-tag {
+  background: rgba(255, 255, 255, .12) !important;
+  color: #f4efe6 !important;
+  border-color: rgba(243, 210, 133, .38) !important;
+}
+html.dark .fc .fc-links a {
+  color: #f6e2b3 !important;
+}
+html.dark .course .code,
+html.dark .kind-a {
+  background: #172a4a !important;
+  color: #a7c9ff !important;
+}
+
+/* 3. Dark Mode: Override legacy hardcoded #fff / cream surfaces so light text never sits on white */
+html.dark .gc,
+html.dark .memo-note > ul.bullets > li,
+html.dark .inline-qr,
+html.dark .prevnext a,
+html.dark .pn-wrap .prevnext a,
+html.dark .st-ic,
+html.dark .matrix div,
+html.dark .steps4 > div,
+html.dark .callout {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html.dark .memo-note,
+html.dark .award-copy,
+html.dark .copy-row em {
+  background: #182640 !important;
+  color: #ecf1f8 !important;
+  border-color: rgba(243, 210, 133, .45) !important;
+}
+html.dark .gc h4,
+html.dark .gc p,
+html.dark .gc li,
+html.dark .gc b,
+html.dark .memo-note b,
+html.dark .inline-qr,
+html.dark .inline-qr span,
+html.dark .st-ic {
+  color: #ecf1f8 !important;
+}
+html.dark .gc a,
+html.dark .inline-qr .inline-link,
+html.dark .prevnext a,
+html.dark .pn-wrap .prevnext a {
+  color: #9fc4ff !important;
+}
+html.dark .prevnext a:hover,
+html.dark .pn-wrap .prevnext a:hover {
+  background: #1f3359 !important;
+  color: #ffffff !important;
+}
+html.dark .gc .award-copy li > b,
+html.dark .memo-note .award-copy li > b {
+  color: #f3d285 !important;
+}
+html.dark .ev-tools a {
+  background: #172847 !important;
+  color: #dbe7fa !important;
+  border-color: #4a6b9e !important;
+}
+html.dark .ev-tools a:hover {
+  background: #264272 !important;
+  color: #ffffff !important;
+}
+
+/* 4. Dark Mode: Override legacy hardcoded dark text (#2c3445) & low-alpha numerals */
+html.dark .timeline p,
+html.dark .pub details p,
+html.dark .mission details p {
+  color: var(--ink) !important;
+}
+html.dark .ph-head .ph-n {
+  color: rgba(243, 210, 133, .78) !important;
+}
+
+
 
 
 
