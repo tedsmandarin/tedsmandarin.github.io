@@ -83,8 +83,8 @@
         }
       }[lang];
       var RES = {
-        zh: { intl: '国际学生（含全线上海外修读）', ca: '加拿大永居／公民' },
-        hk: { intl: '國際學生（含全線上海外修讀）', ca: '加拿大永居／公民' },
+        zh: { intl: '国际学生（含线上海外修读）', ca: '加拿大永居／公民' },
+        hk: { intl: '國際學生（含線上海外修讀）', ca: '加拿大永居／公民' },
         en: { intl: 'International / Online Abroad', ca: 'Canadian PR / Citizen' }
       }[lang];
       var bannerText = '';
