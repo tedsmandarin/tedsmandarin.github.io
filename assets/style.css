@@ -5752,15 +5752,20 @@ html.dark .mk-card h3 { color: #f4efe6; }
   font: 500 0.875rem/1.4 var(--sans);
 }
 .fc-links a,
-.fc-links a:visited {
-  color: #f6e2b3;
+.fc-links a:link,
+.fc-links a:visited,
+.fc li .fc-links a:link,
+.fc li .fc-links a:visited {
+  color: #f6e2b3 !important;
   text-decoration: none;
   border-bottom: 1px solid rgba(246, 226, 179, .55);
   padding-bottom: 1px;
 }
 .fc-links a:hover,
-.fc-links a:focus-visible {
-  color: #fff;
+.fc-links a:focus-visible,
+.fc li .fc-links a:hover,
+.fc li .fc-links a:focus-visible {
+  color: #fff !important;
   border-bottom-color: #fff;
 }
 
