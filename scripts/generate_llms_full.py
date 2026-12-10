@@ -396,7 +396,7 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 - **普通话课程咨询**：mandarin.teds@twu.ca
 - **粤语课程与公开讲座咨询**：cantonese.teds@twu.ca
 - **在线留言表单**：https://tedsmandarin.ca/contact/
-- **下载专区（招生简章、课表与课程进度清单PDF）**：https://tedsmandarin.ca/downloads/
+- **下载专区（招生简章、课表、课程进度清单与《2026届毕业感言》PDF）**：https://tedsmandarin.ca/downloads/
 - **列治文校区（Richmond Campus）**：Room 321, 3rd Floor, City Centre Community Centre, 5900 Minoru Boulevard, Richmond, BC V6X 0L9, Canada
 - **兰里校区（Langley Campus）**：Room 162, Fosmark Centre, 22500 University Drive, Langley, BC V2Y 1Y1, Canada
 - **YouTube频道（三一论坛）**：https://www.youtube.com/@twuteds
