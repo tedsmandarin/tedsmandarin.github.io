@@ -466,10 +466,23 @@ for _llms in ('llms.txt', 'llms-full.txt'):
                 fail(f"[Typography Gate 15 LLMS Pangu Space] {_llms}:L{_li}: unexpected CJK/ASCII space near {_ctx!r}")
                 break
 
-# Guard against invalid CSS `text-wrap: normal` (valid W3C value is `wrap`; `normal` silently falls back to `pretty`/`balance`)
+# Guard against invalid CSS `text-wrap: normal` & non-CLREQ `hanging-punctuation: allow-end`
 for _css in ('assets/style.css', 'assets/style.hk.css'):
-    if os.path.exists(_css) and re.search(r'text-wrap\s*:\s*normal\b', open(_css, encoding='utf-8').read()):
-        fail(f"[Typography Gate 15 Invalid CSS] {_css}: invalid `text-wrap: normal` (use `text-wrap: wrap`)")
+    if os.path.exists(_css):
+        _csstxt = open(_css, encoding='utf-8').read()
+        if re.search(r'text-wrap\s*:\s*normal\b', _csstxt):
+            fail(f"[Typography Gate 15 Invalid CSS] {_css}: invalid `text-wrap: normal` (use `text-wrap: wrap`)")
+        if re.search(r'hanging-punctuation\s*:\s*allow-end\b', _csstxt):
+            fail(f"[Typography Gate 15 W3C CLREQ] {_css}: use `hanging-punctuation: none` per CLREQ §6.1.3")
+
+# W3C CLREQ Gate 15: ban Japanese Katakana middle dot (U+30FB) and ASCII 6-dot ellipsis (......)
+for _fp in list(pages) + sorted(glob.glob('assets/*.js')) + ['llms.txt', 'llms-full.txt']:
+    if os.path.exists(_fp):
+        _raw = open(_fp, encoding='utf-8').read()
+        if '\u30fb' in _raw:
+            fail(f"[Typography Gate 15 W3C CLREQ] {_fp}: contains Japanese Katakana middle dot U+30FB (・); use Chinese standard U+00B7 (·)")
+        if _fp.endswith('.html') and not _fp.startswith('en/') and '......' in _raw:
+            fail(f"[Typography Gate 15 W3C CLREQ] {_fp}: contains ASCII '......'; use standard Chinese two-em ellipsis '……'")
 
 if errors:
     print(f"SEO/GEO/AEO/PR AUDIT FAILED ({len(errors)} issue(s)):")
