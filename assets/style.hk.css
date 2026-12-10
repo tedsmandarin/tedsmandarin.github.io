@@ -6971,3 +6971,46 @@ html:not([lang="en"]) .gv-card p {
     font-size: 1.03125rem;
   }
 }
+
+/* ==========================================================================
+   SCHOLARSHIP & AWARD TABLES (/programs/scholarships/)
+   ========================================================================== */
+@media (min-width: 721px) {
+  .prog-choose:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pg .ftable.sch-table tbody th {
+  width: 48%;
+  white-space: normal;
+}
+.pg .ftable.sch-table thead th.sch-amt,
+.pg .ftable.sch-table td.sch-amt {
+  width: 17%;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.pg .ftable.sch-table td.sch-amt {
+  color: var(--navy);
+}
+.pg .ftable.sch-table .sch-en {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.pg .ftable.sch-table .est-copy {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .pg .ftable.sch-table tbody th,
+  .pg .ftable.sch-table td.sch-amt {
+    width: auto;
+    text-align: left;
+  }
+}
