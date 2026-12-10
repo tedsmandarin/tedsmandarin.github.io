@@ -19,34 +19,34 @@
       courseUnit: '门课',
       tracks: [
         {
-          id: 'mdiv', short: '道学硕士（MDiv）', sub: '全职牧养・宣教・教牧领袖',
+          id: 'mdiv', short: '道学硕士（MDiv）', sub: '全职牧养·宣教·教牧领袖',
           name: '道学硕士（MDiv）', href: 'degree/#mdiv',
           credits: 82, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS认证', '全普通话授课・无需雅思/托福', '全线上或温哥华面授'],
+          badges: ['ATS认证', '全普通话授课·无需雅思/托福', '全线上或温哥华面授'],
           pace: '全时间或部分时间·最高年限8年',
           req: '本科学历（GPA≥2.5）；无本科学历但具丰富事奉经验者亦可咨询特别申请。',
           cta: '查看道学硕士课程表 →'
         },
         {
-          id: 'macs', short: '文学硕士（MACS）', sub: '平信徒装备・职场事奉・神学基础',
+          id: 'macs', short: '文学硕士（MACS）', sub: '平信徒装备·职场事奉·神学基础',
           name: '基督教研究文学硕士（MACS）', href: 'degree/#macs',
           credits: 49, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS认证', '全普通话授课・无需雅思/托福', '全线上或温哥华面授', '3个专修方向'],
+          badges: ['ATS认证', '全普通话授课·无需雅思/托福', '全线上或温哥华面授', '3个专修方向'],
           pace: '全时间或部分时间·最高年限5年',
           req: '本科学历（GPA≥2.5）；无本科学历但具丰富事奉经验者亦可咨询特别申请。',
           cta: '查看文学硕士课程表 →'
         },
         {
-          id: 'thm', short: '神学硕士（ThM）', sub: '学术深造・博士预备・神学研究',
+          id: 'thm', short: '神学硕士（ThM）', sub: '学术深造·博士预备·神学研究',
           name: '神学硕士（ThM）', href: 'degree/#thm',
           credits: 24, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['加拿大首个全中文ThM', 'ATS认证', '全中文撰写论文・无需雅思/托福', '全线上或温哥华面授'],
+          badges: ['加拿大首个全中文ThM', 'ATS认证', '全中文撰写论文·无需雅思/托福', '全线上或温哥华面授'],
           pace: '全时间或部分时间·最高年限5年',
           req: '道学硕士（MDiv）或神学相关硕士学位（学分未达72学分需补修）及三封推荐信；无需雅思/托福。',
           cta: '查看神学硕士课程表 →'
         },
         {
-          id: 'cantonese', short: '粤语圣经证书', sub: '粤语授课・5门课系统读经',
+          id: 'cantonese', short: '粤语圣经证书', sub: '粤语授课·5门课系统读经',
           name: '粤语圣经证书课程', href: 'cantonese/',
           credits: 13, rateCa: 561, rateIntl: 571,
           badges: ['ATS认可学分', '可全数转入MACS／MDiv', '全线上或温哥华面授', '与香港播道神学院合办'],
@@ -55,7 +55,7 @@
           cta: '查看粤语证书详情 →'
         },
         {
-          id: 'credit', short: '单科修读（修学分）', sub: '按需选课・日后可转学位学分',
+          id: 'credit', short: '单科修读（修学分）', sub: '按需选课·日后可转学位学分',
           name: '非学位：单科修读（修学分）', href: 'non-degree/',
           credits: 3, rateCa: 561, rateIntl: 571, fixed: null, multi: true,
           badges: ['正式研究生学分', '日后录取可申请转学分', '全线上或温哥华面授', '滚动录取'],
@@ -64,7 +64,7 @@
           cta: '查看非学位修读细则 →'
         },
         {
-          id: 'audit', short: '随班旁听（不修学分）', sub: '无须交作业・灵命成长进修',
+          id: 'audit', short: '随班旁听（不修学分）', sub: '无须交作业·灵命成长进修',
           name: '非学位：随班旁听', href: 'non-degree/',
           credits: 3, rateCa: 322, rateIntl: 335, fixed: null, multi: true,
           badges: ['无须完成作业', '实时参与课堂讨论', '全线上或温哥华面授', '滚动录取'],
@@ -97,34 +97,34 @@
       courseUnit: '門課',
       tracks: [
         {
-          id: 'mdiv', short: '道學碩士（MDiv）', sub: '全職牧養・宣教・教牧領袖',
+          id: 'mdiv', short: '道學碩士（MDiv）', sub: '全職牧養·宣教·教牧領袖',
           name: '道學碩士（MDiv）', href: 'degree/#mdiv',
           credits: 82, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS認證', '全普通話授課・無需雅思/托福', '全線上或溫哥華面授'],
+          badges: ['ATS認證', '全普通話授課·無需雅思/托福', '全線上或溫哥華面授'],
           pace: '全時間或部分時間·最高年限8年',
           req: '本科學歷（GPA≥2.5）；無本科學歷但具豐富事奉經驗者亦可諮詢特別申請。',
           cta: '查看道學碩士課程表 →'
         },
         {
-          id: 'macs', short: '文學碩士（MACS）', sub: '平信徒裝備・職場事奉・神學基礎',
+          id: 'macs', short: '文學碩士（MACS）', sub: '平信徒裝備·職場事奉·神學基礎',
           name: '基督教研究文學碩士（MACS）', href: 'degree/#macs',
           credits: 49, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['ATS認證', '全普通話授課・無需雅思/托福', '全線上或溫哥華面授', '3個專修方向'],
+          badges: ['ATS認證', '全普通話授課·無需雅思/托福', '全線上或溫哥華面授', '3個專修方向'],
           pace: '全時間或部分時間·最高年限5年',
           req: '本科學歷（GPA≥2.5）；無本科學歷但具豐富事奉經驗者亦可諮詢特別申請。',
           cta: '查看文學碩士課程表 →'
         },
         {
-          id: 'thm', short: '神學碩士（ThM）', sub: '學術深造・博士預備・神學研究',
+          id: 'thm', short: '神學碩士（ThM）', sub: '學術深造·博士預備·神學研究',
           name: '神學碩士（ThM）', href: 'degree/#thm',
           credits: 24, rateCa: 561, rateIntl: 571, fixed: null,
-          badges: ['加拿大首個全中文ThM', 'ATS認證', '全中文撰寫論文・無需雅思/托福', '全線上或溫哥華面授'],
+          badges: ['加拿大首個全中文ThM', 'ATS認證', '全中文撰寫論文·無需雅思/托福', '全線上或溫哥華面授'],
           pace: '全時間或部分時間·最高年限5年',
           req: '道學碩士（MDiv）或神學相關碩士學位（學分未達72學分需補修）及三封推薦信；無需雅思/托福。',
           cta: '查看神學碩士課程表 →'
         },
         {
-          id: 'cantonese', short: '粵語聖經證書', sub: '粵語授課・5門課系統讀經',
+          id: 'cantonese', short: '粵語聖經證書', sub: '粵語授課·5門課系統讀經',
           name: '粵語聖經證書課程', href: 'cantonese/',
           credits: 13, rateCa: 561, rateIntl: 571,
           badges: ['ATS認可學分', '可全數轉入MACS／MDiv', '全線上或溫哥華面授', '與香港播道神學院合辦'],
@@ -133,7 +133,7 @@
           cta: '查看粵語證書詳情 →'
         },
         {
-          id: 'credit', short: '單科修讀（修學分）', sub: '按需選課・日後可轉學位學分',
+          id: 'credit', short: '單科修讀（修學分）', sub: '按需選課·日後可轉學位學分',
           name: '非學位：單科修讀（修學分）', href: 'non-degree/',
           credits: 3, rateCa: 561, rateIntl: 571, fixed: null, multi: true,
           badges: ['正式研究生學分', '日後錄取可申請轉學分', '全線上或溫哥華面授', '滾動錄取'],
@@ -142,7 +142,7 @@
           cta: '查看非學位修讀細則 →'
         },
         {
-          id: 'audit', short: '隨班旁聽（不修學分）', sub: '無須交作業・靈命成長進修',
+          id: 'audit', short: '隨班旁聽（不修學分）', sub: '無須交作業·靈命成長進修',
           name: '非學位：隨班旁聽', href: 'non-degree/',
           credits: 3, rateCa: 322, rateIntl: 335, fixed: null, multi: true,
           badges: ['無須完成作業', '實時參與課堂討論', '全線上或溫哥華面授', '滾動錄取'],
