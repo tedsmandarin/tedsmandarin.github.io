@@ -12,7 +12,7 @@
       step2: '2.选择学生身份',
       step3: '3.试算修读门数（每门通常3学分）',
       resOpts: [
-        { id: 'intl', label: '国际学生（含线上海外修读）' },
+        { id: 'intl', label: '国际学生（含线上修读）' },
         { id: 'ca', label: '加拿大永居／公民' }
       ],
       courseOpts: [1, 2, 3],
@@ -90,7 +90,7 @@
       step2: '2.選擇學生身份',
       step3: '3.試算修讀門數（每門通常3學分）',
       resOpts: [
-        { id: 'intl', label: '國際學生（含線上海外修讀）' },
+        { id: 'intl', label: '國際學生（含線上修讀）' },
         { id: 'ca', label: '加拿大永居／公民' }
       ],
       courseOpts: [1, 2, 3],
@@ -287,7 +287,7 @@
     var b = el('button', 'pf-pill');
     b.type = 'button';
     b.setAttribute('data-res', ro.id);
-    b.textContent = ro.label;
+    var ind = el('span', 'pf-pill-ind'); ind.setAttribute('aria-hidden', 'true'); b.appendChild(ind); b.appendChild(el('span', 'pf-pill-label', ro.label));
     b.addEventListener('click', function () { state.res = ro.id; render(); });
     resRow.appendChild(b);
     resBtns.push(b);
