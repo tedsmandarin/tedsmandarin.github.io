@@ -7023,3 +7023,6 @@ html:not([lang="en"]) .gv-card p {
 /* About blocks: clear blank-line spacing before each section heading (heading stays closer to its own text) */
 .mission-about h2 { margin-top: 2.25rem; }
 .mission-about h2:first-child { margin-top: 4px; }
+
+/* expired notices must really disappear (display:flex was overriding [hidden]) */
+.notice[hidden]{display:none!important}
