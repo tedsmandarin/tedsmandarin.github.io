@@ -7,14 +7,14 @@
 
 ## 1. Architecture & Data Classification · 架构与数据分级
 
-- **Hosting & Transport**: Static HTML/CSS/JS served over enforced HTTPS via GitHub Pages (`https://tedsmandarin.ca`), with zero server-side databases, zero user accounts, and zero third-party analytics or tracking scripts.
+- **Hosting & Transport**: Static HTML/CSS/JS served over enforced HTTPS via GitHub Pages (`https://tedsmandarin.ca`), with zero server-side databases, zero user accounts, and no advertising or individual tracking. The only third-party script is Cloudflare Web Analytics (`static.cloudflareinsights.com`), a cookie-free, anonymous page-view counter.
 - **Browser Storage (Non-Sensitive UI Preferences Only)**:
   - `localStorage`: stores only allow-list validated UI preferences (`teds-theme`: `dark`|`light`; `teds-fs`: `0`|`1`|`2`; `teds-lang`: `zh`|`hk`|`en`; `teds-toc-closed`: `1`; `a2hs-x`: `1`).
   - `sessionStorage`: stores only the active browser tab's temporary AI Assistant conversation (`teds-chat-v1`), cleared automatically when the tab closes.
 - **External API Boundary (`https://chat.tedsmandarin.ca`)**:
   - `POST /contact`: submits prospective-student inquiries from the Contact page (`name`, `email`, `message`, `lang`) with client-side validation and honeypot field.
   - `POST /chat`: sends user questions to the program's Cloudflare AI Assistant endpoint; users are explicitly instructed not to enter personal data.
-  - No other third-party network hosts are permitted by the site's Content Security Policy (`connect-src 'self' https://chat.tedsmandarin.ca`).
+  - Page-view counts are sent to `https://cloudflareinsights.com` (Cloudflare Web Analytics, no cookies). No other third-party network hosts are permitted by the site's Content Security Policy (`script-src 'self' https://static.cloudflareinsights.com`; `connect-src 'self' https://chat.tedsmandarin.ca https://cloudflareinsights.com`).
 
 ---
 
