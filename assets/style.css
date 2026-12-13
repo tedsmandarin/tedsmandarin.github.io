@@ -7073,3 +7073,6 @@ html:not([lang="en"]) .gv-card p {
 .ag-dl{margin:12px 0}
 .ag-dl span{margin-left:8px;font-size:.875rem;color:var(--muted)}
 @media(max-width:640px){.ag-pick,.ag-sum{grid-template-columns:1fr}}
+.ag-tbl th{color:var(--ink);font-weight:700}
+html:not([lang="en"]) .ag-guide li,html:not([lang="en"]) .ag-guide p,html:not([lang="en"]) .ag-guide td{word-break:break-all;overflow-wrap:anywhere;line-break:strict;text-wrap:wrap}
+.ag-guide ul ul{margin-top:6px}
