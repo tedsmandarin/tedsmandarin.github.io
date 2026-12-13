@@ -720,6 +720,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       if (dlg.hidden) openSearch(); else closeSearch();
+    } else if ((e.key === 'f' || e.key === 'F') && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && dlg.hidden) {
+      e.preventDefault();
+      openSearch();
     } else if (e.key === '/' && !editable && !e.ctrlKey && !e.metaKey && !e.altKey && dlg.hidden) {
       e.preventDefault();
       openSearch();
