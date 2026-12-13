@@ -82,7 +82,7 @@
       creditUnit: '学分',
       fixedNote: '（已扣除课程补助，每学分CA$518）',
       ctaDl: '下载招生简章与课表',
-      ctaAsk: '在线咨询顾问',
+      ctaAsk: '发邮件咨询',
       note: '试算依据西三一大学现行公布之参考学杂费率（含杂费）；实际费用可能随学年调整，且学位生可申请多项奖助学金以减轻学费负担，请以西三一大学官网最新公告为准。'
     },
     hk: {
@@ -160,7 +160,7 @@
       creditUnit: '學分',
       fixedNote: '（已扣除課程補助，每學分CA$518）',
       ctaDl: '下載招生簡章與課表',
-      ctaAsk: '線上諮詢顧問',
+      ctaAsk: '發郵件諮詢',
       note: '試算依據西三一大學現行公布之參考學雜費率（含雜費）；實際費用可能隨學年調整，且學位生可申請多項獎助學金以減輕學費負擔，請以西三一大學官網最新公告為準。'
     },
     en: {
@@ -238,7 +238,7 @@
       creditUnit: ' credits',
       fixedNote: ' (subsidized rate, CA$518/credit)',
       ctaDl: 'Download Brochure & Schedule',
-      ctaAsk: 'Ask an Advisor',
+      ctaAsk: 'Email Us',
       note: 'Estimates use TWU’s currently published reference tuition & fee rates (CAD). Final fees are set annually by Trinity Western University; scholarships and bursaries are available for degree students.'
     }
   }[lang];
