@@ -4,6 +4,7 @@
   if (!root) return;
   var guides = root.querySelectorAll('.ag-guide');
   var hint = document.getElementById('ag-hint');
+  var chsi = root.querySelector('.ag-chsi');
   var degs = root.querySelectorAll('input[name="ag-deg"]');
   var modes = root.querySelectorAll('input[name="ag-mode"]');
   function val(list) {
@@ -27,6 +28,7 @@
       if (on) found = g;
     }
     if (hint) hint.hidden = !!found;
+    if (chsi) chsi.hidden = (d === 'nd');
     if (found) {
       try { history.replaceState(null, '', '#' + (d === 'nd' ? 'nd' : d + '-' + m)); } catch (e) { /* ignore */ }
       if (scroll && found.scrollIntoView) found.scrollIntoView({ behavior: 'smooth', block: 'start' });

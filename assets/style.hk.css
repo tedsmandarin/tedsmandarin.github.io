@@ -7096,3 +7096,4 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .n-more{margin:0 0 14px;border-top:1px solid var(--line);padding-top:10px}
 .n-more summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}
 .n-more p{font-size:.9375rem;line-height:1.8;color:var(--muted)}
+.ag-chsi[hidden]{display:none}
