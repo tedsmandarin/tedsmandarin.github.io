@@ -7093,3 +7093,6 @@ html:not([lang="en"]) .ag-guide li,html:not([lang="en"]) .ag-guide p,html:not([l
 @media(min-width:1180px){.give-intro .gv-receipt{white-space:nowrap;font-size:.9375rem}}
 html:not([lang="en"]) main .ag-step,html:not([lang="en"]) main .ag-guide h4,html:not([lang="en"]) main .ag-chsi h3,html:not([lang="en"]) main .ag-chsi h4{font-family:var(--sans);letter-spacing:.01em}
 html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700}
+.n-more{margin:0 0 14px;border-top:1px solid var(--line);padding-top:10px}
+.n-more summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}
+.n-more p{font-size:.9375rem;line-height:1.8;color:var(--muted)}
