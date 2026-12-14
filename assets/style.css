@@ -7121,3 +7121,5 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .jump a.jump-x{background:var(--navy);border-color:var(--navy);color:#fff;margin-left:8px}
 .jump a.jump-x:hover,.jump a.jump-x:focus-visible{background:#10224a;border-color:var(--gold)}
 @media(max-width:640px){.jump a.jump-x{margin-left:0}}
+.voice-card.voice-wide{grid-column:1/-1}
+.voice-card.voice-wide blockquote p+p{margin-top:.8em}
