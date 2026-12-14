@@ -388,7 +388,7 @@
     var a3 = el('a', 'btn btn-line', DATA.ctaAsk); a3.setAttribute('href', UP + '../contact/' + q);
     var applyHash = { mdiv: '#mdiv-online', macs: '#macs-online', thm: '#thm-online', credit: '#nd', audit: '#nd' }[tr.id];
     if (applyHash) {
-      var a4 = el('a', 'btn btn-gold', DATA.ctaApply); a4.setAttribute('href', UP + '../apply/' + applyHash);
+      var a4 = el('a', 'btn btn-gold', DATA.ctaApply); a4.setAttribute('href', UP + 'apply/' + applyHash);
       acts.appendChild(a4);
     }
     acts.appendChild(a1); acts.appendChild(a2); acts.appendChild(a3);
