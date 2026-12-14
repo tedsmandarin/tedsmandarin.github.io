@@ -7084,3 +7084,12 @@ html:not([lang="en"]) .ag-guide li,html:not([lang="en"]) .ag-guide p,html:not([l
 
 .ftable td.nw{white-space:nowrap}
 @media(max-width:720px){.ftable td.nw{white-space:normal}}
+.prog-card{display:flex;flex-direction:column}
+.prog-card .more{margin-top:auto;padding-top:12px;align-self:flex-start}
+.mission-about p{text-align:justify;text-justify:inter-character;text-align-last:left}
+.h1-fit{white-space:nowrap;font-size:clamp(1.375rem,6.4vw,2.375rem)}
+.give-intro .gv-receipt{margin:0;padding:14px 20px;background:#fffaf0;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:10px;color:var(--navy);font-weight:700;font-size:1rem;line-height:1.6;box-shadow:var(--sh-1,0 1px 3px rgba(11,42,85,.08))}
+.give-intro .gv-receipt em{font-style:normal;color:var(--gold-d);font-weight:700}
+@media(min-width:900px){.give-intro .gv-receipt{white-space:nowrap}}
+html:not([lang="en"]) main .ag-step,html:not([lang="en"]) main .ag-guide h4,html:not([lang="en"]) main .ag-chsi h3,html:not([lang="en"]) main .ag-chsi h4{font-family:var(--sans);letter-spacing:.01em}
+html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700}
