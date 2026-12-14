@@ -7080,3 +7080,6 @@ html:not([lang="en"]) .ag-guide li,html:not([lang="en"]) .ag-guide p,html:not([l
 .ag-chsi{margin-top:48px;padding-top:8px;border-top:3px solid var(--gold);scroll-margin-top:90px}
 .ag-chsi>h2{font-size:1.5rem;margin:16px 0 12px}
 .ag-ol{padding-left:1.4em}.ag-ol li{margin:8px 0}
+
+.ftable td.nw{white-space:nowrap}
+@media(max-width:720px){.ftable td.nw{white-space:normal}}
