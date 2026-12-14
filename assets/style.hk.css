@@ -7099,3 +7099,16 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .ag-chsi[hidden]{display:none}
 .pf-stats-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){.pf-stats-2{grid-template-columns:1fr}}
+.pf-credits{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.pf-credits-k{color:var(--muted);font-size:.9375rem}
+.pf-credits-v{font-size:1.25rem;color:var(--navy)}
+.pf-cost{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 10px}
+.pf-cost th,.pf-cost td{padding:14px 18px;text-align:right;font-variant-numeric:tabular-nums}
+.pf-cost thead th{background:#f4efe4;color:var(--muted);font-size:.875rem;font-weight:600}
+.pf-cost th[scope=row]{text-align:left;font-weight:600;color:var(--navy);width:42%}
+.pf-cost tbody td{font-size:1.5rem;font-weight:700;color:var(--navy)}
+.pf-cost tbody tr+tr th,.pf-cost tbody tr+tr td{border-top:1px solid var(--line)}
+.pf-cost-hi th,.pf-cost-hi td{background:var(--navy);color:#f6e2b3!important}
+.pf-cost-hi th[scope=row]{color:#fff!important}
+.pf-cost-note{margin:0 0 18px;font-size:.875rem;color:var(--muted)}
+@media(max-width:640px){.pf-cost th,.pf-cost td{padding:10px 12px}.pf-cost tbody td{font-size:1.125rem}.pf-cost th[scope=row]{width:auto}}

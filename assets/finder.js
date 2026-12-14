@@ -79,6 +79,7 @@
       lblTotal: '预估总学杂费（加元）',
       lblTuitRate: '每学分学费（不含杂费）',
       lblTuitTotal: '预估总学费（不含杂费，加元）',
+      colRate: '每学分', colTotal: '预估总额（加元）', rowTuit: '学费（不含杂费）', rowAll: '学杂费（含杂费）',
       lblPerCourse: '每门3学分课程约',
       lblPace: '修读节奏与年限',
       lblReq: '申请资格摘要',
@@ -160,6 +161,7 @@
       lblTotal: '預估總學雜費（加元）',
       lblTuitRate: '每學分學費（不含雜費）',
       lblTuitTotal: '預估總學費（不含雜費，加元）',
+      colRate: '每學分', colTotal: '預估總額（加元）', rowTuit: '學費（不含雜費）', rowAll: '學雜費（含雜費）',
       lblPerCourse: '每門3學分課程約',
       lblPace: '修讀節奏與年限',
       lblReq: '申請資格摘要',
@@ -241,6 +243,7 @@
       lblTotal: 'Estimated Total (CAD)',
       lblTuitRate: 'Tuition per Credit (excl. fees)',
       lblTuitTotal: 'Est. Tuition Total (excl. fees, CAD)',
+      colRate: 'Per credit', colTotal: 'Estimated total (CAD)', rowTuit: 'Tuition only (excl. fees)', rowAll: 'Tuition + fees',
       lblPerCourse: 'Est. per 3-credit course',
       lblPace: 'Study Mode & Time Limit',
       lblReq: 'Admission Summary',
@@ -360,34 +363,34 @@
     top.appendChild(bWrap);
     result.appendChild(top);
 
-    var stats = el('div', 'pf-stats');
-    var s1 = el('div', 'pf-stat');
-    s1.appendChild(el('span', 'pf-stat-k', DATA.lblCredits));
-    s1.appendChild(el('b', 'pf-stat-v', String(credits) + DATA.creditUnit));
-    var s2 = el('div', 'pf-stat');
-    s2.appendChild(el('span', 'pf-stat-k', DATA.lblRate));
-    s2.appendChild(el('b', 'pf-stat-v', fmtCad(rate)));
-    var s3 = el('div', 'pf-stat pf-stat-hi');
-    s3.appendChild(el('span', 'pf-stat-k', DATA.lblTotal));
-    s3.appendChild(el('b', 'pf-stat-v', fmtCad(total)));
-    if (tr.fixed) {
-      s3.appendChild(el('small', 'pf-stat-sub', DATA.fixedNote));
-    } else if (!tr.multi) {
-      s3.appendChild(el('small', 'pf-stat-sub', DATA.lblPerCourse + (lang === 'en' ? ' ' : '') + fmtCad(rate * 3)));
-    }
-    stats.appendChild(s1); stats.appendChild(s2); stats.appendChild(s3);
-    result.appendChild(stats);
-
     var tuit = state.res === 'ca' ? tr.tuitCa : tr.tuitIntl;
-    var stats2 = el('div', 'pf-stats pf-stats-2');
-    var t1 = el('div', 'pf-stat');
-    t1.appendChild(el('span', 'pf-stat-k', DATA.lblTuitRate));
-    t1.appendChild(el('b', 'pf-stat-v', fmtCad(tuit)));
-    var t2 = el('div', 'pf-stat');
-    t2.appendChild(el('span', 'pf-stat-k', DATA.lblTuitTotal));
-    t2.appendChild(el('b', 'pf-stat-v', fmtCad(credits * tuit)));
-    stats2.appendChild(t1); stats2.appendChild(t2);
-    result.appendChild(stats2);
+    var chip = el('p', 'pf-credits');
+    chip.appendChild(el('span', 'pf-credits-k', DATA.lblCredits));
+    chip.appendChild(el('b', 'pf-credits-v', String(credits) + DATA.creditUnit));
+    result.appendChild(chip);
+
+    var tbl = el('table', 'pf-cost');
+    var thead = el('thead'); var hr = el('tr');
+    ['', DATA.colRate, DATA.colTotal].forEach(function (t) {
+      var th = el('th', '', t); th.setAttribute('scope', 'col'); hr.appendChild(th);
+    });
+    thead.appendChild(hr); tbl.appendChild(thead);
+    var tbody = el('tbody');
+    function row(label, per, tot, hi) {
+      var tr2 = el('tr', hi ? 'pf-cost-hi' : '');
+      var th = el('th', '', label); th.setAttribute('scope', 'row'); tr2.appendChild(th);
+      var c1 = el('td', '', fmtCad(per)); c1.setAttribute('data-label', DATA.colRate);
+      var c2 = el('td', '', fmtCad(tot)); c2.setAttribute('data-label', DATA.colTotal);
+      tr2.appendChild(c1); tr2.appendChild(c2); tbody.appendChild(tr2);
+    }
+    row(DATA.rowTuit, tuit, credits * tuit, false);
+    row(DATA.rowAll, rate, total, true);
+    tbl.appendChild(tbody); result.appendChild(tbl);
+    if (tr.fixed) {
+      result.appendChild(el('p', 'pf-cost-note', DATA.fixedNote));
+    } else if (!tr.multi) {
+      result.appendChild(el('p', 'pf-cost-note', DATA.lblPerCourse + (lang === 'en' ? ' ' : '') + fmtCad(rate * 3)));
+    }
 
     var meta = el('dl', 'pf-meta');
     meta.appendChild(el('dt', '', DATA.lblPace));
