@@ -858,7 +858,8 @@ html[lang="en"] .hero.slim .slogan{letter-spacing:0;font-size:clamp(1.5rem,2.7vw
 @media print{.poem{break-inside:avoid}}
 @media print{.card.letter{break-inside:auto}.a-more{display:none}}
 .notice .n-img{display:block;width:100%;max-width:340px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-top:16px;border:1px solid var(--line)}
-@media (min-width:640px){.notice.has-img{display:grid;grid-template-columns:1fr 260px;column-gap:32px}.notice.has-img>*{grid-column:1}.notice.has-img .n-img{grid-column:2;grid-row:1/span 4;margin:0;align-self:start;max-width:none}}
+@media (min-width:640px){.notice.has-img{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,32%,220px);column-gap:24px}
+.notice.has-img p{overflow-wrap:anywhere}.notice.has-img>*{grid-column:1}.notice.has-img .n-img{grid-column:2;grid-row:1/span 4;margin:0;align-self:start;max-width:100%;min-width:0}}
 /* the "tap to enlarge" badge sat on top of the QR captions: QR codes zoom on tap without a badge */
 .qrs .zoomable::after,.qr-side.zoomable::after,.signup.zoomable::after,.qrrow .zoomable::after,.adm .zoomable::after{display:none}
 .qrs .zoom-img,.qr-side .zoom-img,.signup .zoom-img,.qrrow .zoom-img,.adm .zoom-img{cursor:zoom-in}
