@@ -7125,3 +7125,4 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .voice-card.voice-wide blockquote p+p{margin-top:.8em}
 .pg h2.fa-h{font-size:1.5rem;margin:40px 0 14px;padding-left:12px;border-left:4px solid var(--gold)}
 .pg h2.fa-h:first-child{margin-top:0}
+@media(min-width:1000px){.fa-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}.fa-cols .fa li{grid-template-columns:1fr;gap:2px}.fa-cols .pg h2.fa-h,.fa-cols h2.fa-h{margin-top:0}}
