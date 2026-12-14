@@ -2,6 +2,7 @@
 'use strict';
 (function () {
   var mount = document.getElementById('pf-app');
+  var UP = (mount && mount.getAttribute('data-up')) || '';
   if (!mount) return;
   var rawLang = (document.documentElement.lang || 'zh').toLowerCase();
   var lang = rawLang.indexOf('en') === 0 ? 'en' : rawLang.indexOf('zh-hant') === 0 ? 'hk' : 'zh';
@@ -83,6 +84,7 @@
       fixedNote: '（已扣除课程补助，每学分CA$518）',
       ctaDl: '下载招生简章与课表',
       ctaAsk: '发邮件咨询',
+      ctaApply: '查看申请流程',
       note: '试算依据西三一大学现行公布之参考学杂费率（含杂费）；实际费用可能随学年调整，且学位生可申请多项奖助学金以减轻学费负担，请以西三一大学官网最新公告为准。'
     },
     hk: {
@@ -161,6 +163,7 @@
       fixedNote: '（已扣除課程補助，每學分CA$518）',
       ctaDl: '下載招生簡章與課表',
       ctaAsk: '發郵件諮詢',
+      ctaApply: '查看申請流程',
       note: '試算依據西三一大學現行公布之參考學雜費率（含雜費）；實際費用可能隨學年調整，且學位生可申請多項獎助學金以減輕學費負擔，請以西三一大學官網最新公告為準。'
     },
     en: {
@@ -239,6 +242,7 @@
       fixedNote: ' (subsidized rate, CA$518/credit)',
       ctaDl: 'Download Brochure & Schedule',
       ctaAsk: 'Email Us',
+      ctaApply: 'How to Apply',
       note: 'Estimates use TWU’s currently published reference tuition & fee rates (CAD). Final fees are set annually by Trinity Western University; scholarships and bursaries are available for degree students.'
     }
   }[lang];
@@ -376,12 +380,17 @@
     result.appendChild(meta);
 
     var acts = el('div', 'pf-actions');
-    var a1 = el('a', 'btn btn-navy', tr.cta); a1.setAttribute('href', tr.href);
-    var a2 = el('a', 'btn btn-line', DATA.ctaDl); a2.setAttribute('href', '../downloads/');
+    var a1 = el('a', 'btn btn-navy', tr.cta); a1.setAttribute('href', UP + tr.href);
+    var a2 = el('a', 'btn btn-line', DATA.ctaDl); a2.setAttribute('href', UP + '../downloads/');
     var q = '?track=' + encodeURIComponent(tr.id);
     if (!tr.fixed) q += '&res=' + encodeURIComponent(state.res);
     if (tr.multi) q += '&courses=' + encodeURIComponent(String(state.courses));
-    var a3 = el('a', 'btn btn-line', DATA.ctaAsk); a3.setAttribute('href', '../contact/' + q);
+    var a3 = el('a', 'btn btn-line', DATA.ctaAsk); a3.setAttribute('href', UP + '../contact/' + q);
+    var applyHash = { mdiv: '#mdiv-online', macs: '#macs-online', thm: '#thm-online', credit: '#nd', audit: '#nd' }[tr.id];
+    if (applyHash) {
+      var a4 = el('a', 'btn btn-gold', DATA.ctaApply); a4.setAttribute('href', UP + '../apply/' + applyHash);
+      acts.appendChild(a4);
+    }
     acts.appendChild(a1); acts.appendChild(a2); acts.appendChild(a3);
     result.appendChild(acts);
     result.appendChild(el('p', 'pf-note', DATA.note));

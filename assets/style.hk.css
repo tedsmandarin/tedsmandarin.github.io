@@ -3554,6 +3554,7 @@ html[lang="en"] .hero:not(.slim) h1 small {
 }
 .hero:not(.slim) .ib-theme {
   font-size: clamp(1.65rem, 2.8vw, 2.25rem); /* 36px max, clearly below 54px H1 */
+  text-align: center;
 }
 
 /* 4. Clear H1 -> H2 -> H3 -> H4 hierarchy on all inner & landing pages */
