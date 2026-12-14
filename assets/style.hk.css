@@ -7132,3 +7132,6 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .act-pair .act-hint span{color:var(--gold-d);font-weight:700}
 .notice .n-poster-link{display:block;max-width:340px;margin-top:16px}
 .notice .n-poster{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.notice:has(.pin):not(.past) .n-more{border-top-color:rgba(255,255,255,.28)}
+.notice:has(.pin):not(.past) .n-more summary{color:#fff}
+.notice:has(.pin):not(.past) .n-more p{color:rgba(255,255,255,.9)}
