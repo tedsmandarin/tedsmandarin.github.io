@@ -4,7 +4,7 @@
   if (!root) return;
   var guides = root.querySelectorAll('.ag-guide');
   var hint = document.getElementById('ag-hint');
-  var chsi = root.querySelector('.ag-chsi');
+  var chsi = document.querySelector('.ag-chsi');
   var degs = root.querySelectorAll('input[name="ag-deg"]');
   var modes = root.querySelectorAll('input[name="ag-mode"]');
   function val(list) {
