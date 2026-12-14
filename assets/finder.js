@@ -67,7 +67,7 @@
         {
           id: 'audit', short: '随班旁听（不修学分）', sub: '无须交作业·灵命成长进修',
           name: '非学位：随班旁听', href: 'non-degree/',
-          credits: 3, rateCa: 322, rateIntl: 335, tuitCa: 279, tuitIntl: 292, fixed: null, multi: true,
+          credits: 3, rateCa: 322, rateIntl: 345, tuitCa: 279, tuitIntl: 292, fixed: null, multi: true,
           badges: ['无须完成作业', '实时参与课堂讨论', '线上或温哥华面授', '滚动录取'],
           pace: '按学期灵活旁听（每门通常3学分）',
           req: '本科学历、成绩单与牧者推荐信；无须提交英文成绩。',
@@ -148,7 +148,7 @@
         {
           id: 'audit', short: '隨班旁聽（不修學分）', sub: '無須交作業·靈命成長進修',
           name: '非學位：隨班旁聽', href: 'non-degree/',
-          credits: 3, rateCa: 322, rateIntl: 335, tuitCa: 279, tuitIntl: 292, fixed: null, multi: true,
+          credits: 3, rateCa: 322, rateIntl: 345, tuitCa: 279, tuitIntl: 292, fixed: null, multi: true,
           badges: ['無須完成作業', '實時參與課堂討論', '線上或溫哥華面授', '滾動錄取'],
           pace: '按學期靈活旁聽（每門通常3學分）',
           req: '本科學歷、成績單與牧者推薦信；無須提交英文成績。',
@@ -229,7 +229,7 @@
         {
           id: 'audit', short: 'Course Auditing', sub: 'Attend live classes, no exams',
           name: 'Non-Degree: Auditing (No Credit)', href: 'non-degree/',
-          credits: 3, rateCa: 322, rateIntl: 335, tuitCa: 279, tuitIntl: 292, fixed: null, multi: true,
+          credits: 3, rateCa: 322, rateIntl: 345, tuitCa: 279, tuitIntl: 292, fixed: null, multi: true,
           badges: ['No Assignments or Exams', 'Spiritual & Biblical Growth', 'Fully Online or Vancouver', 'Rolling Admissions'],
           pace: 'Flexible term-by-term auditing (typically 3 credits/course)',
           req: 'Bachelor’s degree, transcript, and pastoral reference; no English test required.',
