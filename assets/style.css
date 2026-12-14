@@ -7123,3 +7123,5 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 @media(max-width:640px){.jump a.jump-x{margin-left:0}}
 .voice-card.voice-wide{grid-column:1/-1}
 .voice-card.voice-wide blockquote p+p{margin-top:.8em}
+.pg h2.fa-h{font-size:1.5rem;margin:40px 0 14px;padding-left:12px;border-left:4px solid var(--gold)}
+.pg h2.fa-h:first-child{margin-top:0}
