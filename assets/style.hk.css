@@ -7172,3 +7172,4 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .pg.sf .book-sub{font-size:0.9375rem;line-height:1.5;color:var(--muted);margin-bottom:12px!important}
 .pg.sf .book-desc{font-size:1.0625rem}
 @media (max-width:640px){.pg.sf .book-row{flex-direction:column;text-align:center;padding:20px 16px}.pg.sf .book-cover{flex-basis:auto;width:150px}}
+.pg.sf .book-info p:last-child{margin-bottom:0!important}
