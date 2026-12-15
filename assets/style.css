@@ -7141,6 +7141,6 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 @media(max-width:640px){.prog-more{grid-template-columns:1fr}}
 .fc em{white-space:normal;overflow-wrap:anywhere}
 .fc li:has(.fc-ph) em:not(.nil){padding-right:84px}
-.fc{grid-template-columns:minmax(0,1fr);max-width:820px}
+.fc{grid-template-columns:minmax(0,1fr);max-width:none}
 .fc li{min-height:0}
 .fc b{margin-top:8px}
