@@ -7139,3 +7139,5 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .prog-more .prog-card h2{font-size:1.25rem;margin-bottom:8px}
 @media(max-width:1000px){.prog-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.prog-more{grid-template-columns:1fr}}
+.fc em{white-space:normal;overflow-wrap:anywhere}
+.fc li:has(.fc-ph) em:not(.nil){padding-right:84px}
