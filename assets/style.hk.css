@@ -7175,5 +7175,5 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .pg.sf .sf-by{margin:-6px 0 14px;color:var(--muted,#6b6b6b);font-size:.9rem}
 .pg.sf .sf-quote{margin:16px 0;padding:6px 0 6px 18px;border-left:3px solid #e3d3a4}
 .pg.sf .sf-quote p{margin:0 0 .9em}
-.pg.sf .sf-quote .sf-who{margin:10px 0 0;font-weight:700;color:var(--ink,#1c2b4a)}
+.pg.sf .sf-quote .sf-who{margin:-6px 0 14px;font-weight:700;color:var(--muted,#6b6b6b);font-size:.95rem}
 .pg.sf .sf-quote .sf-title{margin:0 0 12px;font-size:1.15rem}
