@@ -7162,3 +7162,13 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .pg.sf .book-row{margin:16px 0 4px;padding:16px;background:var(--paper);border-radius:12px}
 .pg.sf .rpt-card{margin:16px 0;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
 @media (max-width:640px){.pg.sf .pg-sec{padding:22px 18px 20px;border-left-width:4px}}
+.pg.sf .book-row{display:flex;gap:28px;align-items:center;margin:16px 0 8px;padding:22px 26px;background:linear-gradient(150deg,var(--gold-wash),var(--paper) 70%);border:1px solid var(--gold-l);border-radius:14px}
+.pg.sf .book-cover{flex:0 0 150px;margin:0}
+.pg.sf .book-cover img{border-radius:5px;box-shadow:0 10px 24px -10px rgba(19,38,74,.5),0 2px 4px rgba(19,38,74,.18)}
+.pg.sf .book-info{flex:1 1 auto;min-width:0}
+.pg.sf .book-info p{margin:0}
+.pg.sf .book-kicker{font:700 0.8125rem/1 var(--sans);letter-spacing:.12em;color:var(--gold-d);margin-bottom:10px!important}
+.pg.sf .book-title{font:700 1.5rem/1.4 var(--serif);color:var(--navy);margin-bottom:6px!important}
+.pg.sf .book-sub{font-size:0.9375rem;line-height:1.5;color:var(--muted);margin-bottom:12px!important}
+.pg.sf .book-desc{font-size:1.0625rem}
+@media (max-width:640px){.pg.sf .book-row{flex-direction:column;text-align:center;padding:20px 16px}.pg.sf .book-cover{flex-basis:auto;width:150px}}
