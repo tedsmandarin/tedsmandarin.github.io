@@ -7177,3 +7177,4 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .pg.sf .sf-quote p{margin:0 0 .9em}
 .pg.sf .sf-quote .sf-who{margin:-6px 0 14px;font-weight:700;color:var(--muted,#6b6b6b);font-size:.95rem}
 .pg.sf .sf-quote .sf-title{margin:0 0 12px;font-size:1.15rem}
+.pg a.card.prog-card,.pg a.card.prog-card:hover{text-decoration:none}
