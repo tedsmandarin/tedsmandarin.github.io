@@ -7144,3 +7144,9 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .fc{grid-template-columns:minmax(0,1fr);max-width:none}
 .fc li{min-height:0}
 .fc b{margin-top:8px}
+.book-row{display:flex;gap:28px;align-items:flex-start;margin:8px 0 20px}
+.book-row>p{flex:1 1 auto;margin:0}
+.book-cover{flex:0 0 190px;margin:0}
+.book-cover img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:var(--sh-2)}
+.book-cover figcaption{margin-top:8px;font-size:0.8125rem;line-height:1.5;color:var(--muted,#5b6577)}
+@media (max-width:640px){.book-row{flex-direction:column}.book-cover{flex-basis:auto;width:180px}}
