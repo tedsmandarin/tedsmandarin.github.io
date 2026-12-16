@@ -297,7 +297,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         var lk=h.closest('a[href]');items.push({id:h.id,text:h.textContent.trim(),el:h,href:lk?lk.getAttribute('href'):''});
       });
     }
-    var isHome=/^\/(hk\/|en\/)?$/.test(location.pathname);var isShortHub=/\/(about-us|programs|contact|give|archive|notices)\/?$/.test(location.pathname);var isFaq=document.querySelectorAll("h2.faq-cat").length>=3;if(!bar&&!isFaq&&(isHome||isShortHub||items.length<5))return;
+    var isHome=/^\/(hk\/|en\/)?$/.test(location.pathname);var isShortHub=/\/(about-us|programs|contact|give|archive|notices|spiritual-formation|vision)\/?$/.test(location.pathname);var isFaq=document.querySelectorAll("h2.faq-cat").length>=3;if(!bar&&!isFaq&&(isHome||isShortHub||items.length<5))return;
     var btn=document.createElement('button');btn.type='button';btn.className='pg-toc-tab';btn.textContent=label;btn.setAttribute('aria-expanded','false');
     var nav=document.createElement('nav');nav.className='pg-toc';nav.setAttribute('aria-label',label);
     var hd=document.createElement('div');hd.className='pg-toc-hd';var hb=document.createElement('b');hb.textContent=label;var xb=document.createElement('button');xb.type='button';xb.className='pg-toc-close';xb.setAttribute('aria-label','Hide outline');xb.setAttribute('title','Hide outline');xb.textContent='‹';hd.appendChild(hb);hd.appendChild(xb);var ul=document.createElement('ul');items.forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');var href=(x.href&&!/^\s*(javascript|data|vbscript):/i.test(x.href))?x.href:('#'+x.id);a.setAttribute('href',href);a.textContent=x.text;li.appendChild(a);ul.appendChild(li)});nav.appendChild(hd);nav.appendChild(ul);

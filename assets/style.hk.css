@@ -7178,3 +7178,61 @@ html:not([lang="en"]) main .ag-step span{font-family:var(--sans);font-weight:700
 .pg.sf .sf-quote .sf-who{margin:-6px 0 14px;font-weight:700;color:var(--muted,#6b6b6b);font-size:.95rem}
 .pg.sf .sf-quote .sf-title{margin:0 0 12px;font-size:1.15rem}
 .pg a.card.prog-card,.pg a.card.prog-card:hover{text-decoration:none}
+
+/* ---------- 2026-12 layout review ---------- */
+/* header: 11 menu items + search + language + give no longer overflow at 1160-1499px */
+@media (min-width:1160px) and (max-width:1499px){
+  .nav .wrap{gap:8px!important}
+  .nav ul{gap:0!important}
+  .nav ul a{font-size:.9375rem!important;padding:8px 5px!important}
+  .nav .btn{padding:8px 12px!important;font-size:.9375rem!important}
+}
+@media (min-width:1160px) and (max-width:1279px){
+  .nav ul a{font-size:.875rem!important;padding:8px 4px!important}
+  .nav .btn{padding:8px 10px!important}
+  .nav .logo img{height:38px!important}
+}
+/* home notices: pinned notice = text beside a smaller poster; other cards don't stretch */
+.n-poster-link{display:block}
+.notice-grid{align-items:start}
+.notice:not(:has(.pin)) .n-poster{max-height:240px;width:100%;object-fit:cover;object-position:top}
+@media (min-width:900px){
+  .notice:has(.pin):not(.past){display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:40px;align-items:start}
+  .notice:has(.pin):not(.past)>*{grid-column:1}
+  .notice:has(.pin):not(.past)>.n-poster-link{grid-column:2;grid-row:1/span 6}
+  .notice:has(.pin):not(.past) .n-poster{max-height:none;width:100%;height:auto;margin:0}
+  .notice:has(.pin):not(.past)>.notice-link{justify-self:start}
+}
+/* graduate testimonials: first lines, then "read more" */
+.voice-grid{align-items:start}
+.voice-card .v-more{margin-top:4px}
+.voice-card .v-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--navy)}
+.voice-card .v-more>summary::-webkit-details-marker{display:none}
+.voice-card .v-more>summary::after{content:"\2193";margin-left:.4em}
+.voice-card .v-more[open]>summary::after{content:"\2191"}
+/* overview cards: smaller titles, no underline on card text */
+.pg.sf .prog-card h2{font-size:1.25rem;line-height:1.35}
+.pg a.card.prog-card *{text-decoration:none}
+/* faculty: past adjuncts folded */
+details.fp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+details.fp>summary::-webkit-details-marker{display:none}
+details.fp>summary h3{margin:0}
+details.fp>summary::after{content:"+";font:700 1.5rem/1 var(--sans);color:var(--navy);padding:0 8px}
+details.fp[open]>summary::after{content:"\2212"}
+/* footer: site-navigation list in two columns */
+@media (min-width:1001px){
+  .foot-grid{grid-template-columns:1fr 1.2fr 1fr 1.7fr}
+  .foot-grid>div:last-child ul{columns:2;column-gap:24px}
+  .foot-grid>div:last-child li{break-inside:avoid}
+}
+@media (min-width:1160px) and (max-width:1499px){
+  .nav-search-btn .ns-lbl,.nav-search-btn kbd{display:none!important}
+  .nav-search-btn{min-width:40px;padding:0 9px!important}
+  html[lang=en] .nav .wrap{width:min(1440px,100% - 24px)!important}
+}
+/* overview pages (spiritual formation, kingdom vision): calmer cards */
+.prog-choose.sf-ov .prog-card h2{font-size:1.25rem!important;line-height:1.4}
+.prog-choose.sf-ov a.prog-card,.prog-choose.sf-ov a.prog-card *{text-decoration:none!important}
+.prog-choose.sf-ov .prog-card .more{text-decoration:underline!important;text-underline-offset:4px}
+/* home: poster in ordinary notice cards keeps its shape, smaller */
+.notice:not(:has(.pin)) .n-poster{max-height:none!important;width:min(100%,220px)!important;height:auto;object-fit:contain}
