@@ -7280,3 +7280,19 @@ details.fp[open]>summary::after{content:"\2212"}
 @media (min-width:1500px){.nav .wrap,main .wrap,footer .wrap,.issue-bar .wrap,html[lang=en] .nav .wrap{width:min(calc(1530px / var(--z)),calc(100% - 40px / var(--z)))!important}}
 @media (min-width:1200px){.notice-grid.wide{max-width:none}}
 .nw{white-space:nowrap}
+
+/* academic events page */
+.pg:has(.ev-list){max-width:none}
+.wrap:has(.pg:has(.ev-list)) .sec-head{max-width:none}
+.ev-sec{margin:0 0 56px}
+.ev-sec>h2{margin:0 0 8px}
+.ev-i{margin:0 0 20px;color:var(--ink);opacity:.8}
+.ev-i a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.ev-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+.ev-list li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 32px;padding:22px 0;border-bottom:1px solid rgba(19,38,74,.16)}
+.ev-d{font:700 1.0625rem/1.5 var(--sans);color:var(--gold-d)}
+.ev-n{display:block;margin-top:2px;font:500 .875rem/1.4 var(--sans);color:var(--ink);opacity:.65}
+.ev-t{margin:0;font:700 1.25rem/1.5 var(--serif);color:var(--navy)}
+.ev-m{margin:6px 0 0;font-size:1rem;line-height:1.7;color:var(--ink)}
+.ev-m a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.ev-list li{grid-template-columns:1fr;gap:4px}.ev-n{display:inline;margin:0 0 0 10px}}
