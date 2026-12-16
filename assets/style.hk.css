@@ -7270,3 +7270,9 @@ details.fp[open]>summary::after{content:"\2212"}
 .wrap:has(.pg:has(.fc)) .sec-head,.wrap:has(.pg:has(.prog-choose)) .sec-head{max-width:none}
 .prog-choose a.prog-card,.prog-choose a.prog-card *{text-decoration:none!important}
 .prog-choose a.prog-card .more{text-decoration:underline!important;text-underline-offset:4px}
+/* header: let menu spacing grow a little with the window (the tight values above are only the floor) */
+@media (min-width:1280px){html:not([lang=en]) .nav ul a{padding-inline:clamp(5px,calc((100vw - 1280px) * .02 + 5px),9px)!important}}
+/* en header has longer labels: keep the tight tier a bit longer and tighter at the narrowest widths */
+@media (min-width:1500px) and (max-width:1599px){html[lang=en] .nav .wrap{gap:8px!important}html[lang=en] .nav ul{gap:0!important}html[lang=en] .nav ul a{font-size:.9375rem!important;padding-inline:5px!important}html[lang=en] .nav .btn{padding:8px 12px!important}}
+@media (min-width:1160px) and (max-width:1279px){html[lang=en] .nav ul a{padding-inline:2px!important;font-size:.8125rem!important}html[lang=en] .nav .btn{padding:8px 8px!important}}
+@media (min-width:1280px) and (max-width:1365px){html[lang=en] .nav ul a{padding-inline:3px!important;font-size:.875rem!important}}
