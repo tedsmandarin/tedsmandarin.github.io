@@ -7276,3 +7276,6 @@ details.fp[open]>summary::after{content:"\2212"}
 @media (min-width:1500px) and (max-width:1599px){html[lang=en] .nav .wrap{gap:8px!important}html[lang=en] .nav ul{gap:0!important}html[lang=en] .nav ul a{font-size:.9375rem!important;padding-inline:5px!important}html[lang=en] .nav .btn{padding:8px 12px!important}}
 @media (min-width:1160px) and (max-width:1279px){html[lang=en] .nav ul a{padding-inline:2px!important;font-size:.8125rem!important}html[lang=en] .nav .btn{padding:8px 8px!important}}
 @media (min-width:1280px) and (max-width:1365px){html[lang=en] .nav ul a{padding-inline:3px!important;font-size:.875rem!important}}
+/* wide screens: page content shares the header's width so the logo and the hero/section left edges line up */
+@media (min-width:1500px){.nav .wrap,main .wrap,footer .wrap,.issue-bar .wrap,html[lang=en] .nav .wrap{width:min(calc(1530px / var(--z)),calc(100% - 40px / var(--z)))!important}}
+@media (min-width:1200px){.notice-grid.wide{max-width:none}}
