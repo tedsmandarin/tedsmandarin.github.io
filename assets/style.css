@@ -7236,3 +7236,10 @@ details.fp[open]>summary::after{content:"\2212"}
 .prog-choose.sf-ov .prog-card .more{text-decoration:underline!important;text-underline-offset:4px}
 /* home: poster in ordinary notice cards keeps its shape, smaller */
 .notice:not(:has(.pin)) .n-poster{max-height:none!important;width:min(100%,220px)!important;height:auto;object-fit:contain}
+/* testimonial toggle: label flips to "close" and, where supported, sits below the full text */
+.voice-card .v-more .v-b{display:none}
+.voice-card .v-more[open] .v-a{display:none}
+.voice-card .v-more[open] .v-b{display:inline}
+@supports selector(::details-content){
+  .voice-card .v-more[open]{display:flex;flex-direction:column-reverse}
+}
