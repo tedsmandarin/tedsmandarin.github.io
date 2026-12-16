@@ -7029,7 +7029,7 @@ html:not([lang="en"]) .gv-card p {
 /* expired notices must really disappear (display:flex was overriding [hidden]) */
 .notice[hidden]{display:none!important}
 
-.ap{font-family:Georgia,"Times New Roman",Times,serif;font-style:normal}
+.ap{font-family:"LatinPunct",var(--sans);font-style:normal}
 
 .fa-who>span a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
 
