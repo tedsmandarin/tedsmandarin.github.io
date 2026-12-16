@@ -105,6 +105,9 @@ def build(fn, kind, reg, w, chars):
 
 def main():
     check = "--check" in sys.argv
+    if not check:  # keep Latin-word apostrophes ASCII on zh/hk pages (see normalize_punct.py)
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "normalize_punct.py")], check=False)
     bad = {}
     W = wanted()
     for fn, (kind, reg, w, chars) in W.items():

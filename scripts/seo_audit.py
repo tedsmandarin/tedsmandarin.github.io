@@ -411,6 +411,7 @@ _pangu_re = re.compile(
     r'|(?<![A-Za-z])[Nn] = \d+'
 )
 _zh_corner_re = re.compile(r'[「」『』]')
+_latin_apos_re = re.compile(r'(?<=[A-Za-z])[\u2018\u2019](?=[A-Za-z])')
 
 for p in pages:
     if p.startswith('en/'):
@@ -432,6 +433,9 @@ for p in pages:
             _ctx = _av[max(0, _pm.start() - 8):min(len(_av), _pm.end() + 8)]
             fail(f"[Typography Gate 15 Attr Pangu Space] {p}: unexpected CJK/ASCII space in {_ctx!r}")
             break
+    _am = _latin_apos_re.search(_txt) or next((m for m in (_latin_apos_re.search(_av) for _av in _te.attrs_text) if m), None)
+    if _am:
+        fail(f"[Typography Gate 15 Latin Apostrophe] {p}: curly apostrophe inside a Latin word renders full-width in CJK fonts; run scripts/normalize_punct.py")
     if not p.startswith('hk/'):
         _cm = _zh_corner_re.search(_txt)
         if _cm:
