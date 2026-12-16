@@ -7277,7 +7277,7 @@ details.fp[open]>summary::after{content:"\2212"}
 @media (min-width:1160px) and (max-width:1279px){html[lang=en] .nav ul a{padding-inline:2px!important;font-size:.8125rem!important}html[lang=en] .nav .btn{padding:8px 8px!important}}
 @media (min-width:1280px) and (max-width:1365px){html[lang=en] .nav ul a{padding-inline:3px!important;font-size:.875rem!important}}
 /* wide screens: page content shares the header's width so the logo and the hero/section left edges line up */
-@media (min-width:1500px){.nav .wrap,main .wrap,footer .wrap,.issue-bar .wrap,html[lang=en] .nav .wrap{width:min(calc(1530px / var(--z)),calc(100% - 40px / var(--z)))!important}}
+@media (min-width:1500px){.nav .wrap,main .wrap,footer .wrap,.issue-bar .wrap,html[lang=en] .nav .wrap{width:min(calc(1620px / var(--z)),calc(100% - 40px / var(--z)))!important}}
 @media (min-width:1200px){.notice-grid.wide{max-width:none}}
 .nw{white-space:nowrap}
 
@@ -7296,3 +7296,5 @@ details.fp[open]>summary::after{content:"\2212"}
 .ev-m{margin:6px 0 0;font-size:1rem;line-height:1.7;color:var(--ink)}
 .ev-m a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.ev-list li{grid-template-columns:1fr;gap:4px}.ev-n{display:inline;margin:0 0 0 10px}}
+
+@media (min-width:1160px) and (max-width:1279px){html:not([lang=en]) .nav ul a{padding-inline:3px!important}}
