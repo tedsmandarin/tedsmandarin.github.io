@@ -7279,3 +7279,4 @@ details.fp[open]>summary::after{content:"\2212"}
 /* wide screens: page content shares the header's width so the logo and the hero/section left edges line up */
 @media (min-width:1500px){.nav .wrap,main .wrap,footer .wrap,.issue-bar .wrap,html[lang=en] .nav .wrap{width:min(calc(1530px / var(--z)),calc(100% - 40px / var(--z)))!important}}
 @media (min-width:1200px){.notice-grid.wide{max-width:none}}
+.nw{white-space:nowrap}
