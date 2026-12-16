@@ -7244,3 +7244,4 @@ details.fp[open]>summary::after{content:"\2212"}
   .voice-card .v-more[open]{display:flex;flex-direction:column-reverse}
 }
 .pg .sf-photo{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 32px;background:var(--paper-2)}
+.pg .sf-photo.port{max-width:420px}
