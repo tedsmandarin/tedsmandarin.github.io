@@ -438,6 +438,8 @@ for p in pages:
     _raw = open(p, encoding='utf-8').read()
     if _np.fix_html(_raw) != _raw:
         fail(f"[Typography Gate 15 Latin Apostrophe] {p}: apostrophe inside a Latin word must be <span class=\"ap\">’</span> (CJK fonts draw a bare ’ full-width); run scripts/normalize_punct.py")
+    elif _np.fix_page(p, _raw) != _raw:
+        fail(f"[Typography Gate 15 HK Quotes] {p}: Traditional Chinese pages use 「」 and nested 『』, not “” or ‘’; run scripts/normalize_punct.py")
     if not p.startswith('hk/'):
         _cm = _zh_corner_re.search(_txt)
         if _cm:
