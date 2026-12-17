@@ -7315,3 +7315,8 @@ details.fp[open]>summary::after{content:"\2212"}
 .ev-c .ev-i a,.ev-c .ev-m a{color:var(--gold-m)}
 .ev-b .ev-list li:last-child,.ev-a .ev-list li:last-child,.ev-c .ev-list li:last-child{border-bottom:0}
 @media (max-width:640px){.ev-sec{padding:28px 20px 16px}.ev-sec>h2{font-size:1.625rem}}
+/* admissions email: link + small copy button inline */
+.em-a{font-weight:700;overflow-wrap:anywhere}
+.copy-btn.em-cp{padding:1px 10px;margin:0 4px 0 6px;font-size:.8125rem;line-height:1.6;vertical-align:baseline;white-space:nowrap}
+/* home hero: keep degree names together on wide screens only; on phones the line may wrap anywhere */
+@media (min-width:700px){.hn{white-space:nowrap}}
