@@ -7390,3 +7390,9 @@ html.dark .btn-gold:visited {
   color: #ffffff !important;
 }
 .em-cc{font-weight:600;color:var(--navy)}
+/* apply page: guide video card */
+.ag-video{margin:20px 0 28px;padding:18px 20px 16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;max-width:960px}
+.ag-video h2{margin:0 0 6px;font-size:1.375rem}
+.ag-video p{margin:0 0 12px}
+.ag-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e2240;border-radius:6px}
+.ag-video .ag-vdl{margin:10px 0 0;font-size:.9375rem}
