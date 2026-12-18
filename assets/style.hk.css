@@ -7348,3 +7348,44 @@ details.fp[open]>summary::after{content:"\2212"}
   background: var(--card);
   border-top: 1px solid var(--line);
 }
+
+/* Keep navy/gold/ghost buttons and .jump pills crisp & high-contrast even when :visited */
+.jump a.jump-x,
+.jump a.jump-x:link,
+.jump a.jump-x:visited,
+.jump a.jump-x:hover,
+.jump a.jump-x:focus-visible,
+html.dark .jump a.jump-x,
+html.dark .jump a.jump-x:link,
+html.dark .jump a.jump-x:visited,
+html.dark .jump a.jump-x:hover,
+html.dark .jump a.jump-x:focus-visible {
+  color: #ffffff !important;
+}
+.pg .jump a:not(.jump-x):visited {
+  color: var(--navy);
+}
+html.dark .pg .jump a:not(.jump-x):visited {
+  color: var(--ink);
+}
+.btn-navy,
+.btn-navy:link,
+.btn-navy:visited,
+html.dark .btn-navy,
+html.dark .btn-navy:link,
+html.dark .btn-navy:visited {
+  color: #ffffff !important;
+}
+.btn-gold,
+.btn-gold:link,
+.btn-gold:visited,
+html.dark .btn-gold,
+html.dark .btn-gold:link,
+html.dark .btn-gold:visited {
+  color: #1b1405 !important;
+}
+.btn-ghost,
+.btn-ghost:link,
+.btn-ghost:visited {
+  color: #ffffff !important;
+}
