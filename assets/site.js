@@ -462,14 +462,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       });
       a.addEventListener('click', function(e){
         if (window.innerWidth < 1160) return;
-        if (Date.now() - lastTouch < 700) {
-          var li = a.parentNode;
-          if (!li.classList.contains('sub-open')) {
-            e.preventDefault();
-            closeSubs(li);
-            li.classList.add('sub-open');
-            a.setAttribute('aria-expanded', 'true');
-          }
+        var li = a.parentNode;
+        if (!li.classList.contains('sub-open')) {
+          e.preventDefault();
+          closeSubs(li);
+          li.classList.add('sub-open');
+          a.setAttribute('aria-expanded', 'true');
         }
       });
     });
