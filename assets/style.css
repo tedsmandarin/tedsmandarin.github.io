@@ -7320,3 +7320,31 @@ details.fp[open]>summary::after{content:"\2212"}
 .copy-btn.em-cp{padding:1px 10px;margin:0 4px 0 6px;font-size:.8125rem;line-height:1.6;vertical-align:baseline;white-space:nowrap}
 /* home hero: keep degree names together on wide screens only; on phones the line may wrap anywhere */
 @media (min-width:700px){.hn{white-space:nowrap}}
+
+/* Editorial page banner photos (serene wide visual anchor, light & dark safe) */
+.ed-banner {
+  margin: 0 0 28px;
+  max-width: 860px;
+  border-radius: var(--r, 14px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  box-shadow: var(--sh-1, 0 2px 10px rgba(15, 31, 56, .06));
+}
+.ed-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.ed-banner.ed-contact {
+  margin: 20px 0 0;
+  max-width: none;
+}
+.ed-banner figcaption {
+  padding: 8px 14px;
+  font: 400 0.875rem/1.5 var(--sans);
+  color: var(--muted);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
