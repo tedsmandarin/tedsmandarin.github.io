@@ -7512,3 +7512,15 @@ html.dark .btn-gold:visited {
 .cp-way{display:grid;grid-template-columns:1fr auto;gap:6px 6px;align-items:center}
 .cp-way label{grid-column:1/-1}
 .cp-way input{min-width:0;box-sizing:border-box;padding:8px 10px;border:1px solid var(--navy-3);border-radius:6px;font:inherit;background:#fff}
+
+/* Co-Preaching: dropdown starter */
+.cp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}
+.cp-row label{flex:0 0 6.5em;font:700 .9375rem/1.4 var(--sans);color:var(--navy)}
+.cp-row select{min-width:0;flex:0 1 260px;padding:9px 10px;border:1px solid var(--navy-3);border-radius:6px;font:inherit;background:#fff}
+.cp-row input[type=text]{min-width:0;flex:1 1 220px;box-sizing:border-box;padding:9px 12px;border:1px solid var(--navy-3);border-radius:6px;font:inherit;background:#fff}
+.cp-row input[hidden]{display:none}
+@media (max-width:640px){.cp-row label{flex-basis:100%}.cp-row select{flex:1 1 100%}}
+
+.cp-svg{margin:10px 0 14px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:8px;text-align:center}
+.cp-svg svg{max-width:100%;height:auto;max-height:520px}
+.cp-svg .copy-btn{margin-top:8px}

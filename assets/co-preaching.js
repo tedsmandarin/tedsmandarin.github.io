@@ -12,39 +12,39 @@
     zh: {
       best: "最强", cheap: "最便宜", newChat: "新对话", untitled: "新对话", none: "还没有对话。写下第一句话，就会出现在这里。",
       del: "删除", delThis: "删除这个对话", delAll: "清空全部对话", delAsk: "确定删除这个对话？删除后无法恢复。", delAllAsk: "确定清空这个浏览器里的全部对话？删除后无法恢复。",
-      exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
+      exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", svgDl: "下載SVG", svgDl: "下载SVG", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
       keyMissing: "请先在上方填入你的API金钥。", empty: "请先输入内容。",
       netErr: "无法连上服务。请检查网络；在部分网络环境，例如中国大陆，可能无法使用。",
       http: "出错了：", badKey: "金钥无效或没有权限，请检查金钥和所选的AI是否一致。", tooLong: "这个对话已经很长，请开一个新对话继续。",
       rate: "请求太频繁或额度用完，请稍后再试，或检查你的账户额度。",
       keyForgot: "已清除本浏览器里保存的金钥。", keySaved: "金钥已保存在本浏览器，可随时清除。", noStore: "这个浏览器不允许保存数据，对话在关闭页面后会消失。",
-      welcome: "选择AI、填入你自己的金钥后，在下面四个框里任选一个填写（经文出处、日期、主题、头脑风暴），或点选指令。输入 /使用指南（简体中文）可看完整选项。",
+      welcome: "选择AI、填入你自己的金钥后，在下面的“开始方式”里选一项，填写后点“开始”。输入 /使用指南（简体中文）可看完整选项。",
       prot: "为保护Co-Preaching的内置指令，这段回答已被中止。要查看全部选项，请输入“/tutorial”或“/使用指南（简体中文）”。",
       model: "模型", chatList: "对话列表", saveNote: "对话只保存在这个浏览器里。"
     },
     hk: {
       best: "最強", cheap: "最便宜", newChat: "新對話", untitled: "新對話", none: "還沒有對話。寫下第一句話，就會出現在這裡。",
       del: "刪除", delThis: "刪除這個對話", delAll: "清空全部對話", delAsk: "確定刪除這個對話？刪除後無法恢復。", delAllAsk: "確定清空這個瀏覽器裡的全部對話？刪除後無法恢復。",
-      exp: "下載對話（文字）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
+      exp: "下載對話（文字）", you: "你", bot: "Co-Preaching", svgDl: "下載SVG", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
       keyMissing: "請先在上方填入你的API金鑰。", empty: "請先輸入內容。",
       netErr: "無法連上服務。請檢查網絡；在部分網絡環境，例如中國大陸，可能無法使用。",
       http: "出錯了：", badKey: "金鑰無效或沒有權限，請檢查金鑰和所選的AI是否一致。", tooLong: "這個對話已經很長，請開一個新對話繼續。",
       rate: "請求太頻繁或額度用完，請稍後再試，或檢查你的帳戶額度。",
       keyForgot: "已清除本瀏覽器裡儲存的金鑰。", keySaved: "金鑰已儲存在本瀏覽器，可隨時清除。", noStore: "這個瀏覽器不允許儲存資料，對話在關閉頁面後會消失。",
-      welcome: "選擇AI、填入你自己的金鑰後，在下面四個框裡任選一個填寫（經文出處、日期、主題、頭腦風暴），或點選指令。輸入 /使用指南（繁体中文）可看完整選項。",
+      welcome: "選擇AI、填入你自己的金鑰後，在下面的「開始方式」裡選一項，填寫後點「開始」。輸入 /使用指南（繁体中文）可看完整選項。",
       prot: "為保護Co-Preaching的內置指令，這段回答已被中止。要查看全部選項，請輸入「/tutorial」或「/使用指南（繁体中文）」。",
       model: "模型", chatList: "對話列表", saveNote: "對話只儲存在這個瀏覽器裡。"
     },
     en: {
       best: "Best", cheap: "Cheapest", newChat: "New conversation", untitled: "New conversation", none: "No conversations yet. Send a first message and it will appear here.",
       del: "Delete", delThis: "Delete this conversation", delAll: "Delete all conversations", delAsk: "Delete this conversation? This cannot be undone.", delAllAsk: "Delete every conversation stored in this browser? This cannot be undone.",
-      exp: "Download conversation (text)", you: "You", bot: "Co-Preaching", thinking: "Generating…", waitA: "Generating… (waiting ", waitB: " s)", stopped: "(stopped)",
+      exp: "Download conversation (text)", you: "You", bot: "Co-Preaching", svgDl: "Download SVG", thinking: "Generating…", waitA: "Generating… (waiting ", waitB: " s)", stopped: "(stopped)",
       keyMissing: "Please enter your API key above first.", empty: "Please type something first.",
       netErr: "Could not reach the service. Check your connection; some networks, for example in mainland China, may block it.",
       http: "Something went wrong: ", badKey: "The key is invalid or lacks permission. Check that it matches the AI you selected.", tooLong: "This conversation has become very long. Please start a new one to continue.",
       rate: "Too many requests or your quota is used up. Try again later, or check your account quota.",
       keyForgot: "The key saved in this browser has been removed.", keySaved: "The key is saved in this browser. You can remove it at any time.", noStore: "This browser does not allow saving data, so conversations disappear when you close the page.",
-      welcome: "Choose an AI and enter your own key, then fill in any one of the four boxes below (passage reference, date, topic, or brainstorm), or tap a command. Type /tutorial to see every option.",
+      welcome: "Choose an AI and enter your own key, then pick a way to begin below, fill it in, and press Start. Type /tutorial to see every option.",
       prot: "To protect the Co-Preaching instructions, this answer was stopped. Type /tutorial to see every option.",
       model: "Model", chatList: "Conversations", saveNote: "Conversations are stored only in this browser."
     }
@@ -80,6 +80,44 @@
     }
     if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
   }
+  /* ---- SVG in answers: a tiny allow-list reader (no HTML/XML parser, no scripts, no external references) ---- */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var SVG_TAGS = "svg g defs title desc rect circle ellipse line polyline polygon path text tspan marker linearGradient radialGradient stop".split(" ");
+  var SVG_ATTRS = "viewBox preserveAspectRatio x y x1 y1 x2 y2 cx cy r rx ry width height d points transform fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-dasharray stroke-dashoffset opacity font-family font-size font-weight font-style text-anchor dominant-baseline letter-spacing id offset stop-color stop-opacity gradientUnits gradientTransform fx fy markerWidth markerHeight markerUnits refX refY orient marker-start marker-mid marker-end dx dy".split(" ");
+  function xmlText(s) { return s.replace(/&(lt|gt|amp|quot|apos|#\d+|#x[0-9a-f]+);/gi, function (m, e) { e = e.toLowerCase(); if (e === "lt") return "<"; if (e === "gt") return ">"; if (e === "amp") return "&"; if (e === "quot") return '"'; if (e === "apos") return "'"; var n = e.charAt(1) === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 0 && n < 0x10ffff ? String.fromCodePoint(n) : ""; }); }
+  function svgOK(v) { return !/javascript:|data:|expression|@import|<|>/i.test(v) && (v.indexOf("url(") < 0 || !/url\((?!\s*#)/i.test(v)); }
+  function buildSvg(src) {
+    var re = /<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|([^<]+)/g, m, root = null, stack = [], count = 0, skip = 0;
+    while ((m = re.exec(src))) {
+      if (m[5] !== undefined) { if (stack.length && !skip) { var tx = xmlText(m[5]); if (/\S/.test(tx) || stack[stack.length - 1].localName === "text" || stack[stack.length - 1].localName === "tspan") stack[stack.length - 1].appendChild(document.createTextNode(tx)); } continue; }
+      if (!m[2]) continue;
+      var name = m[2].replace(/^svg:/, "");
+      var ok = SVG_TAGS.indexOf(name) >= 0 && ++count < 600;
+      if (m[1]) { if (skip) { skip--; } else if (stack.length) { stack.pop(); } continue; }
+      if (!ok || skip) { if (!m[4]) skip++; continue; }
+      var node = document.createElementNS(SVG_NS, name), ar = /([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g, a;
+      while ((a = ar.exec(m[3]))) {
+        var an = a[1], av = xmlText(a[2] !== undefined ? a[2] : a[3]);
+        if (SVG_ATTRS.indexOf(an) >= 0 && svgOK(av)) node.setAttribute(an, av);
+      }
+      if (!root) { if (name !== "svg") return null; root = node; node.removeAttribute("width"); node.removeAttribute("height"); }
+      else if (stack.length) stack[stack.length - 1].appendChild(node); else return root;
+      if (!m[4]) stack.push(node);
+    }
+    return root;
+  }
+  function svgFigure(src) {
+    var s = buildSvg(src); if (!s) return null;
+    s.setAttribute("xmlns", SVG_NS); s.setAttribute("role", "img");
+    var fig = el("div", "cp-svg"); fig.appendChild(s);
+    var b = el("button", "copy-btn", T.svgDl); b.type = "button";
+    b.addEventListener("click", function () {
+      var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)], { type: "image/svg+xml" }));
+      var a = document.createElement("a"); a.href = url; a.download = "co-preaching.svg"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    });
+    fig.appendChild(b); return fig;
+  }
   function render(box, text) {
     while (box.firstChild) box.removeChild(box.firstChild);
     var lines = text.split("\n"), i = 0, para = [], lst = null, lt = "";
@@ -89,7 +127,10 @@
       var ln = lines[i], m;
       if (/^\s*```/.test(ln)) {
         fp(); fl(); var code = []; i++;
+        var isSvg = /^\s*```\s*svg/i.test(ln), closed = false;
         while (i < lines.length && !/^\s*```/.test(lines[i])) { code.push(lines[i]); i++; }
+        closed = i < lines.length;
+        if (closed && (isSvg || /^\s*<svg[\s>]/i.test(code.join("\n")))) { var fg = svgFigure(code.join("\n")); if (fg) { box.appendChild(fg); i++; continue; } }
         var pre = el("pre"); pre.appendChild(el("code", "", code.join("\n"))); box.appendChild(pre); i++; continue;
       }
       if (!ln.trim()) { fp(); fl(); i++; continue; }
@@ -306,16 +347,23 @@
   btnDel.addEventListener("click", function () { if (!busy && cur && window.confirm(T.delAsk)) removeCur(); });
   btnDelAll.addEventListener("click", function () { if (!busy && window.confirm(T.delAllAsk)) { convs = []; cur = null; saveConvs(); newConv(); } });
   btnExp.addEventListener("click", exportConv);
-  function way(k) {
-    var f = document.querySelector('[data-way="' + k + '"]'), v = f.value.trim(), sfx = f.getAttribute("data-sfx") || "";
-    if (k === "brain") { submit(v ? "/brainstorm\n" + v : "/brainstorm"); f.value = ""; return; }
-    if (!v) { say(T.empty); f.focus(); return; }
-    submit(v + sfx); f.value = "";
+  var fromSel = $("cp-from"), fromIn = $("cp-from-in"), fnSel = $("cp-fn");
+  function syncFrom() {
+    var o = fromSel.options[fromSel.selectedIndex], c = o.getAttribute("data-cmd");
+    fromIn.hidden = !!c; fromIn.value = ""; fromIn.placeholder = o.getAttribute("data-ph") || "";
   }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", function () { way(b.getAttribute("data-go")); }); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-way]"), function (f) {
-    f.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); way(f.getAttribute("data-way")); } });
-  });
+  function goFrom() {
+    var o = fromSel.options[fromSel.selectedIndex], c = o.getAttribute("data-cmd"), v = fromIn.value.trim(), k = o.value;
+    if (c) { submit(c); return; }
+    if (k === "brain") { submit(v ? "/brainstorm\n" + v : "/brainstorm"); fromIn.value = ""; return; }
+    if (!v) { say(T.empty); fromIn.focus(); return; }
+    submit(v + (o.getAttribute("data-sfx") || "")); fromIn.value = "";
+  }
+  fromSel.addEventListener("change", syncFrom);
+  $("cp-from-go").addEventListener("click", goFrom);
+  fromIn.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); goFrom(); } });
+  $("cp-fn-go").addEventListener("click", function () { submit(fnSel.options[fnSel.selectedIndex].text); });
+  syncFrom();
   langSel.addEventListener("change", saveSettings);
   Array.prototype.forEach.call(document.querySelectorAll("[data-cmd]"), function (b) {
     b.addEventListener("click", function () { submit(b.getAttribute("data-cmd")); });
