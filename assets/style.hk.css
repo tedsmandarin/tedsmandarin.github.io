@@ -7483,3 +7483,9 @@ html.dark .btn-gold:visited {
 @media (min-width:1900px){:root{--nav-h:64px}}
 .next-grid.st-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:20px 0 28px}
 .next-grid.st-cards .next-card{height:100%}
+@media (min-width:1360px){
+  .nav #navlist{display:grid;grid-template-columns:repeat(7,max-content);justify-content:end;column-gap:2px;row-gap:2px;margin-left:auto}
+  .nav #navlist>li{text-align:center}
+  .nav #navlist>li>a{text-align:center}
+  .nav #navlist>li.only-m{display:none}
+}
