@@ -12,7 +12,7 @@
     zh: {
       best: "最强", cheap: "最便宜", newChat: "新对话", untitled: "新对话", none: "还没有对话。写下第一句话，就会出现在这里。",
       del: "删除", delThis: "删除这个对话", delAll: "清空全部对话", delAsk: "确定删除这个对话？删除后无法恢复。", delAllAsk: "确定清空这个浏览器里的全部对话？删除后无法恢复。",
-      exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", stopped: "（已停止）",
+      exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
       keyMissing: "请先在上方填入你的API金钥。", empty: "请先输入内容。",
       netErr: "无法连上服务。请检查网络；在部分网络环境，例如中国大陆，可能无法使用。",
       http: "出错了：", badKey: "金钥无效或没有权限，请检查金钥和所选的AI是否一致。", tooLong: "这个对话已经很长，请开一个新对话继续。",
@@ -25,7 +25,7 @@
     hk: {
       best: "最強", cheap: "最便宜", newChat: "新對話", untitled: "新對話", none: "還沒有對話。寫下第一句話，就會出現在這裡。",
       del: "刪除", delThis: "刪除這個對話", delAll: "清空全部對話", delAsk: "確定刪除這個對話？刪除後無法恢復。", delAllAsk: "確定清空這個瀏覽器裡的全部對話？刪除後無法恢復。",
-      exp: "下載對話（文字）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", stopped: "（已停止）",
+      exp: "下載對話（文字）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
       keyMissing: "請先在上方填入你的API金鑰。", empty: "請先輸入內容。",
       netErr: "無法連上服務。請檢查網絡；在部分網絡環境，例如中國大陸，可能無法使用。",
       http: "出錯了：", badKey: "金鑰無效或沒有權限，請檢查金鑰和所選的AI是否一致。", tooLong: "這個對話已經很長，請開一個新對話繼續。",
@@ -38,7 +38,7 @@
     en: {
       best: "Best", cheap: "Cheapest", newChat: "New conversation", untitled: "New conversation", none: "No conversations yet. Send a first message and it will appear here.",
       del: "Delete", delThis: "Delete this conversation", delAll: "Delete all conversations", delAsk: "Delete this conversation? This cannot be undone.", delAllAsk: "Delete every conversation stored in this browser? This cannot be undone.",
-      exp: "Download conversation (text)", you: "You", bot: "Co-Preaching", thinking: "Generating…", stopped: "(stopped)",
+      exp: "Download conversation (text)", you: "You", bot: "Co-Preaching", thinking: "Generating…", waitA: "Generating… (waiting ", waitB: " s)", stopped: "(stopped)",
       keyMissing: "Please enter your API key above first.", empty: "Please type something first.",
       netErr: "Could not reach the service. Check your connection; some networks, for example in mainland China, may block it.",
       http: "Something went wrong: ", badKey: "The key is invalid or lacks permission. Check that it matches the AI you selected.", tooLong: "This conversation has become very long. Please start a new one to continue.",
@@ -218,6 +218,20 @@
     if (log.querySelector(".cp-note")) log.removeChild(log.querySelector(".cp-note"));
     addMsg("user", text); input.value = "";
     var conv = cur, body = addMsg("bot", T.thinking), acc = "", failed = null;
+    var shown = 0, raf = 0, t0 = Date.now(), waitTimer = setInterval(function () {
+      if (!acc) body.textContent = T.waitA + Math.round((Date.now() - t0) / 1000) + T.waitB;
+    }, 1000);
+    function tick() {
+      raf = 0;
+      var back = acc.length - shown;
+      if (back <= 0) return;
+      shown = Math.min(acc.length, shown + Math.max(2, Math.ceil(back / 18)));
+      var c = acc.charCodeAt(shown - 1); if (c >= 0xd800 && c <= 0xdbff && shown < acc.length) shown++;
+      render(body, acc.slice(0, shown)); log.scrollTop = log.scrollHeight;
+      if (shown < acc.length) raf = requestAnimationFrame(tick);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    function finish() { clearInterval(waitTimer); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
     setBusy(true); ctrl = new AbortController();
     fetch(API + "/chat", {
       method: "POST", signal: ctrl.signal,
@@ -230,7 +244,7 @@
         blk.split(/\r?\n/).forEach(function (l) {
           if (l.indexOf("data:") !== 0) return;
           var j; try { j = JSON.parse(l.slice(5).trim()); } catch (e) { return; }
-          if (j.t) { acc += j.t; render(body, acc); log.scrollTop = log.scrollHeight; }
+          if (j.t) { acc += j.t; kick(); }
           else if (j.error) { throw new Error(j.error === "protected" ? T.prot : T.http + j.error); }
         });
       }
@@ -245,9 +259,11 @@
       }
       return pump();
     }).catch(function (e) {
+      finish();
       if (e && e.name === "AbortError") { if (acc) render(body, acc + "\n\n" + T.stopped); else body.textContent = T.stopped; return; }
       failed = (e && e.message && e.name !== "TypeError") ? e.message : T.netErr;
     }).then(function () {
+      finish(); if (acc && !failed && !(ctrl && ctrl.signal.aborted)) { render(body, acc); log.scrollTop = log.scrollHeight; }
       if (acc) { conv.messages.push({ role: "assistant", content: acc }); conv.updated = Date.now(); saveConvs(); renderList(); }
       else {
         conv.messages.pop();

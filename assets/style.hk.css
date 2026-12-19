@@ -7480,7 +7480,6 @@ html.dark .btn-gold:visited {
   .nav .grp-site{flex:1 1 0;min-width:0}
   .nav #navlist{flex-wrap:wrap;justify-content:flex-end;row-gap:0;margin-left:0}
 }
-@media (min-width:1900px){:root{--nav-h:64px}}
 .next-grid.st-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:20px 0 28px}
 .next-grid.st-cards .next-card{height:100%}
 @media (min-width:1360px){
@@ -7488,15 +7487,6 @@ html.dark .btn-gold:visited {
   .nav #navlist>li{text-align:center}
   .nav #navlist>li>a{text-align:center}
   .nav #navlist>li.only-m{display:none}
-}
-/* single-row navigation when the labels fit */
-@media (min-width:1600px){
-  :root:not(:lang(en)){--nav-h:64px}
-  html:not(:lang(en)) .nav #navlist{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0}
-}
-@media (min-width:1780px){
-  :root:lang(en){--nav-h:64px}
-  html:lang(en) .nav #navlist{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0}
 }
 /* Co-Preaching chat: as wide as the window, like a full-width chat app */
 .pg.cp{max-width:none}
@@ -7509,13 +7499,3 @@ html.dark .btn-gold:visited {
 @media (max-width:640px){.cp-card:has(.cp-layout) .cp-u{max-width:100%}}
 .wrap:has(>.pg.cp){width:auto!important;max-width:none!important}
 .nav #navlist .sub,.nav #navlist .sub li,.nav #navlist .sub a{text-align:left}
-/* one-row desktop nav for zh/hk from 1360px, compact below 1600px */
-@media (min-width:1360px){
-  html .nav .wrap{min-height:64px;gap:12px}
-  :root{--nav-h:64px}
-  html .nav #navlist{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0}
-  html .nav #navlist>li>a{white-space:nowrap}
-}
-@media (min-width:1360px) and (max-width:1599px){
-  html .nav #navlist>li>a{font-size:.875rem!important;padding:8px 3px!important}
-}
