@@ -1,0 +1,303 @@
+/* Co-Preaching page. It talks only to the Co-Preaching relay (data-api on #cp-app), which adds the Program's private instructions.
+   The user's own API key is sent in a request header and is kept in this browser only if the user ticks "remember".
+   Conversations are kept in this browser (localStorage) and are never uploaded anywhere else. All text is written with textContent; no HTML is parsed. */
+(function () {
+  "use strict";
+  var root = document.getElementById("cp-app");
+  if (!root) return;
+  var API = (root.getAttribute("data-api") || "").replace(/\/+$/, "");
+  var L = (document.documentElement.lang || "zh").toLowerCase();
+  var lang = L.indexOf("en") === 0 ? "en" : L.indexOf("zh-hant") === 0 ? "hk" : "zh";
+  var T = {
+    zh: {
+      best: "最强", cheap: "最便宜", newChat: "新对话", untitled: "新对话", none: "还没有对话。写下第一句话，就会出现在这里。",
+      del: "删除", delThis: "删除这个对话", delAll: "清空全部对话", delAsk: "确定删除这个对话？删除后无法恢复。", delAllAsk: "确定清空这个浏览器里的全部对话？删除后无法恢复。",
+      exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", stopped: "（已停止）",
+      keyMissing: "请先在上方填入你的API金钥。", empty: "请先输入内容。",
+      netErr: "无法连上服务。请检查网络；在部分网络环境，例如中国大陆，可能无法使用。",
+      http: "出错了：", badKey: "金钥无效或没有权限，请检查金钥和所选的AI是否一致。", tooLong: "这个对话已经很长，请开一个新对话继续。",
+      rate: "请求太频繁或额度用完，请稍后再试，或检查你的账户额度。",
+      keyForgot: "已清除本浏览器里保存的金钥。", keySaved: "金钥已保存在本浏览器，可随时清除。", noStore: "这个浏览器不允许保存数据，对话在关闭页面后会消失。",
+      welcome: "选择AI、填入你自己的金钥后，输入经文出处（例如：约翰福音3:16–21）、日期、主题加“/主题”，或点选下面的指令。输入 /使用指南（简体中文）可看完整选项。",
+      model: "模型", chatList: "对话列表", saveNote: "对话只保存在这个浏览器里。"
+    },
+    hk: {
+      best: "最強", cheap: "最便宜", newChat: "新對話", untitled: "新對話", none: "還沒有對話。寫下第一句話，就會出現在這裡。",
+      del: "刪除", delThis: "刪除這個對話", delAll: "清空全部對話", delAsk: "確定刪除這個對話？刪除後無法恢復。", delAllAsk: "確定清空這個瀏覽器裡的全部對話？刪除後無法恢復。",
+      exp: "下載對話（文字）", you: "你", bot: "Co-Preaching", thinking: "正在生成…", stopped: "（已停止）",
+      keyMissing: "請先在上方填入你的API金鑰。", empty: "請先輸入內容。",
+      netErr: "無法連上服務。請檢查網絡；在部分網絡環境，例如中國大陸，可能無法使用。",
+      http: "出錯了：", badKey: "金鑰無效或沒有權限，請檢查金鑰和所選的AI是否一致。", tooLong: "這個對話已經很長，請開一個新對話繼續。",
+      rate: "請求太頻繁或額度用完，請稍後再試，或檢查你的帳戶額度。",
+      keyForgot: "已清除本瀏覽器裡儲存的金鑰。", keySaved: "金鑰已儲存在本瀏覽器，可隨時清除。", noStore: "這個瀏覽器不允許儲存資料，對話在關閉頁面後會消失。",
+      welcome: "選擇AI、填入你自己的金鑰後，輸入經文出處（例如：約翰福音3:16–21）、日期、主題加「/主題」，或點選下面的指令。輸入 /使用指南（繁体中文）可看完整選項。",
+      model: "模型", chatList: "對話列表", saveNote: "對話只儲存在這個瀏覽器裡。"
+    },
+    en: {
+      best: "Best", cheap: "Cheapest", newChat: "New conversation", untitled: "New conversation", none: "No conversations yet. Send a first message and it will appear here.",
+      del: "Delete", delThis: "Delete this conversation", delAll: "Delete all conversations", delAsk: "Delete this conversation? This cannot be undone.", delAllAsk: "Delete every conversation stored in this browser? This cannot be undone.",
+      exp: "Download conversation (text)", you: "You", bot: "Co-Preaching", thinking: "Generating…", stopped: "(stopped)",
+      keyMissing: "Please enter your API key above first.", empty: "Please type something first.",
+      netErr: "Could not reach the service. Check your connection; some networks, for example in mainland China, may block it.",
+      http: "Something went wrong: ", badKey: "The key is invalid or lacks permission. Check that it matches the AI you selected.", tooLong: "This conversation has become very long. Please start a new one to continue.",
+      rate: "Too many requests or your quota is used up. Try again later, or check your account quota.",
+      keyForgot: "The key saved in this browser has been removed.", keySaved: "The key is saved in this browser. You can remove it at any time.", noStore: "This browser does not allow saving data, so conversations disappear when you close the page.",
+      welcome: "Choose an AI and enter your own key, then type a passage reference (for example John 3:16–21), a date, a topic followed by /topic, or tap a command below. Type /tutorial to see every option.",
+      model: "Model", chatList: "Conversations", saveNote: "Conversations are stored only in this browser."
+    }
+  }[lang];
+
+  var MODELS = {
+    claude: { best: "Claude Fable 5.2", cheap: "Claude Haiku 5.5" },
+    gemini: { best: "Gemini 3.1 Pro (preview)", cheap: "Gemini 3.8 Flash" },
+    gpt: { best: "GPT-6.3 Astra", cheap: "GPT-6 Luna" }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var provider = $("cp-provider"), tier = $("cp-tier"), key = $("cp-key"), remember = $("cp-remember"), forget = $("cp-forget");
+  var log = $("cp-log"), input = $("cp-input"), send = $("cp-send"), stop = $("cp-stop"), status = $("cp-status");
+  var list = $("cp-convs"), btnNew = $("cp-new"), btnDelAll = $("cp-delall"), btnDel = $("cp-del"), btnExp = $("cp-exp");
+  var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1";
+  var MAX_CONVS = 60, convs = [], cur = null, busy = false, ctrl = null, storeOK = true;
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  function say(m) { status.textContent = m || ""; }
+  function uid() { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { storeOK = false; return false; } }
+
+  /* ---- light, safe markdown: DOM nodes only ---- */
+  function inline(parent, text) {
+    var re = /(\*\*[^*\n]+\*\*|`[^`\n]+`)/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var tok = m[0];
+      parent.appendChild(tok.charAt(0) === "`" ? el("code", "", tok.slice(1, -1)) : el("strong", "", tok.slice(2, -2)));
+      last = m.index + tok.length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+  function render(box, text) {
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var lines = text.split("\n"), i = 0, para = [], lst = null, lt = "";
+    function fp() { if (para.length) { var p = el("p"); inline(p, para.join(" ")); box.appendChild(p); para = []; } }
+    function fl() { lst = null; lt = ""; }
+    while (i < lines.length) {
+      var ln = lines[i], m;
+      if (/^\s*```/.test(ln)) {
+        fp(); fl(); var code = []; i++;
+        while (i < lines.length && !/^\s*```/.test(lines[i])) { code.push(lines[i]); i++; }
+        var pre = el("pre"); pre.appendChild(el("code", "", code.join("\n"))); box.appendChild(pre); i++; continue;
+      }
+      if (!ln.trim()) { fp(); fl(); i++; continue; }
+      if ((m = /^(#{1,6})\s+(.*)$/.exec(ln))) { fp(); fl(); var h = el("h" + Math.min(6, Math.max(4, m[1].length + 2))); inline(h, m[2]); box.appendChild(h); i++; continue; }
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(ln)) { fp(); fl(); box.appendChild(el("hr")); i++; continue; }
+      if ((m = /^(\s*)([-*•]|\d+[.)])\s+(.*)$/.exec(ln))) {
+        fp();
+        var type = /\d/.test(m[2]) ? "ol" : "ul";
+        if (!lst || lt !== type) { lst = el(type); box.appendChild(lst); lt = type; }
+        var li = el("li"); inline(li, m[3]);
+        var depth = Math.min(3, Math.floor(m[1].replace(/\t/g, "    ").length / 2));
+        if (depth) li.className = "d" + depth;
+        lst.appendChild(li); i++; continue;
+      }
+      if ((m = /^>\s?(.*)$/.exec(ln))) { fp(); fl(); var q = el("blockquote"); inline(q, m[1]); box.appendChild(q); i++; continue; }
+      fl(); para.push(ln.trim()); i++;
+    }
+    fp();
+  }
+
+  /* ---- settings and keys ---- */
+  function fillTiers() {
+    var p = provider.value, keep = tier.value || "best";
+    while (tier.firstChild) tier.removeChild(tier.firstChild);
+    ["best", "cheap"].forEach(function (t) {
+      var o = el("option", "", T[t] + (lang === "en" ? ": " : "：") + MODELS[p][t]); o.value = t; tier.appendChild(o);
+    });
+    tier.value = keep === "cheap" ? "cheap" : "best";
+  }
+  function loadKeyFor() {
+    var ks = lsGet(LS_K);
+    key.value = (ks && typeof ks[provider.value] === "string") ? ks[provider.value] : "";
+    remember.checked = Boolean(key.value);
+  }
+  function saveKey() {
+    var ks = lsGet(LS_K) || {};
+    if (remember.checked && key.value.trim()) ks[provider.value] = key.value.trim(); else delete ks[provider.value];
+    lsSet(LS_K, ks);
+  }
+  function saveSettings() { lsSet(LS_S, { provider: provider.value, tier: tier.value, cur: cur ? cur.id : null }); }
+
+  /* ---- conversations ---- */
+  function loadConvs() {
+    var raw = lsGet(LS_C);
+    convs = Array.isArray(raw) ? raw.filter(function (c) {
+      return c && typeof c.id === "string" && Array.isArray(c.messages) && c.messages.every(function (m) { return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string"; });
+    }) : [];
+    convs.forEach(function (c) {
+      if (typeof c.title !== "string") c.title = ""; if (typeof c.updated !== "number") c.updated = 0;
+      while (c.messages.length && c.messages[c.messages.length - 1].role === "user") c.messages.pop();
+    });
+    convs = convs.filter(function (c) { return c.messages.length; });
+  }
+  function saveConvs() {
+    convs.sort(function (a, b) { return b.updated - a.updated; });
+    if (convs.length > MAX_CONVS) convs.length = MAX_CONVS;
+    if (!lsSet(LS_C, convs)) say(T.noStore);
+  }
+  function titleOf(text) { var t = text.replace(/\s+/g, " ").trim(); return t.length > 30 ? t.slice(0, 30) + "…" : t; }
+  function newConv() {
+    cur = { id: uid(), title: "", provider: provider.value, tier: tier.value, created: Date.now(), updated: Date.now(), messages: [], fresh: true };
+    renderList(); renderLog(); say(""); saveSettings(); input.focus();
+  }
+  function select(id) {
+    if (busy) return;
+    var c = convs.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    cur = c;
+    if (MODELS[c.provider]) { provider.value = c.provider; loadKeyFor(); fillTiers(); tier.value = c.tier === "cheap" ? "cheap" : "best"; }
+    renderList(); renderLog(); say(""); saveSettings();
+  }
+  function renderList() {
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!convs.length) { list.appendChild(el("li", "cp-empty", T.none)); return; }
+    convs.forEach(function (c) {
+      var li = el("li", c === cur ? "on" : "");
+      var b = el("button", "cp-conv", c.title || T.untitled); b.type = "button";
+      if (c === cur) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", function () { select(c.id); });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+  function renderLog() {
+    while (log.firstChild) log.removeChild(log.firstChild);
+    if (!cur || !cur.messages.length) { log.appendChild(el("p", "cp-note", T.welcome)); return; }
+    cur.messages.forEach(function (m) { addMsg(m.role === "user" ? "user" : "bot", m.content); });
+  }
+  function addMsg(who, text) {
+    var wrap = el("div", "cp-msg " + (who === "user" ? "cp-u" : "cp-b"));
+    wrap.appendChild(el("b", "cp-who", who === "user" ? T.you : T.bot));
+    var body = el("div", "cp-body");
+    if (who === "user") body.textContent = text; else render(body, text);
+    wrap.appendChild(body); log.appendChild(wrap); log.scrollTop = log.scrollHeight;
+    return body;
+  }
+  function removeCur() {
+    if (!cur) return;
+    convs = convs.filter(function (c) { return c !== cur; });
+    saveConvs(); cur = null;
+    if (convs.length) select(convs[0].id); else newConv();
+  }
+
+  /* ---- talking to the relay ---- */
+  function readErr(resp) {
+    return resp.text().then(function (t) {
+      var msg = ""; try { var j = JSON.parse(t); msg = (j.error && j.error.message) || ""; } catch (e) {}
+      var s = resp.status, out;
+      if (s === 401 || s === 403) out = T.badKey; else if (s === 429) out = T.rate; else if (/too long/i.test(msg)) out = T.tooLong; else out = T.http + (msg || s);
+      throw new Error(out);
+    });
+  }
+  function setBusy(b) { busy = b; send.disabled = b; stop.hidden = !b; input.disabled = b; if (!b) input.focus(); }
+
+  function submit(text) {
+    text = (text || "").trim();
+    if (busy) return;
+    if (!text) { say(T.empty); return; }
+    var k = key.value.trim();
+    if (!k) { say(T.keyMissing); key.focus(); return; }
+    if (!cur) newConv();
+    say(""); saveKey();
+    cur.provider = provider.value; cur.tier = tier.value;
+    cur.messages.push({ role: "user", content: text });
+    if (!cur.title) cur.title = titleOf(text);
+    if (cur.fresh) { delete cur.fresh; convs.unshift(cur); }
+    cur.updated = Date.now(); saveConvs(); renderList();
+    if (log.querySelector(".cp-note")) log.removeChild(log.querySelector(".cp-note"));
+    addMsg("user", text); input.value = "";
+    var conv = cur, body = addMsg("bot", T.thinking), acc = "", failed = null;
+    setBusy(true); ctrl = new AbortController();
+    fetch(API + "/chat", {
+      method: "POST", signal: ctrl.signal,
+      headers: { "content-type": "application/json", "x-user-key": k },
+      body: JSON.stringify({ provider: conv.provider, tier: conv.tier, messages: conv.messages })
+    }).then(function (resp) {
+      if (!resp.ok) return readErr(resp);
+      var reader = resp.body.getReader(), dec = new TextDecoder(), buf = "";
+      function handle(blk) {
+        blk.split(/\r?\n/).forEach(function (l) {
+          if (l.indexOf("data:") !== 0) return;
+          var j; try { j = JSON.parse(l.slice(5).trim()); } catch (e) { return; }
+          if (j.t) { acc += j.t; render(body, acc); log.scrollTop = log.scrollHeight; }
+          else if (j.error) { throw new Error(T.http + j.error); }
+        });
+      }
+      function pump() {
+        return reader.read().then(function (r) {
+          if (r.done) { if (buf.trim()) handle(buf); return; }
+          buf += dec.decode(r.value, { stream: true });
+          var parts = buf.split(/\r?\n\r?\n/); buf = parts.pop();
+          parts.forEach(handle);
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function (e) {
+      if (e && e.name === "AbortError") { if (acc) render(body, acc + "\n\n" + T.stopped); else body.textContent = T.stopped; return; }
+      failed = (e && e.message && e.name !== "TypeError") ? e.message : T.netErr;
+    }).then(function () {
+      if (acc) { conv.messages.push({ role: "assistant", content: acc }); conv.updated = Date.now(); saveConvs(); renderList(); }
+      else {
+        conv.messages.pop();
+        if (!conv.messages.length) { convs = convs.filter(function (c) { return c !== conv; }); conv.fresh = true; conv.title = ""; }
+        saveConvs(); renderList();
+        if (failed) { body.textContent = failed; } input.value = text;
+      }
+      setBusy(false); ctrl = null;
+    });
+  }
+
+  function exportConv() {
+    if (!cur || !cur.messages.length) return;
+    var out = cur.messages.map(function (m) { return (m.role === "user" ? T.you : T.bot) + "\n" + m.content; }).join("\n\n----\n\n");
+    var a = el("a"); var url = URL.createObjectURL(new Blob([out], { type: "text/plain;charset=utf-8" }));
+    a.href = url; a.download = "co-preaching-" + new Date().toISOString().slice(0, 10) + ".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  /* ---- wire up ---- */
+  provider.addEventListener("change", function () { fillTiers(); loadKeyFor(); if (cur) { cur.provider = provider.value; cur.tier = tier.value; } saveSettings(); });
+  tier.addEventListener("change", function () { if (cur) cur.tier = tier.value; saveSettings(); });
+  key.addEventListener("change", saveKey);
+  remember.addEventListener("change", function () { saveKey(); if (remember.checked && key.value.trim()) say(T.keySaved); });
+  forget.addEventListener("click", function () {
+    var ks = lsGet(LS_K) || {}; delete ks[provider.value]; lsSet(LS_K, ks);
+    key.value = ""; remember.checked = false; say(T.keyForgot);
+  });
+  send.addEventListener("click", function () { submit(input.value); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submit(input.value); } });
+  stop.addEventListener("click", function () { if (ctrl) ctrl.abort(); });
+  btnNew.addEventListener("click", function () { if (!busy) newConv(); });
+  btnDel.addEventListener("click", function () { if (!busy && cur && window.confirm(T.delAsk)) removeCur(); });
+  btnDelAll.addEventListener("click", function () { if (!busy && window.confirm(T.delAllAsk)) { convs = []; cur = null; saveConvs(); newConv(); } });
+  btnExp.addEventListener("click", exportConv);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cmd]"), function (b) {
+    b.addEventListener("click", function () { submit(b.getAttribute("data-cmd")); });
+  });
+
+  var s = lsGet(LS_S);
+  if (s && MODELS[s.provider]) provider.value = s.provider;
+  fillTiers();
+  if (s && (s.tier === "cheap" || s.tier === "best")) tier.value = s.tier;
+  loadKeyFor(); loadConvs();
+  if (s && s.cur && convs.some(function (c) { return c.id === s.cur; })) select(s.cur);
+  else if (convs.length) select(convs[0].id);
+  else newConv();
+
+  if (API) fetch(API + "/models").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return;
+    Object.keys(MODELS).forEach(function (p) {
+      if (j[p] && j[p].models) ["best", "cheap"].forEach(function (t) { if (j[p].models[t] && j[p].models[t].label) MODELS[p][t] = j[p].models[t].label; });
+    });
+    fillTiers(); if (cur) tier.value = cur.tier === "cheap" ? "cheap" : "best";
+  }).catch(function () {});
+})();

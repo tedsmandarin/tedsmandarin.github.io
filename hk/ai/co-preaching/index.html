@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://chat.tedsmandarin.ca https://cloudflareinsights.com https://co-preaching.co-preaching-worker.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' https://chat.tedsmandarin.ca; require-trusted-types-for 'script'; trusted-types teds-sw">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Co-Preaching講道備課助手｜西三一大學三一神學院中文部（加拿大）</title>
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/serif-tc-700.woff2?v=20261218f49768" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/wenkai-tc-400.woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/fonts/fonts-hk.css?v=20261214b" integrity="sha384-navJac4UDqC6LjUKZ/bCdvY4bVAdblGuJECfNTQL2yzakpEwPPl+TlIJwvIVWXrf">
+<link rel="stylesheet" href="../../../assets/style.hk.css?v=20261219a" integrity="sha384-BiQtmi5vOto1RUvjihJeH7B5BSJinliupVdOE1Vn+OJtZLwppzWhEyVThWpp8G5g">
+<meta name="description" content="Co-Preaching是講道備課助手：輸入經文出處、日期或主題，AI陪你解經、定大意、搭結構、找例證、想應用，但不代寫整篇講章。自帶API金鑰，對話不經過本站伺服器。">
+<meta name="keywords" content="Co-Preaching,講道備課,AI講道助手,解經,講章結構,三一神學院中文部">
+<link rel="canonical" href="https://tedsmandarin.ca/hk/ai/co-preaching/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tedsmandarin.ca/ai/co-preaching/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tedsmandarin.ca/hk/ai/co-preaching/">
+<link rel="alternate" hreflang="zh-Hant-HK" href="https://tedsmandarin.ca/hk/ai/co-preaching/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://tedsmandarin.ca/hk/ai/co-preaching/">
+<link rel="alternate" hreflang="en" href="https://tedsmandarin.ca/en/ai/co-preaching/">
+<link rel="alternate" type="application/atom+xml" title="訂閱（RSS）" href="https://tedsmandarin.ca/hk/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://tedsmandarin.ca/ai/co-preaching/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#13264a">
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../../assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:site_name" content="三一神學院中文部">
+<meta property="og:title" content="Co-Preaching講道備課助手｜西三一大學三一神學院中文部（加拿大）">
+<meta property="og:description" content="Co-Preaching是講道備課助手：輸入經文出處、日期或主題，AI陪你解經、定大意、搭結構、找例證、想應用，但不代寫整篇講章。自帶API金鑰，對話不經過本站伺服器。">
+<meta property="og:url" content="https://tedsmandarin.ca/hk/ai/co-preaching/">
+<meta property="og:image" content="https://tedsmandarin.ca/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="西三一大學三一神學院中文部">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Co-Preaching講道備課助手｜西三一大學三一神學院中文部（加拿大）">
+<meta name="twitter:description" content="Co-Preaching是講道備課助手：輸入經文出處、日期或主題，AI陪你解經、定大意、搭結構、找例證、想應用，但不代寫整篇講章。自帶API金鑰，對話不經過本站伺服器。">
+<meta name="twitter:image" content="https://tedsmandarin.ca/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://tedsmandarin.ca/#org","name":"三一神學院中文部","alternateName":["三一神学院中文部","三一神學院中文部","TEDS Mandarin Theology Program","西三一大学三一神学院中文部","西三一大學三一神學院中文部"],"url":"https://tedsmandarin.ca/","logo":"https://tedsmandarin.ca/assets/logo-stacked.png","email":"mandarin.teds@twu.ca","parentOrganization":{"@type":"CollegeOrUniversity","name":"Trinity Western University","alternateName":"西三一大學","url":"https://www.twu.ca","sameAs":["https://www.wikidata.org/wiki/Q6569551"]},"address":{"@type":"PostalAddress","streetAddress":"5900 Minoru Boulevard, Room 321","addressLocality":"Richmond","addressRegion":"BC","postalCode":"V6X 0L9","addressCountry":"CA"},"sameAs":["https://www.twu.ca/academics/trinity-evangelical-divinity-school","https://www.twu.ca/academics/school-theology-teds/divinity-mdiv/mandarin","https://www.twu.ca/academics/school-theology-teds/christian-studies-ma/mandarin","https://www.twu.ca/academics/school-theology-teds/theology-thm/mandarin","https://www.twu.ca/scripture/cantonese-scripture","https://www.ats.edu/member-schools/trinity-evangelical-divinity-school-at-trinity-western-university","https://www.wikidata.org/wiki/Q142438427","https://zh.wikipedia.org/wiki/%E4%B8%89%E4%B8%80%E7%A6%8F%E9%9F%B3%E7%A5%9E%E5%AD%A6%E9%99%A2","https://www.youtube.com/@twuteds","https://www.facebook.com/groups/1278146839251351"],"knowsLanguage":["zh-Hans","zh-Hant","yue","en"],"description":"加拿大西三一大學三一神學院中文部——致力於成為研究中國基督教和華人教會神學的全球學術重鎮。提供獲美加神學院協會（ATS）認證的全普通話授課道學碩士（MDiv）、基督教研究文學碩士（MACS）、神學碩士（ThM）及粵語聖經證書課程，免雅思，支援線上或申請學生簽證赴溫哥華線下修讀。","knowsAbout":["中國基督教研究","華人教會神學","聖經研究","系統神學","道學碩士（MDiv）","基督教研究文學碩士（MACS）","神學碩士（ThM）"],"contactPoint":[{"@type":"ContactPoint","email":"mandarin.teds@twu.ca","contactType":"普通話課程與招生諮詢","availableLanguage":["zh-Hans","zh-Hant","en"]},{"@type":"ContactPoint","email":"cantonese.teds@twu.ca","contactType":"粵語課程與公開講座諮詢","availableLanguage":["yue","zh-Hant","en"]}]},{"@type":"WebPage","@id":"https://tedsmandarin.ca/hk/ai/co-preaching/#webpage","url":"https://tedsmandarin.ca/hk/ai/co-preaching/","name":"Co-Preaching講道備課助手｜西三一大學三一神學院中文部（加拿大）","description":"Co-Preaching是講道備課助手：輸入經文出處、日期或主題，AI陪你解經、定大意、搭結構、找例證、想應用，但不代寫整篇講章。自帶API金鑰，對話不經過本站伺服器。","inLanguage":"zh-Hant","dateModified":"2026-12-18","isPartOf":{"@id":"https://tedsmandarin.ca/hk/#website"},"about":{"@id":"https://tedsmandarin.ca/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://tedsmandarin.ca/hk/"},{"@type":"ListItem","position":2,"name":"人工智能","item":"https://tedsmandarin.ca/hk/ai/"},{"@type":"ListItem","position":3,"name":"Co-Preaching講道備課助手","item":"https://tedsmandarin.ca/hk/ai/co-preaching/"}]}]}</script>
+<link rel="manifest" href="../../../manifest.hk.webmanifest"><link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="三一中文部"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script src="../../../assets/init.js?v=20261209n" integrity="sha384-3e/MLbZI3pniaJuqRspcvKyy60YSKlxJwxOuYYzdhYt4RHwhkpBrMPsVo6u6UMzI"></script></head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="top"><div class="wrap"><a class="logo" href="../../" aria-label="首頁"><img src="../../../assets/logo-nav.webp" width="114" height="46" style="flex:none;max-width:none;width:auto;height:46px" alt="Trinity Evangelical Divinity School"></a><button class="menu-btn" aria-expanded="false" aria-controls="navpanel">目錄 ☰</button><div id="navpanel"><div class="grp grp-site"><p class="grp-t">全站</p><ul id="navlist"><li class="only-m"><a href="../../">首頁</a></li><li><a href="../../notices/">最新訊息</a></li><li class="has-sub"><a href="../../about-us/">認識我們</a><ul class="sub"><li><a href="../../intro/">關於我們</a></li><li><a href="../../mission/">使命與呼召</a></li><li><a href="../../history/">大事記</a></li><li><a href="../../distinctive/">辦學優勢</a></li></ul></li><li class="has-sub"><a href="../../programs/">三一課程</a><ul class="sub"><li><a href="../../programs/degree/">學位課程</a><ul class="sub2"><li><a href="../../programs/degree/#mdiv">道學碩士（MDiv）</a></li><li><a href="../../programs/degree/#macs">基督教研究碩士（MACS）</a></li><li><a href="../../programs/degree/#thm">神學碩士（ThM）</a></li></ul></li><li><a href="../../programs/non-degree/">非學位課程</a></li><li><a href="../../programs/cantonese/">粵語聖經證書課程</a></li><li><a href="../../programs/tuition/">學雜費</a></li><li><a href="../../programs/scholarships/">獎助學金</a></li><li><a href="../../programs/apply/">申請流程</a></li><li><a href="../../downloads/">下載專區</a></li></ul></li><li><a href="../../faculty/">三一教師</a></li><li><a href="../../staff/">行政團隊</a></li><li class="has-sub"><a href="../../spiritual-formation/">靈命塑造</a><ul class="sub"><li><a href="../../spiritual-formation/group/">三一塑造小組</a></li><li><a href="../../spiritual-formation/prayer/">三一禱告小組</a></li><li><a href="../../spiritual-formation/fellowship/">三一師生團契</a></li><li><a href="../../spiritual-formation/worship/">三一師生崇拜</a></li><li><a href="../../spiritual-formation/retreat/">三一退修會</a></li><li><a href="../../spiritual-formation/mentor/">三一牧者導師計劃</a></li></ul></li><li><a href="../../publications/">學術出版</a></li><li><a href="../../events/">學術活動</a></li><li class="has-sub"><a href="../../vision/">國度視野</a><ul class="sub"><li><a href="../../vision/catholic/">參訪天主教堂</a></li><li><a href="../../vision/orthodox/">參訪希臘東正教堂</a></li><li><a href="../../vision/indigenous/">拜訪西三一原住民長者</a></li></ul></li><li><a href="../../archive/">三一通訊</a></li><li><a href="../../about/">常見問題</a></li><li><a href="../../contact/">聯絡我們</a></li><li class="only-m"><a href="../../give/">奉獻支持</a></li></ul></div><a class="btn btn-gold give-m" href="../../give/">奉獻支持</a></div><details class="lang-sw lang-dd"><summary aria-label="Language / 語言">語言</summary><div class="lang-menu" role="group" aria-label="Language / 語言"><a data-lang="zh" data-p="ai/co-preaching/" lang="zh-Hans" hreflang="zh-Hans" href="../../../ai/co-preaching/">簡體中文</a><a data-lang="hk" data-p="ai/co-preaching/" lang="zh-Hant" hreflang="zh-Hant" href="./" aria-current="true">繁體中文</a><a data-lang="en" data-p="ai/co-preaching/" lang="en" hreflang="en" href="../../../en/ai/co-preaching/">English</a></div></details><a class="btn btn-gold" href="../../give/">奉獻支持</a></div></header>
+<main id="main">
+<section class="block" style="padding-top:64px">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="麵包屑導航"><ol><li><a href="../../">首頁</a></li><li><a href="../">人工智能</a></li><li aria-current="page">Co-Preaching講道備課助手</li></ol></nav><header class="sec-head"><h1>Co-Preaching講道備課助手</h1></header>
+    <div class="pg cp"><div id="cp-app" data-api="https://co-preaching.co-preaching-worker.workers.dev">
+<p class="pg-lead">輸入經文出處、日期或主題，Co-Preaching陪你一步步做解經、定大意、搭結構、找例證、想應用。它是備課時的對話夥伴，不會替你寫整篇講章。</p>
+<p class="cp-warn"><strong>請先知道：</strong>任何解經都帶著讀者自己的社會身份與前理解，AI也不例外。請把它當作拓寬視角的工具，再回到經文、禱告和你的會眾。輸出中的經文、原文與引用，請務必自己核對。</p>
+<section class="cp-card" aria-labelledby="cp-h1"><h2 id="cp-h1">第一步：選擇AI，填入你自己的金鑰</h2>
+<div class="cp-fields"><div><label for="cp-provider">服務商</label><select id="cp-provider" autocomplete="off"><option value="claude">Claude（Anthropic）</option><option value="gemini">Gemini（Google）</option><option value="gpt">GPT（OpenAI）</option></select></div><div><label for="cp-tier">模型檔次</label><select id="cp-tier" autocomplete="off"></select></div><div class="cp-wide"><label for="cp-key">API金鑰</label><input id="cp-key" type="password" autocomplete="off" spellcheck="false" placeholder="貼上你的API金鑰" aria-describedby="cp-kh"><small id="cp-kh">沒有金鑰？到各家官網申請： <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic ↗</a> · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a> · <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI ↗</a></small></div></div>
+<p class="cp-rem"><label><input id="cp-remember" type="checkbox"> 在這台裝置的瀏覽器裡記住金鑰（公用裝置請勿勾選）</label> <button class="copy-btn" id="cp-forget" type="button">清除金鑰</button></p>
+<p class="cp-priv">金鑰只在你的瀏覽器裡（勾選「記住」才會儲存）。你發出的訊息和金鑰會經過中文部的中轉服務，它加上備課指令後轉給你選的AI（Claude、Gemini或GPT），不儲存也不記錄金鑰和對話。對話列表只存在這個瀏覽器裡，換裝置或清除瀏覽器資料就沒有了。使用費由你的AI帳戶支付。</p></section>
+<section class="cp-card" aria-labelledby="cp-h2"><h2 id="cp-h2">第二步：開始備課</h2>
+<div class="cp-layout"><aside class="cp-side" aria-label="對話列表"><button class="btn btn-gold" id="cp-new" type="button">+ 新對話</button><ul id="cp-convs" class="cp-convs"></ul><button class="copy-btn" id="cp-delall" type="button">清空全部對話</button></aside><div class="cp-main"><div class="cp-chips" role="group" aria-label="常用指令"><button class="copy-btn" type="button" data-cmd="/使用指南（繁体中文）">/使用指南（繁体中文）</button><button class="copy-btn" type="button" data-cmd="/使用指南（简体中文）">/使用指南（简体中文）</button><button class="copy-btn" type="button" data-cmd="/頭腦風暴">/頭腦風暴</button><button class="copy-btn" type="button" data-cmd="/r-p">/r-p</button><button class="copy-btn" type="button" data-cmd="/r-t">/r-t</button><button class="copy-btn" type="button" data-cmd="繼續">繼續</button></div>
+<div id="cp-log" class="cp-log" role="log" aria-live="polite" tabindex="0"></div>
+<label class="cp-lab" for="cp-input">輸入經文出處、日期、主題加「/主題」，或任一指令</label><textarea id="cp-input" rows="4"></textarea>
+<div class="cp-actions"><button class="btn btn-navy" id="cp-send" type="button">發送</button><button class="btn btn-line" id="cp-stop" type="button" hidden>停止</button><button class="copy-btn" id="cp-exp" type="button">下載對話（文字）</button><button class="copy-btn" id="cp-del" type="button">刪除這個對話</button><span class="cp-hint">（Ctrl或Command加Enter）</span></div>
+<p id="cp-status" class="cp-status" role="status"></p></div></div></section>
+<section class="pg-sec cp-sec"><h2 id="cp-how">四種開始方式</h2><ol class="cp-how"><li><strong>給經文出處</strong>，例如「約翰福音3:16–21」：完整列出經文，附編號，對照中文和合本、原文（希伯來聖經為BHS與七十士譯本，新約為NA27）與據原文翻譯的英文。</li><li><strong>給日期</strong>：依修訂版通用經課（RCL）查找當天經文。</li><li><strong>給主題加「/主題」</strong>：找出3段相關經文，經你同意後再完整列出。</li><li><strong>輸入「/頭腦風暴」</strong>：把腦中的想法告訴它，它從三個角度回應，給你靈感。</li></ol></section>
+<section class="pg-sec cp-sec"><h2 id="cp-opts">七大類功能</h2><p>選定一項功能後，它會把分析方法一步步說出來，並在每一步結合希臘文或希伯來文原文。內容很長時會分幾次輸出，請回覆「繼續」。</p><dl class="cp-opts"><dt>選項0：隨機</dt><dd>隨機選一項功能展開、隨機給講道主題、隨機選一段經文。</dd><dt>選項1：解釋</dt><dd>語篇分析、歷史批判、文學批判、觀點批判、社會科學批判、互文閱讀、角色扮演、神學傳統、聖言誦讀、以耶穌為中心的解釋等。</dd><dt>選項2：整合式講道</dt><dd>吸引、教導、勸服、激勵四個環節：提問、澄清誤解、確定大意、擬題、禱告與行動挑戰。</dd><dt>選項3：結構</dt><dd>在兩到五個段落中選擇，或用敘事式、歸納式、四頁式等講章結構。</dd><dt>選項4：例證</dt><dd>聖經、歷史、比喻、名言與新聞故事，可選嚴肅、感性或輕鬆的語氣。</dd><dt>選項5：應用</dt><dd>按家庭、工作、教育、教會、公共生活分別思考。</dd><dt>選項6：辨識文化偏見</dt><dd>看啟蒙、後現代、馬克思主義、儒家、佛教、新自由主義如何影響我們讀經。</dd><dt>選項7：評估</dt><dd>貼上你寫好的講章，檢查邏輯謬誤、偏見、論證、連貫清晰與表達風格。</dd></dl><p>完整的指令清單，請在上面輸入「/使用指南（繁体中文）」或「/tutorial」。</p></section>
+<section class="pg-sec cp-sec"><h2 id="cp-notes">使用須知</h2><ul><li>本工具不替你寫整篇講章，只幫助你解經、構思與檢驗。</li><li>本頁沒有聯網搜尋；需要查經課或新聞的指令（如日期查經課、「/enws」）可能不準確，請自行核對。</li><li>AI會出錯，也帶著訓練資料裡的偏見。經文、原文字詞、語法、歷史背景與引用，請對照可靠的版本與工具書。</li><li>對話只儲存在這個瀏覽器裡，不會上傳到別處。請勿輸入他人的個人資料或輔導記錄。</li><li>這是一個實驗性的備課工具，並不代表西三一大學或三一神學院的官方神學立場。意見與建議請寄<a href="mailto:mandarin.teds@twu.ca">mandarin.teds@twu.ca</a>。</li></ul></section>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-brand">
+      <img class="foot-logo" src="../../../assets/logo-horizontal-light.png" width="420" height="33" alt="Trinity Evangelical Divinity School" loading="lazy" decoding="async">
+      <p class="foot-sub">西三一大學是加拿大指定教育機構（DLI，編號O19347055392）。<br>三一神學院是<a href="https://www.ats.edu/member-schools/trinity-evangelical-divinity-school-at-trinity-western-university" target="_blank" rel="noopener noreferrer">美加神學院協會（ATS）</a>認證的神學院。</p>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <h2>聯絡我們</h2>
+        <p><a href="mailto:mandarin.teds@twu.ca">mandarin.teds@twu.ca</a><br><span>一般查詢</span></p>
+        <p><a href="../../contact/">線上留言</a></p>
+        <p><a href="mailto:cantonese.teds@twu.ca">cantonese.teds@twu.ca</a><br><span>粵語課程與講座查詢</span></p>
+      </div>
+      <div>
+        <h2>校區地址</h2>
+        <address><strong>列治文校區</strong><br>Room 321, 3rd Floor<br>City Centre Community Centre<br>5900 Minoru Boulevard<br>Richmond, BC V6X 0L9</address>
+        <p class="map-p"><a class="maplink" href="https://www.google.com/maps/dir/?api=1&destination=5900%20Minoru%20Boulevard%2C%20Richmond%2C%20BC%20V6X%200L9" target="_blank" rel="noopener noreferrer">導航前往 ↗</a></p>
+        <address><strong>蘭里校區</strong><br>Room 162, Fosmark Centre<br>22500 University Drive<br>Langley, BC V2Y 1Y1</address>
+        <p class="map-p"><a class="maplink" href="https://www.google.com/maps/dir/?api=1&destination=Fosmark%20Centre%2C%2022500%20University%20Dr%2C%20Langley%20Twp%2C%20BC%20V2Y%202S2" target="_blank" rel="noopener noreferrer">導航前往 ↗</a></p>
+      </div>
+      <div>
+        <h2>訂閱與社群</h2>
+        <ul>
+          <li><a href="https://forms.cloud.microsoft/r/xmgXi4CY5U" target="_blank" rel="noopener noreferrer">訂閱每期通訊</a></li>
+          <li><a href="https://chat.whatsapp.com/Cw03eZVOmCt2tC9PuCPDL1" target="_blank" rel="noopener noreferrer">WhatsApp社群</a></li>
+          <li><a href="https://www.facebook.com/groups/1278146839251351" target="_blank" rel="noopener noreferrer">Facebook群組</a></li>
+          <li><a href="https://www.youtube.com/@twuteds" target="_blank" rel="noopener noreferrer">YouTube頻道：三一論壇</a></li>
+          <li><a href="https://forms.cloud.microsoft/r/eRMzzQrRz5" target="_blank" rel="noopener noreferrer">分享近況、感恩與代禱</a></li>
+          <li><a href="../../feed.xml">RSS/Atom訂閱源</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>網站導航</h2>
+        <ul>
+          <li><a href="../../">首頁</a></li>
+          <li><a href="../../programs/">三一課程</a></li>
+          <li><a href="../../programs/degree/">學位課程</a></li>
+          <li><a href="../../programs/non-degree/">非學位課程</a></li>
+          <li><a href="../../programs/cantonese/">粵語聖經證書課程</a></li>
+          <li><a href="../../programs/tuition/">學雜費</a></li><li><a href="../../programs/scholarships/">獎助學金</a></li>
+          <li><a href="../../faculty/">三一教師</a></li><li><a href="../../staff/">行政團隊</a></li>
+          <li><a href="../../spiritual-formation/">靈命塑造</a></li><li><a href="../../publications/">學術出版</a></li><li><a href="../../events/">學術活動</a></li><li><a href="../../vision/">國度視野</a></li>
+          <li><a href="../../mission/">使命與呼召</a></li>
+          <li><a href="../../history/">大事記</a></li>
+          <li><a href="../../notices/">最新訊息</a></li>
+          <li><a href="../../2026-11/">最新一期</a></li>
+          <li><a href="../../archive/">往期通訊</a></li>
+          <li><a href="../../about/">常見問題</a></li>
+          <li><a href="../../programs/apply/">申請流程</a></li><li><a href="../../downloads/">下載專區</a></li>
+          <li><a href="../../install/">加到主畫面</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-rel">
+      <h2>相關連結</h2>
+      <div class="rel-cols">
+        <ul><li><a href="https://www.twu.ca/academics/trinity-evangelical-divinity-school" target="_blank" rel="noopener noreferrer">三一神學院官網</a></li><li><a href="https://www.twu.ca/academics/faculty-directory?field_school_reference_target_id_reference=97356" target="_blank" rel="noopener noreferrer">三一神學院教師名錄</a></li><li><a href="https://www.twu.ca/apply-twu" target="_blank" rel="noopener noreferrer">西三一大學申請網頁</a></li><li><a href="https://libguides.twu.ca/actschinese" target="_blank" rel="noopener noreferrer">西三一大學圖書館中文藏書與資源指南</a></li></ul><ul><li><a href="https://www.twu.ca/academics/school-theology-teds/divinity-mdiv/mandarin" target="_blank" rel="noopener noreferrer">道學碩士（MDiv）普通話課程</a></li><li><a href="https://www.twu.ca/academics/school-theology-teds/christian-studies-ma/mandarin" target="_blank" rel="noopener noreferrer">基督教研究文學碩士（MACS）普通話課程</a></li><li><a href="https://www.twu.ca/academics/school-theology-teds/theology-thm/mandarin" target="_blank" rel="noopener noreferrer">神學碩士（ThM）普通話課程</a></li><li><a href="https://www.twu.ca/scripture/cantonese-scripture" target="_blank" rel="noopener noreferrer">粵語聖經證書課程</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+    <div class="legal-grid">
+    <section class="legal-col"><h2>關於本站</h2><p class="foot-last">本站為西三一大學三一神學院中文部資訊與通訊平台；學位註冊與大學官方政策請以<a href="https://www.twu.ca/academics/trinity-evangelical-divinity-school" target="_blank" rel="noopener noreferrer">西三一大學三一神學院官網</a>為準。</p></section>
+    <section class="legal-col"><h2>隱私說明</h2><p class="foot-priv" id="privacy">本網站不儲存個人資料，也不使用廣告，也不追蹤個人；僅使用不含Cookie的匿名訪問統計（Cloudflare Web Analytics）了解瀏覽量。聯絡表單的內容只用於轉發給中文部郵箱，不留存。<span class="pv-chat">三一小助手：您輸入的問題會傳送到Cloudflare的AI服務生成回答，本站不儲存，請勿輸入個人資料。</span></p></section>
+    </div>
+    <div class="foot-bar">
+    <p class="foot-copy">&copy; 2026&nbsp;三一神學院中文部。版權所有。</p>
+    </div>
+    </div>
+  </div>
+</footer>
+<nav class="bnav" aria-label="常用入口"><a href="../../notices/" data-k="events"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>最新訊息</span></a><a href="../../2026-11/" data-k="issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6"/></svg><span>通訊</span></a><a href="../../programs/" data-k="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg><span>課程</span></a><a href="../../give/" data-k="give"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>奉獻</span></a><a href="../../install/" data-k="install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8.5 7.5 12 4l3.5 3.5M7 10H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg><span>加到主屏</span></a></nav>
+<div class="a2hs" role="region" aria-label="把中文部加到手機主畫面，像App一樣開啟" hidden><p>把中文部加到手機主畫面，像App一樣開啟</p><a class="a2-go" href="../../install/">檢視方法</a><button type="button" class="a2-x" aria-label="關閉">×</button></div>
+<script src="../../../assets/site.hk.js?v=20261219a" defer integrity="sha384-zKiYOTNmz73EhkW0HdvtUvNPayY5otGUxuWngMkL3bx5Ixo8HEBuLK7uOXRs56CX"></script>
+<script src="../../../assets/chat.js?v=20261210i" defer integrity="sha384-x1MYHyzOhXYy+ElH99gaQmFbevwYdQd0ijguHA0t96pzNthjyrgkoqA28WfVcrYf"></script><script src="../../../assets/co-preaching.js?v=20261218a" defer integrity="sha384-yq+sXwOE3DKZovfgXpVw8oeGdCg9ZV8UZJLKocbalVGSsZWi/TwExNC31jMKk0U5"></script><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baf61a12f97d4910aed705dea3e4e938"}'></script>
+</body>
+</html>

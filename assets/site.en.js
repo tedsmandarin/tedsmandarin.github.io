@@ -461,7 +461,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         if (e.pointerType === 'touch') lastTouch = Date.now();
       });
       a.addEventListener('click', function(e){
-        if (window.innerWidth < 1160) return;
+        if (window.innerWidth < 1360) return;
         var li = a.parentNode;
         if (!li.classList.contains('sub-open')) {
           e.preventDefault();
