@@ -7498,3 +7498,14 @@ html.dark .btn-gold:visited {
   :root:lang(en){--nav-h:64px}
   html:lang(en) .nav #navlist{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0}
 }
+/* Co-Preaching chat: as wide as the window, like a full-width chat app */
+.pg.cp{max-width:none}
+.cp-card:has(.cp-layout){max-width:none;padding:18px 20px 16px}
+.cp-card:has(.cp-layout) .cp-layout{grid-template-columns:220px minmax(0,1fr);gap:16px}
+.cp-card:has(.cp-layout) .cp-log{padding:18px 24px}
+.cp-card:has(.cp-layout) .cp-b{max-width:none;margin-right:0;border:0;background:transparent;padding-left:4px;padding-right:4px}
+.cp-card:has(.cp-layout) .cp-u{max-width:78%;margin-left:auto}
+@media (max-width:1180px){.cp-card:has(.cp-layout) .cp-layout{grid-template-columns:1fr}}
+@media (max-width:640px){.cp-card:has(.cp-layout) .cp-u{max-width:100%}}
+.wrap:has(>.pg.cp){width:auto!important;max-width:none!important}
+.nav #navlist .sub,.nav #navlist .sub li,.nav #navlist .sub a{text-align:left}
