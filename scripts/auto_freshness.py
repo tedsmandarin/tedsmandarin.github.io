@@ -272,6 +272,10 @@ def main() -> int:
             fcmd.append("--dry-run")
         subprocess.run(fcmd, check=True)
 
+    # 7. Rebuild the chatbot knowledge base (chat-kb.*.json) from the live HTML whenever content changed
+    if (content_changed or any(f.startswith("chat-kb.") for f in changed_set)) and not args.dry_run:
+        subprocess.run([sys.executable, "scripts/build_chat_kb.py"], check=True)
+
     return 0
 
 
