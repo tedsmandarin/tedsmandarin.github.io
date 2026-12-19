@@ -3,7 +3,7 @@
 (function(){
   var p=location.pathname,nl=document.querySelectorAll('#navlist a');
   [].forEach.call(nl,function(a){
-    var h=a.getAttribute('href');if(!h||h.charAt(0)==='#')return;
+    var h=a.getAttribute('href');if(!h||h.indexOf('#')>-1)return;
     var u=new URL(h,location.href).pathname;
     if(u===p||(u.length>4&&p.indexOf(u)===0&&!/^\/(hk\/|en\/)?$/.test(u)))a.setAttribute('aria-current','page');
   });
