@@ -7489,3 +7489,12 @@ html.dark .btn-gold:visited {
   .nav #navlist>li>a{text-align:center}
   .nav #navlist>li.only-m{display:none}
 }
+/* single-row navigation when the labels fit */
+@media (min-width:1600px){
+  :root:not(:lang(en)){--nav-h:64px}
+  html:not(:lang(en)) .nav #navlist{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0}
+}
+@media (min-width:1780px){
+  :root:lang(en){--nav-h:64px}
+  html:lang(en) .nav #navlist{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:0}
+}
