@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://chat.tedsmandarin.ca https://cloudflareinsights.com https://co-preaching.co-preaching-worker.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' https://chat.tedsmandarin.ca; require-trusted-types-for 'script'; trusted-types teds-sw">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Co-Preaching｜西三一大学三一神学院中文部（加拿大）</title>
-<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/serif-sc-700.woff2?v=20261218f51735" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/serif-sc-700.woff2?v=20261219f88164" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/wenkai-sc-400.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/fonts/fonts-zh.css?v=20261214b" integrity="sha384-gXSIdr4B/UgqAsuNhpe+K+Q7hk43/UI3lWP6i8U5AStF3EJc9HDQdi0HeSqbJHBZ">
+<link rel="stylesheet" href="../../assets/fonts/fonts-zh.css?v=20261214b" integrity="sha384-j22PWgm8pfyVQB+lp+lKNK25DMpv9ymAJNaTG3HaI57FHnHT5+ZAwkK9oL825BhJ">
 <link rel="stylesheet" href="../../assets/style.css?v=20261219r" integrity="sha384-QVSBniN54QslJWCLVfEnMolU+G+BnMdBCAzmDEsOeFdU6Cp0Ixpzb4R7Y3G4DBIY">
 <meta name="description" content="Co-Preaching陪你构思讲道，也陪你聆听讲道。输入经文、日期或主题即可开始，不代写整篇讲章。自带API金钥，可选Claude、Gemini或GPT。">
 <meta name="keywords" content="Co-Preaching,讲道,聆听讲道,解经,AI,三一神学院中文部">
@@ -65,6 +65,7 @@
 <p id="cp-status" class="cp-status" role="status"></p></div></div></section>
 <section class="pg-sec cp-sec"><h2 id="cp-how">四种开始方式</h2><ol class="cp-how"><li><strong>给经文出处</strong>，例如“约翰福音3:16–21”：完整列出经文，附编号，对照中文和合本、原文（希伯来圣经为BHS与七十士译本，新约为NA27）与据原文翻译的英文。</li><li><strong>给日期</strong>：依修订版通用经课（RCL）查找当天经文。</li><li><strong>给主题加“/主题”</strong>：找出3段相关经文，经你同意后再完整列出。</li><li><strong>输入“/brainstorm”</strong>：把脑中的想法告诉它，它从三个角度回应，给你灵感。</li></ol></section>
 <section class="pg-sec cp-sec"><h2 id="cp-opts">七大类功能</h2><p>选定一项功能后，它会把分析方法一步步说出来，并在每一步结合希腊文或希伯来文原文。内容很长时会分几次输出，请回复“继续”。</p><dl class="cp-opts"><dt>选项0：随机</dt><dd>随机选一项功能展开、随机给讲道主题、随机选一段经文。</dd><dt>选项1：解释</dt><dd>语篇分析、历史批判、文学批判、观点批判、社会科学批判、互文阅读、角色扮演、神学传统、圣言诵读、以耶稣为中心的解释等。</dd><dt>选项2：整合式讲道</dt><dd>吸引、教导、劝服、激励四个环节：提问、澄清误解、确定大意、拟题、祷告与行动挑战。</dd><dt>选项3：结构</dt><dd>在两到五个段落中选择，或用叙事式、归纳式、四页式等讲章结构。</dd><dt>选项4：例证</dt><dd>圣经、历史、比喻、名言与新闻故事，可选严肃、感性或轻松的语气。</dd><dt>选项5：应用</dt><dd>按家庭、工作、教育、教会、公共生活分别思考。</dd><dt>选项6：辨识文化偏见</dt><dd>看启蒙、后现代、马克思主义、儒家、佛教、新自由主义如何影响我们读经。</dd><dt>选项7：评估</dt><dd>贴上你写好的讲章，检查逻辑谬误、偏见、论证、连贯清晰与表达风格。</dd></dl><p>完整的指令清单，请在上面输入“/使用指南（简体中文）”或“/tutorial”。</p></section>
+<section class="pg-sec cp-sec"><h2 id="cp-cmds">命令速查表</h2><p>在对话框输入，或点输入框上方的按钮。</p><dl class="cp-opts"><dt>/使用指南（简体中文）、/tutorial</dt><dd>显示完整的选项与指令清单（简体中文）。</dd><dt>/使用指南（繁体中文）</dt><dd>同上，繁体中文版。</dd><dt>主题/主题</dt><dd>把主题写在前面，例如“悲伤与盼望/主题”：找出3段相关经文，经你同意后再完整列出。</dd><dt>/brainstorm</dt><dd>把脑中的想法告诉它，它从三个角度回应。</dd><dt>/r-p</dt><dd>随机给一段经文。</dd><dt>/r-t</dt><dd>随机给一个讲道主题。</dd><dt>/enws</dt><dd>查新闻作例证；请先勾选“允许联网搜索”。</dd><dt>继续</dt><dd>内容较长、分几次输出时，回复“继续”接着看。</dd></dl></section>
 <section class="pg-sec cp-sec"><h2 id="cp-notes">使用须知</h2><ul><li>本工具不替你写整篇讲章，只帮助你解经、构思与检验。</li><li>默认不联网。需要查经课或新闻的指令（如日期查经课、“/enws”），请勾选“允许联网搜索”，否则可能不准确；搜到的内容请自行核对。</li><li>AI会出错，也带着训练数据里的偏见。经文、原文字词、语法、历史背景与引用，请对照可靠的版本与工具书。</li><li>对话只保存在这个浏览器里，不会上传到别处。请勿输入他人的个人资料或辅导记录。</li><li>为保护Co-Preaching的内置指令，当回答大段照抄指令原文时，会被中止。要查看全部选项，请输入“/tutorial”或“/使用指南（简体中文）”。</li><li>这是一个实验性的工具，并不代表西三一大学或三一神学院的官方神学立场。意见与建议请寄<a href="mailto:mandarin.teds@twu.ca">mandarin.teds@twu.ca</a>。</li></ul></section>
     </div></div>
   </div>
