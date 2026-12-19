@@ -7524,3 +7524,6 @@ html.dark .btn-gold:visited {
 .cp-svg{margin:10px 0 14px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:8px;text-align:center}
 .cp-svg svg{max-width:100%;height:auto;max-height:520px}
 .cp-svg .copy-btn{margin-top:8px}
+
+/* 1360–1499px: page content uses the same width as the header, so its left edge lines up with the logo */
+@media (min-width:1360px) and (max-width:1499px){main .wrap,footer .wrap,.issue-bar .wrap{width:min(1240px,calc(100% - 40px))}}
