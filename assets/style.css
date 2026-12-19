@@ -7461,3 +7461,14 @@ html.dark .btn-gold:visited {
 @media (max-width:820px){.cp-layout{grid-template-columns:1fr}.cp-convs{max-height:180px}}
 @media (max-width:640px){.cp-fields{grid-template-columns:1fr}.cp-u{margin-left:0}.cp-b{margin-right:0}.cp-card{padding:18px 16px 16px}}
 @media (min-width:1360px) and (max-width:1439px){html[lang=zh-Hant] .nav ul a{font-size:.875rem!important;padding:8px 3px!important}}
+
+/* Co-Preaching: wider chat */
+.pg.cp{max-width:1320px}
+.cp-layout{grid-template-columns:240px 1fr}
+.cp-log{height:clamp(440px,72vh,860px);padding:16px 20px}
+.cp-u{margin-left:6%}.cp-b{margin-right:0}
+.cp-convs{max-height:clamp(440px,72vh,860px)}
+.cp-card textarea{min-height:120px}
+@media (max-width:640px){.cp-u{margin-left:0}.cp-log{height:70vh;padding:12px}}
+@media (max-width:1180px){.cp-layout{grid-template-columns:1fr}.cp-convs{max-height:150px}}
+.wrap:has(>.pg.cp){max-width:none;margin-left:28px;margin-right:28px}

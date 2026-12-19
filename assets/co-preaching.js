@@ -278,7 +278,7 @@
     key.value = ""; remember.checked = false; say(T.keyForgot);
   });
   send.addEventListener("click", function () { submit(input.value); });
-  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submit(input.value); } });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(input.value); } });
   stop.addEventListener("click", function () { if (ctrl) ctrl.abort(); });
   btnNew.addEventListener("click", function () { if (!busy) newConv(); });
   btnDel.addEventListener("click", function () { if (!busy && cur && window.confirm(T.delAsk)) removeCur(); });
