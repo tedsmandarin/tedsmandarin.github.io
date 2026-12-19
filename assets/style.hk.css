@@ -7396,3 +7396,6 @@ html.dark .btn-gold:visited {
 .ag-video p{margin:0 0 12px}
 .ag-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e2240;border-radius:6px}
 .ag-video .ag-vdl{margin:10px 0 0;font-size:.9375rem}
+/* events list: global h3 top margin pushed the title below the date */
+.ev-list li .ev-t{margin:0!important}
+.ev-list li{align-items:start}
