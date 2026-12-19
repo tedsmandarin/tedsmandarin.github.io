@@ -18,7 +18,7 @@
       http: "出错了：", badKey: "金钥无效或没有权限，请检查金钥和所选的AI是否一致。", tooLong: "这个对话已经很长，请开一个新对话继续。",
       rate: "请求太频繁或额度用完，请稍后再试，或检查你的账户额度。",
       keyForgot: "已清除本浏览器里保存的金钥。", keySaved: "金钥已保存在本浏览器，可随时清除。", noStore: "这个浏览器不允许保存数据，对话在关闭页面后会消失。",
-      welcome: "选择AI、填入你自己的金钥后，输入经文出处（例如：约翰福音3:16–21）、日期、主题加“/主题”，或点选下面的指令。输入 /使用指南（简体中文）可看完整选项。",
+      welcome: "选择AI、填入你自己的金钥后，在下面四个框里任选一个填写（经文出处、日期、主题、头脑风暴），或点选指令。输入 /使用指南（简体中文）可看完整选项。",
       prot: "为保护Co-Preaching的内置指令，这段回答已被中止。要查看全部选项，请输入“/tutorial”或“/使用指南（简体中文）”。",
       model: "模型", chatList: "对话列表", saveNote: "对话只保存在这个浏览器里。"
     },
@@ -31,7 +31,7 @@
       http: "出錯了：", badKey: "金鑰無效或沒有權限，請檢查金鑰和所選的AI是否一致。", tooLong: "這個對話已經很長，請開一個新對話繼續。",
       rate: "請求太頻繁或額度用完，請稍後再試，或檢查你的帳戶額度。",
       keyForgot: "已清除本瀏覽器裡儲存的金鑰。", keySaved: "金鑰已儲存在本瀏覽器，可隨時清除。", noStore: "這個瀏覽器不允許儲存資料，對話在關閉頁面後會消失。",
-      welcome: "選擇AI、填入你自己的金鑰後，輸入經文出處（例如：約翰福音3:16–21）、日期、主題加「/主題」，或點選下面的指令。輸入 /使用指南（繁体中文）可看完整選項。",
+      welcome: "選擇AI、填入你自己的金鑰後，在下面四個框裡任選一個填寫（經文出處、日期、主題、頭腦風暴），或點選指令。輸入 /使用指南（繁体中文）可看完整選項。",
       prot: "為保護Co-Preaching的內置指令，這段回答已被中止。要查看全部選項，請輸入「/tutorial」或「/使用指南（繁体中文）」。",
       model: "模型", chatList: "對話列表", saveNote: "對話只儲存在這個瀏覽器裡。"
     },
@@ -44,7 +44,7 @@
       http: "Something went wrong: ", badKey: "The key is invalid or lacks permission. Check that it matches the AI you selected.", tooLong: "This conversation has become very long. Please start a new one to continue.",
       rate: "Too many requests or your quota is used up. Try again later, or check your account quota.",
       keyForgot: "The key saved in this browser has been removed.", keySaved: "The key is saved in this browser. You can remove it at any time.", noStore: "This browser does not allow saving data, so conversations disappear when you close the page.",
-      welcome: "Choose an AI and enter your own key, then type a passage reference (for example John 3:16–21), a date, a topic followed by /topic, or tap a command below. Type /tutorial to see every option.",
+      welcome: "Choose an AI and enter your own key, then fill in any one of the four boxes below (passage reference, date, topic, or brainstorm), or tap a command. Type /tutorial to see every option.",
       prot: "To protect the Co-Preaching instructions, this answer was stopped. Type /tutorial to see every option.",
       model: "Model", chatList: "Conversations", saveNote: "Conversations are stored only in this browser."
     }
@@ -57,6 +57,7 @@
   };
   var $ = function (id) { return document.getElementById(id); };
   var provider = $("cp-provider"), tier = $("cp-tier"), key = $("cp-key"), remember = $("cp-remember"), forget = $("cp-forget"), searchBox = $("cp-search");
+  var langSel = $("cp-lang"), LH = { zh: "Simplified Chinese", hk: "Traditional Chinese (Hong Kong usage)", en: "English" };
   var log = $("cp-log"), input = $("cp-input"), send = $("cp-send"), stop = $("cp-stop"), status = $("cp-status");
   var list = $("cp-convs"), btnNew = $("cp-new"), btnDelAll = $("cp-delall"), btnDel = $("cp-del"), btnExp = $("cp-exp");
   var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1";
@@ -128,7 +129,7 @@
     if (remember.checked && key.value.trim()) ks[provider.value] = key.value.trim(); else delete ks[provider.value];
     lsSet(LS_K, ks);
   }
-  function saveSettings() { lsSet(LS_S, { provider: provider.value, tier: tier.value, search: searchBox.checked, cur: cur ? cur.id : null }); }
+  function saveSettings() { lsSet(LS_S, { provider: provider.value, tier: tier.value, search: searchBox.checked, lang: langSel.value, cur: cur ? cur.id : null }); }
 
   /* ---- conversations ---- */
   function loadConvs() {
@@ -201,6 +202,11 @@
     });
   }
   function setBusy(b) { busy = b; send.disabled = b; stop.hidden = !b; input.disabled = b; if (!b) input.focus(); }
+  function wire(conv) {
+    var m = conv.messages.map(function (x) { return { role: x.role, content: x.content }; }), last = m[m.length - 1];
+    if (last && last.role === "user" && !/^\s*\/(使用指南|tutorial)/i.test(last.content)) last.content += "\n\n[Reply language: " + (LH[langSel.value] || LH.en) + "]";
+    return m;
+  }
 
   function submit(text) {
     text = (text || "").trim();
@@ -236,7 +242,7 @@
     fetch(API + "/chat", {
       method: "POST", signal: ctrl.signal,
       headers: { "content-type": "application/json", "x-user-key": k },
-      body: JSON.stringify({ provider: conv.provider, tier: conv.tier, search: searchBox.checked, messages: conv.messages })
+      body: JSON.stringify({ provider: conv.provider, tier: conv.tier, search: searchBox.checked, messages: wire(conv) })
     }).then(function (resp) {
       if (!resp.ok) return readErr(resp);
       var reader = resp.body.getReader(), dec = new TextDecoder(), buf = "";
@@ -300,12 +306,24 @@
   btnDel.addEventListener("click", function () { if (!busy && cur && window.confirm(T.delAsk)) removeCur(); });
   btnDelAll.addEventListener("click", function () { if (!busy && window.confirm(T.delAllAsk)) { convs = []; cur = null; saveConvs(); newConv(); } });
   btnExp.addEventListener("click", exportConv);
+  function way(k) {
+    var f = document.querySelector('[data-way="' + k + '"]'), v = f.value.trim(), sfx = f.getAttribute("data-sfx") || "";
+    if (k === "brain") { submit(v ? "/brainstorm\n" + v : "/brainstorm"); f.value = ""; return; }
+    if (!v) { say(T.empty); f.focus(); return; }
+    submit(v + sfx); f.value = "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", function () { way(b.getAttribute("data-go")); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-way]"), function (f) {
+    f.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); way(f.getAttribute("data-way")); } });
+  });
+  langSel.addEventListener("change", saveSettings);
   Array.prototype.forEach.call(document.querySelectorAll("[data-cmd]"), function (b) {
     b.addEventListener("click", function () { submit(b.getAttribute("data-cmd")); });
   });
 
   var s = lsGet(LS_S);
   if (s && MODELS[s.provider]) provider.value = s.provider;
+  langSel.value = (s && LH[s.lang]) ? s.lang : lang;
   if (s && s.search === true) searchBox.checked = true;
   fillTiers();
   if (s && (s.tier === "cheap" || s.tier === "best")) tier.value = s.tier;

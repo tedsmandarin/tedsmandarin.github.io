@@ -7501,3 +7501,14 @@ html.dark .btn-gold:visited {
 .wrap:has(>.pg.cp){width:auto!important;max-width:none!important}
 .nav #navlist .sub,.nav #navlist .sub li,.nav #navlist .sub a{text-align:left}
 @media (min-width:1360px){.nav #navlist>li.nav-mob{display:none}}
+
+/* Co-Preaching: language select + four ways to begin */
+.cp-start{margin:0 0 14px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.cp-langrow{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.cp-langrow label,.cp-way label{font:700 .875rem/1.4 var(--sans);color:var(--navy)}
+.cp-langrow select{padding:6px 10px;border:1px solid var(--navy-3);border-radius:6px;font:inherit;background:#fff}
+.cp-leg{margin:0 0 8px;color:var(--muted);font-size:.875rem}
+.cp-four{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.cp-way{display:grid;grid-template-columns:1fr auto;gap:6px 6px;align-items:center}
+.cp-way label{grid-column:1/-1}
+.cp-way input{min-width:0;box-sizing:border-box;padding:8px 10px;border:1px solid var(--navy-3);border-radius:6px;font:inherit;background:#fff}
