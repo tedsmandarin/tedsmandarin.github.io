@@ -56,7 +56,7 @@
     gpt: { best: "GPT-6.3 Astra", cheap: "GPT-6 Luna" }
   };
   var $ = function (id) { return document.getElementById(id); };
-  var provider = $("cp-provider"), tier = $("cp-tier"), key = $("cp-key"), remember = $("cp-remember"), forget = $("cp-forget");
+  var provider = $("cp-provider"), tier = $("cp-tier"), key = $("cp-key"), remember = $("cp-remember"), forget = $("cp-forget"), searchBox = $("cp-search");
   var log = $("cp-log"), input = $("cp-input"), send = $("cp-send"), stop = $("cp-stop"), status = $("cp-status");
   var list = $("cp-convs"), btnNew = $("cp-new"), btnDelAll = $("cp-delall"), btnDel = $("cp-del"), btnExp = $("cp-exp");
   var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1";
@@ -128,7 +128,7 @@
     if (remember.checked && key.value.trim()) ks[provider.value] = key.value.trim(); else delete ks[provider.value];
     lsSet(LS_K, ks);
   }
-  function saveSettings() { lsSet(LS_S, { provider: provider.value, tier: tier.value, cur: cur ? cur.id : null }); }
+  function saveSettings() { lsSet(LS_S, { provider: provider.value, tier: tier.value, search: searchBox.checked, cur: cur ? cur.id : null }); }
 
   /* ---- conversations ---- */
   function loadConvs() {
@@ -222,7 +222,7 @@
     fetch(API + "/chat", {
       method: "POST", signal: ctrl.signal,
       headers: { "content-type": "application/json", "x-user-key": k },
-      body: JSON.stringify({ provider: conv.provider, tier: conv.tier, messages: conv.messages })
+      body: JSON.stringify({ provider: conv.provider, tier: conv.tier, search: searchBox.checked, messages: conv.messages })
     }).then(function (resp) {
       if (!resp.ok) return readErr(resp);
       var reader = resp.body.getReader(), dec = new TextDecoder(), buf = "";
@@ -270,6 +270,7 @@
   /* ---- wire up ---- */
   provider.addEventListener("change", function () { fillTiers(); loadKeyFor(); if (cur) { cur.provider = provider.value; cur.tier = tier.value; } saveSettings(); });
   tier.addEventListener("change", function () { if (cur) cur.tier = tier.value; saveSettings(); });
+  searchBox.addEventListener("change", saveSettings);
   key.addEventListener("change", saveKey);
   remember.addEventListener("change", function () { saveKey(); if (remember.checked && key.value.trim()) say(T.keySaved); });
   forget.addEventListener("click", function () {
@@ -289,6 +290,7 @@
 
   var s = lsGet(LS_S);
   if (s && MODELS[s.provider]) provider.value = s.provider;
+  if (s && s.search === true) searchBox.checked = true;
   fillTiers();
   if (s && (s.tier === "cheap" || s.tier === "best")) tier.value = s.tier;
   loadKeyFor(); loadConvs();
