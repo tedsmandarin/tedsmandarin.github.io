@@ -19,6 +19,7 @@
       rate: "请求太频繁或额度用完，请稍后再试，或检查你的账户额度。",
       keyForgot: "已清除本浏览器里保存的金钥。", keySaved: "金钥已保存在本浏览器，可随时清除。", noStore: "这个浏览器不允许保存数据，对话在关闭页面后会消失。",
       welcome: "选择AI、填入你自己的金钥后，输入经文出处（例如：约翰福音3:16–21）、日期、主题加“/主题”，或点选下面的指令。输入 /使用指南（简体中文）可看完整选项。",
+      prot: "为保护Co-Preaching的内置指令，这段回答已被中止。要查看全部选项，请输入“/tutorial”或“/使用指南（简体中文）”。",
       model: "模型", chatList: "对话列表", saveNote: "对话只保存在这个浏览器里。"
     },
     hk: {
@@ -31,6 +32,7 @@
       rate: "請求太頻繁或額度用完，請稍後再試，或檢查你的帳戶額度。",
       keyForgot: "已清除本瀏覽器裡儲存的金鑰。", keySaved: "金鑰已儲存在本瀏覽器，可隨時清除。", noStore: "這個瀏覽器不允許儲存資料，對話在關閉頁面後會消失。",
       welcome: "選擇AI、填入你自己的金鑰後，輸入經文出處（例如：約翰福音3:16–21）、日期、主題加「/主題」，或點選下面的指令。輸入 /使用指南（繁体中文）可看完整選項。",
+      prot: "為保護Co-Preaching的內置指令，這段回答已被中止。要查看全部選項，請輸入「/tutorial」或「/使用指南（繁体中文）」。",
       model: "模型", chatList: "對話列表", saveNote: "對話只儲存在這個瀏覽器裡。"
     },
     en: {
@@ -43,6 +45,7 @@
       rate: "Too many requests or your quota is used up. Try again later, or check your account quota.",
       keyForgot: "The key saved in this browser has been removed.", keySaved: "The key is saved in this browser. You can remove it at any time.", noStore: "This browser does not allow saving data, so conversations disappear when you close the page.",
       welcome: "Choose an AI and enter your own key, then type a passage reference (for example John 3:16–21), a date, a topic followed by /topic, or tap a command below. Type /tutorial to see every option.",
+      prot: "To protect the Co-Preaching instructions, this answer was stopped. Type /tutorial to see every option.",
       model: "Model", chatList: "Conversations", saveNote: "Conversations are stored only in this browser."
     }
   }[lang];
@@ -228,7 +231,7 @@
           if (l.indexOf("data:") !== 0) return;
           var j; try { j = JSON.parse(l.slice(5).trim()); } catch (e) { return; }
           if (j.t) { acc += j.t; render(body, acc); log.scrollTop = log.scrollHeight; }
-          else if (j.error) { throw new Error(T.http + j.error); }
+          else if (j.error) { throw new Error(j.error === "protected" ? T.prot : T.http + j.error); }
         });
       }
       function pump() {
