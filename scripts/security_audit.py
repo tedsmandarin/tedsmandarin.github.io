@@ -226,6 +226,50 @@ res = subprocess.run(['node', '-e', node_test_proto], capture_output=True, text=
 if res.returncode != 0:
     fail(f"[Gate 13 Prototype Safety] {res.stderr.strip() or res.stdout.strip()}")
 
+# Gate 14: Give Page Anti-Tamper Integrity Lock (URL allowlist, payee/address lock, QR/step image SHA-256)
+GIVE_PAGES = ['give/index.html', 'hk/give/index.html', 'en/give/index.html']
+ALLOWED_DONATE_URL = 'https://give.twu.ca/donate/give'
+REQUIRED_GIVE_TOKENS = [
+    ALLOWED_DONATE_URL,
+    'Trinity Western University',
+    '22500 University',
+    'V2Y 1Y1',
+    'mandarin.teds@twu.ca',
+]
+GIVE_IMG_SHA256 = {
+    '2026-11/img/image11.webp': 'b4f0a442aad8bbd30e8d0041a303642f27a408c43bafdc3a45a2ac47c6f65f8b',
+    '2026-11/img/image12.webp': '5e2d71a7c4eb33428ba96ced1e85e2442143b9e30e52f5ff79f9cae0a276df8a',
+    '2026-11/img/image13.webp': '95ad0f8a4fa2bd23faaf362903da2e25a9d895af00e5390b404dbf041860c1eb',
+    '2026-11/img/image14.webp': '40b20498546c22847043cdcae0082bafca6a50c8742319a0530d370a133798d0',
+    '2026-11/img/image15.webp': '9bac4562efb9999105bb49ecb83f839385291a2d475e7e36065059cd617bca7b',
+    '2026-11/img/image16.webp': '0601ef91c4423778e43bc0345ac4d99a0f8d94e3cda206188a22bd77388e2db1',
+    '2026-11/img/image17.webp': 'ac8543200e4b84b512b5c259caf4cd30cdecba5f0edced5705faf995bdb9636a',
+}
+for gf in GIVE_PAGES:
+    gpath = gf
+    if not os.path.isfile(gpath):
+        fail(f"[Gate 14 Give Lock] Missing required giving page: {gf}")
+        continue
+    ghtml = open(gpath, encoding='utf-8').read()
+    for tok in REQUIRED_GIVE_TOKENS:
+        if tok not in ghtml:
+            fail(f"[Gate 14 Give Lock] {gf}: missing locked payee/official string {tok!r}")
+    if re.search(r'<form\b', ghtml, re.I):
+        fail(f"[Gate 14 Give Lock] {gf}: unauthorized <form> tag detected on giving page")
+    for href in re.findall(r'href=["\'](https?://[^"\']+)["\']' , ghtml, re.I):
+        hl = href.lower()
+        if any(k in hl for k in ('donate', 'give.', 'paypal', 'stripe', 'gofundme', 'etransfer', 'interac', 'payment')):
+            if href != ALLOWED_DONATE_URL:
+                fail(f"[Gate 14 Give Lock] {gf}: unauthorized payment/donate URL {href!r} (expected {ALLOWED_DONATE_URL!r})")
+for img_rel, expected_sha in GIVE_IMG_SHA256.items():
+    ipath = img_rel
+    if not os.path.isfile(ipath):
+        fail(f"[Gate 14 Give Lock] Missing locked giving image: {img_rel}")
+        continue
+    actual_sha = hashlib.sha256(open(ipath, 'rb').read()).hexdigest()
+    if actual_sha != expected_sha:
+        fail(f"[Gate 14 Give Lock] {img_rel}: SHA-256 mismatch (possible QR/instruction image tampering!)")
+
 if errors:
     print(f"SECURITY AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:
@@ -233,8 +277,8 @@ if errors:
     sys.exit(1)
 
 print(
-    f"SECURITY AUDIT PASSED (13/13 gates): {checked_html} HTML pages (CSP + W3C Trusted Types), "
+    f"SECURITY AUDIT PASSED (14/14 gates): {checked_html} HTML pages (CSP + W3C Trusted Types), "
     f"{verified_sri} SHA-384 SRI hashes, {len(js_files)} strict-mode zero-innerHTML JS files, "
     f"{scanned_secret_files} files secret-scanned, XSS & prototype-safety regression tests, "
-    f"and SHA-pinned CI checks all 100% green!"
+    f"SHA-pinned CI checks, and Give Page anti-tamper lock all 100% green!"
 )

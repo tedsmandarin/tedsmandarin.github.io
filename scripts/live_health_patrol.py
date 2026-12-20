@@ -210,17 +210,47 @@ def main() -> int:
     ext_soft = [r for r in ext_results if r["status"] == "soft"]
     ext_hard = [r for r in ext_results if r["status"] == "hard"]
 
-    total_hard = len(core_hard) + len(ext_hard)
+    # Live anti-tamper check on all 3 giving pages (catches DNS/Cloudflare/CDN hijacking)
+    give_tamper = []
+    for gurl in [
+        "https://tedsmandarin.ca/give/",
+        "https://tedsmandarin.ca/hk/give/",
+        "https://tedsmandarin.ca/en/give/",
+    ]:
+        try:
+            req = urllib.request.Request(gurl, headers={"User-Agent": "TedsMandarinHealthPatrol/1.0"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                body = resp.read().decode("utf-8", errors="ignore")
+            for tok in ("https://give.twu.ca/donate/give", "Trinity Western University", "V2Y 1Y1", "mandarin.teds@twu.ca"):
+                if tok not in body:
+                    give_tamper.append({"url": gurl, "detail": f"MISSING_TOKEN:{tok}"})
+            if re.search(r"<form\b", body, re.I):
+                give_tamper.append({"url": gurl, "detail": "UNAUTHORIZED_FORM_TAG"})
+            for href in re.findall(r'href=["\'](https?://[^"\']+)["\']', body, re.I):
+                hl = href.lower()
+                if any(k in hl for k in ("donate", "give.", "paypal", "stripe", "gofundme", "interac")) and href != "https://give.twu.ca/donate/give":
+                    give_tamper.append({"url": gurl, "detail": f"UNAUTHORIZED_PAYMENT_URL:{href}"})
+        except Exception as exc:
+            give_tamper.append({"url": gurl, "detail": f"FETCH_ERROR:{exc}"})
+
+    total_hard = len(core_hard) + len(ext_hard) + len(give_tamper)
 
     # Build concise Markdown report
     lines = [
         f"## Weekly Site & Link Health Patrol ({now_pt})",
         "",
         f"- **Live Core Endpoints**: {len(core_results) - len(core_hard)}/{len(core_results)} healthy",
+        f"- **Give Page Anti-Tamper Lock**: {'PASS (3/3 live pages intact)' if not give_tamper else f'FAIL ({len(give_tamper)} alert(s))'}",
         f"- **External Links Scanned**: {len(ext_results)} unique URLs across 60 pages "
         f"({len(ext_ok)} OK, {len(ext_soft)} bot-gated/403-429 skipped, **{len(ext_hard)} hard broken**)",
         "",
     ]
+
+    if give_tamper:
+        lines.append("### CRITICAL: Giving Page Anti-Tamper Alert (Immediate Action Required)")
+        for r in give_tamper:
+            lines.append(f"- `{r['detail']}` — {r['url']}")
+        lines.append("")
 
     if core_hard:
         lines.append("### Core Live Site Errors (Action Required)")

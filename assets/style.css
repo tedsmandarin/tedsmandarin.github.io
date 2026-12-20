@@ -7750,3 +7750,22 @@ main a[href^="mailto"],.em-a{white-space:nowrap;overflow-wrap:normal;word-break:
 .em-a+.em-cp{margin-left:6px}
 .copy-btn.em-cp{white-space:nowrap;flex:none}
 .table-wrap th em,.fc em,.org-n,.stat,.gc,.maplink,.pg .ftable td,.pg .ftable th{overflow-wrap:break-word;word-break:normal}
+
+/* Give page: restrained anti-phishing donor security notice */
+.give-intro .gv-safe {
+  margin: 10px 0 0;
+  padding: 10px 16px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+html.dark .give-intro .gv-safe {
+  background: rgba(255, 255, 255, .05);
+  border-color: var(--line);
+  border-left-color: #9cc2ff;
+  color: #e8eef8;
+}
