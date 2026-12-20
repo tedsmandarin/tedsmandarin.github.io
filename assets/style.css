@@ -7676,3 +7676,70 @@ body>footer,footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!impo
 
 /* desktop nav grid: left-align every item so text with and without chevron lines up */
 @media (min-width:1360px){.nav #navlist>li{justify-content:flex-start}.nav #navlist>li>a{text-align:left}}
+
+/* ==========================================================================
+   Mobile Reading Experience Upgrade (2026-12):
+   1. Sticky-header & bottom-tab scroll-padding for clean anchor jumps
+   2. Tighter inner-page top chrome so content starts ~60px higher on phones
+   3. Give hero mobile padding & orphan-free heading balance
+   4. Clean underline-free .ev-jump pill buttons
+   5. 44px minimum touch targets on standalone .copy-btn controls
+   6. Calmer homepage hero bullet rhythm on 375px viewports
+   ========================================================================== */
+html {
+  scroll-padding-top: 84px;
+}
+.ev-jump a,
+.ev-jump a:link,
+.ev-jump a:visited,
+.ev-jump a:hover,
+.ev-jump a:focus-visible {
+  text-decoration: none !important;
+}
+@media (max-width: 1159px) {
+  html {
+    scroll-padding-bottom: 76px;
+  }
+}
+@media (max-width: 768px) {
+  /* Bring real content higher above the fold on mobile inner pages */
+  .backrow {
+    margin-top: 10px;
+  }
+  .backbtn {
+    padding: 9px 14px;
+    font-size: 0.9375rem;
+    min-height: 40px;
+  }
+  main > section.block[style*="padding-top"] {
+    padding-top: 22px !important;
+  }
+  .sec-head {
+    margin-bottom: 18px !important;
+  }
+  /* 44px WCAG 2.5.5 touch targets on copy buttons */
+  .copy-btn:not(.em-cp) {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+  /* Calmer homepage hero bullet indent on narrow phones */
+  #home.hero.slim ul.blurb {
+    padding-left: 1.05em !important;
+  }
+  #home.hero.slim ul.blurb li {
+    line-height: 1.62 !important;
+  }
+  /* Give hero: wider reading measure & orphan-free heading */
+  .give-hero {
+    padding: 24px 18px !important;
+  }
+  .give-hero h2 {
+    font-size: clamp(1.25rem, 5.2vw, 1.5rem) !important;
+    line-height: 1.38 !important;
+    text-wrap: balance;
+  }
+  html:not([lang="en"]) .give-hero .gv-lead {
+    font-size: 1rem !important;
+    line-height: 1.72 !important;
+  }
+}
