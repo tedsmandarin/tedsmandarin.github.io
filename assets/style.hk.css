@@ -7673,3 +7673,6 @@ html.dark {
 
 /* keep the fixed text-size toolbar from covering the copyright line */
 body>footer,footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+
+/* desktop nav grid: left-align every item so text with and without chevron lines up */
+@media (min-width:1360px){.nav #navlist>li{justify-content:flex-start}.nav #navlist>li>a{text-align:left}}
