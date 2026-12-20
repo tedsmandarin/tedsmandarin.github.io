@@ -7769,3 +7769,8 @@ html.dark .give-intro .gv-safe {
   border-left-color: #9cc2ff;
   color: #e8eef8;
 }
+
+/* Audience entry (home): two big doors above the quick links */
+.paths.aud .path b{font-size:1.375rem}
+@media (min-width:769px){.paths.aud+.paths{margin-top:0;padding-top:0}}
+@media (max-width:768px){.paths.aud{padding-bottom:0}.paths.aud+.paths{padding-top:12px}}
