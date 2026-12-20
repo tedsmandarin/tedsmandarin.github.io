@@ -7670,3 +7670,6 @@ html.dark {
     animation-timing-function: ease-out;
   }
 }
+
+/* keep the fixed text-size toolbar from covering the copyright line */
+body>footer,footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
