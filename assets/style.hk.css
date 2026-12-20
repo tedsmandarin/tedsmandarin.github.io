@@ -7774,3 +7774,16 @@ html.dark .give-intro .gv-safe {
 .paths.aud .path b{font-size:1.375rem}
 @media (min-width:769px){.paths.aud+.paths{margin-top:0;padding-top:0}}
 @media (max-width:768px){.paths.aud{padding-bottom:0}.paths.aud+.paths{padding-top:12px}}
+/* Human-readable HTML Site Map (IA4 Ch.8 Supplemental Navigation) */
+.sm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}
+.sm-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.35rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.sm-card h2{margin:0 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--line);font-size:1.0625rem;line-height:1.4;color:var(--navy);font-family:var(--font-serif,inherit)}
+.sm-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.sm-card li a{display:block;padding:.25rem 0;color:var(--ink);text-decoration:none;border-radius:6px;line-height:1.5;transition:color .15s ease}
+.sm-card li a:hover,.sm-card li a:focus-visible{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+html.dark .sm-card{background:rgba(255,255,255,.04);border-color:var(--line);box-shadow:none}
+html.dark .sm-card h2{color:#e3bc68;border-bottom-color:var(--line)}
+html.dark .sm-card li a{color:#e8eef8}
+html.dark .sm-card li a:hover,html.dark .sm-card li a:focus-visible{color:#f6e2b3}
+@media (max-width:960px){.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sm-grid{grid-template-columns:1fr;gap:1rem}.sm-card{padding:1.1rem 1.15rem}.sm-card li a{padding:.4rem 0}}
