@@ -1,0 +1,14 @@
+# Require owner review for donation/giving pages, QR images, and security workflows
+/give/                         @JordanZXWang
+/hk/give/                      @JordanZXWang
+/en/give/                      @JordanZXWang
+/2026-11/img/image11.webp      @JordanZXWang
+/2026-11/img/image12.webp      @JordanZXWang
+/2026-11/img/image13.webp      @JordanZXWang
+/2026-11/img/image14.webp      @JordanZXWang
+/2026-11/img/image15.webp      @JordanZXWang
+/2026-11/img/image16.webp      @JordanZXWang
+/2026-11/img/image17.webp      @JordanZXWang
+/.github/                      @JordanZXWang
+/scripts/security_audit.py     @JordanZXWang
+/scripts/live_health_patrol.py @JordanZXWang
