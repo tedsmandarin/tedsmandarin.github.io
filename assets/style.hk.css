@@ -7527,3 +7527,13 @@ html.dark .btn-gold:visited {
 
 /* 1360–1499px: page content uses the same width as the header, so its left edge lines up with the logo */
 @media (min-width:1360px) and (max-width:1499px){main .wrap,footer .wrap,.issue-bar .wrap{width:min(1240px,calc(100% - 40px))}}
+
+/* footer site navigation: grouped like the header menu (replaces the flat two-column list) */
+.fnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.fnav .fg ul{columns:1!important;margin:0;padding:0;list-style:none}
+.fnav .fg li{margin:0 0 6px;font-size:0.9375rem;line-height:1.5}
+.fnav .fg-t{margin:0 0 8px;font-weight:700;font-size:1rem;color:var(--gold-m)}
+.fnav .fg-t a{color:var(--gold-m);text-decoration:none}
+.fnav .fg-t a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:1001px){.foot-grid>div:last-child .fnav ul{columns:1}}
+@media (max-width:420px){.fnav{grid-template-columns:1fr}}
