@@ -7370,11 +7370,15 @@ html.dark .pg .jump a:not(.jump-x):visited {
 }
 .btn-navy,
 .btn-navy:link,
-.btn-navy:visited,
+.btn-navy:visited {
+  color: #ffffff !important;
+}
 html.dark .btn-navy,
 html.dark .btn-navy:link,
-html.dark .btn-navy:visited {
-  color: #ffffff !important;
+html.dark .btn-navy:visited,
+html.dark .btn-navy:hover,
+html.dark .btn-navy:focus-visible {
+  color: #101622 !important;
 }
 .btn-gold,
 .btn-gold:link,
@@ -7537,3 +7541,132 @@ html.dark .btn-gold:visited {
 .fnav .fg-t a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media (min-width:1001px){.foot-grid>div:last-child .fnav ul{columns:1}}
 @media (max-width:420px){.fnav{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   Helium Upgrade Pass (2026-12):
+   1. Dark Mode WCAG AA+ parity for Academic Events, Give receipt callout,
+      Admissions note, and Editorial banner photos
+   2. Native Cross-Document View Transitions & polished selection/scrollbars
+   ========================================================================== */
+
+/* Dark Mode: Academic Events (/events/, /hk/events/, /en/events/) */
+html.dark .ev-jump a,
+html.dark .ev-jump a:link,
+html.dark .ev-jump a:visited {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html.dark .ev-jump a:hover,
+html.dark .ev-jump a:focus-visible {
+  background: var(--gold-m);
+  color: #101622;
+  border-color: var(--gold-m);
+}
+.ev-jump a:visited {
+  color: var(--navy);
+}
+.ev-jump a:hover,
+.ev-jump a:focus-visible {
+  color: #ffffff;
+}
+html.dark .ev-a {
+  background: var(--card);
+  border-color: var(--line);
+  border-top-color: var(--gold-m);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+}
+html.dark .ev-b {
+  background: rgba(255, 255, 255, .04);
+  border-color: var(--line);
+  border-top-color: #6b8cc7;
+}
+html.dark .ev-a .ev-i,
+html.dark .ev-b .ev-i,
+html.dark .ev-a .ev-m,
+html.dark .ev-b .ev-m {
+  color: var(--ink);
+  opacity: .92;
+}
+html.dark .ev-a .ev-t,
+html.dark .ev-b .ev-t,
+html.dark .ev-a > h2,
+html.dark .ev-b > h2 {
+  color: #f4efe6;
+}
+html.dark .ev-a .ev-d,
+html.dark .ev-b .ev-d {
+  color: var(--gold-m);
+}
+html.dark .ev-a .ev-list,
+html.dark .ev-b .ev-list {
+  border-top-color: rgba(243, 210, 133, .45);
+}
+html.dark .ev-a .ev-list li,
+html.dark .ev-b .ev-list li {
+  border-bottom-color: rgba(255, 255, 255, .12);
+}
+html.dark .ev-a .ev-i a,
+html.dark .ev-a .ev-m a,
+html.dark .ev-b .ev-i a,
+html.dark .ev-b .ev-m a {
+  color: #9cc2ff;
+}
+
+/* Dark Mode: Give tax-receipt callout & admissions requirement note */
+html.dark .give-intro .gv-receipt {
+  background: rgba(215, 171, 84, .12);
+  border-color: rgba(215, 171, 84, .5);
+  border-left-color: var(--gold-m);
+  color: #f4efe6;
+}
+html.dark .give-intro .gv-receipt em {
+  color: var(--gold-m);
+}
+html.dark .req-note {
+  background: rgba(215, 171, 84, .12);
+  border-left-color: var(--gold-m);
+  color: #f4efe6;
+}
+html.dark .req-note b {
+  color: var(--gold-m);
+}
+
+/* Dark Mode: soften bright editorial banner photography */
+html.dark .ed-banner {
+  border-color: var(--line);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .3);
+}
+html.dark .ed-banner img {
+  filter: brightness(.9) contrast(1.04);
+}
+
+/* Refined brand text selection */
+::selection {
+  background: rgba(201, 153, 58, .28);
+  color: #101622;
+}
+html.dark ::selection {
+  background: rgba(232, 195, 106, .34);
+  color: #ffffff;
+}
+
+/* Subtle brand scrollbar styling */
+html {
+  scrollbar-color: rgba(19, 38, 74, .28) transparent;
+}
+html.dark {
+  scrollbar-color: rgba(232, 195, 106, .32) transparent;
+}
+
+/* Progressive Enhancement: Native Cross-Document View Transitions (zero JS) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.18s;
+    animation-timing-function: ease-out;
+  }
+}
