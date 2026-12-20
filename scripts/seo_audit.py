@@ -27,7 +27,7 @@ def display_width(s: str) -> int:
     return sum(2 if ord(c) > 127 else 1 for c in s)
 
 
-SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/', 'apply/', 'info/', 'forum/')
+SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/', 'apply/', 'info/', 'forum/', 'fit/')
 pages = [
     f for f in sorted(glob.glob('**/*.html', recursive=True))
     if not f.startswith(SKIP_PREFIXES) and '404' not in f
