@@ -969,7 +969,7 @@ main .wrap,footer .wrap{width:min(calc(1120px / var(--z)),calc(100% - 40px / var
 
 .tile.raised{background:var(--gold-wash)}.tile.raised strong{color:var(--gold-d)}
 
-.foot-sub a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;word-break:break-all}.foot-sub a:hover{color:#fff}
+.foot-sub a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;word-break:normal;overflow-wrap:break-word}.foot-sub a:hover{color:#fff}
 
 .org{display:flex;flex-direction:column;align-items:center;margin:8px 0 16px}
 .org-n{border:1.5px solid var(--navy);border-radius:14px;padding:12px 24px;font:700 1.125rem var(--serif);color:var(--navy);background:#fff;text-align:center;line-height:1.35}
@@ -7076,7 +7076,7 @@ html:not([lang="en"]) .gv-card p {
 .ag-dl span{margin-left:8px;font-size:.875rem;color:var(--muted)}
 @media(max-width:640px){.ag-pick,.ag-sum{grid-template-columns:1fr}}
 .ag-tbl th{color:var(--ink);font-weight:700}
-html:not([lang="en"]) .ag-guide li,html:not([lang="en"]) .ag-guide p,html:not([lang="en"]) .ag-guide td{word-break:break-all;overflow-wrap:anywhere;line-break:strict;text-wrap:wrap}
+html:not([lang="en"]) .ag-guide li,html:not([lang="en"]) .ag-guide p,html:not([lang="en"]) .ag-guide td{word-break:normal;overflow-wrap:break-word;line-break:strict;text-wrap:wrap}
 .ag-guide ul ul{margin-top:6px}
 .ag-chsi{margin-top:48px;padding-top:8px;border-top:3px solid var(--gold);scroll-margin-top:90px}
 .ag-chsi>h2{font-size:1.5rem;margin:16px 0 12px}
@@ -7743,3 +7743,10 @@ html {
     line-height: 1.72 !important;
   }
 }
+
+/* Line-break policy: Latin words, emails and URLs are never split mid-token unless a single token is wider than its line */
+main a[href^="http"],main .maplink,.maplink{overflow-wrap:break-word;word-break:normal}
+main a[href^="mailto"],.em-a{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.em-a+.em-cp{margin-left:6px}
+.copy-btn.em-cp{white-space:nowrap;flex:none}
+.table-wrap th em,.fc em,.org-n,.stat,.gc,.maplink,.pg .ftable td,.pg .ftable th{overflow-wrap:break-word;word-break:normal}
