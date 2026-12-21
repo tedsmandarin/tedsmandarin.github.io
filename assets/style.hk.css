@@ -7787,3 +7787,15 @@ html.dark .sm-card li a{color:#e8eef8}
 html.dark .sm-card li a:hover,html.dark .sm-card li a:focus-visible{color:#f6e2b3}
 @media (max-width:960px){.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.sm-grid{grid-template-columns:1fr;gap:1rem}.sm-card{padding:1.1rem 1.15rem}.sm-card li a{padding:.4rem 0}}
+
+.gv-voices { margin-top: 28px; }
+.gv-voices h3 { margin: 0 0 6px; font: 700 1.25rem/1.4 var(--serif); color: var(--navy); }
+.gv-v-lead { margin: 0 0 16px; color: var(--ink); }
+.gv-vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.gv-voice { margin: 0; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--r); padding: 18px 20px; box-shadow: var(--sh-1); min-width: 0; }
+.gv-voice p { margin: 0 0 10px; color: var(--ink); font-size: 0.9375rem; line-height: 1.78; }
+html:not([lang="en"]) .gv-voice p { font-family: var(--kai); font-size: 1.0625rem; line-height: 1.86; letter-spacing: 0.015em; text-wrap: wrap; }
+.gv-voice footer { color: var(--muted, #5b6577); font-size: 0.875rem; line-height: 1.5; }
+.gv-v-more { margin: 14px 0 0; color: var(--ink); }
+.gv-v-more a { font-weight: 600; white-space: nowrap; }
+@media (max-width: 820px) { .gv-vgrid { grid-template-columns: 1fr; } }
