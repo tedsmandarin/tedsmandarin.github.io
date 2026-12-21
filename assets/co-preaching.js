@@ -21,7 +21,7 @@
       welcome: "选择AI、填入你自己的金钥后，在下面的“开始方式”里选一项，填写后点“开始”。输入 /使用指南（简体中文）可看完整选项。",
       prot: "为保护Co-Preaching的内置指令，这段回答已被中止。要查看全部选项，请输入“/tutorial”或“/使用指南（简体中文）”。",
       model: "模型", chatList: "对话列表", saveNote: "对话只保存在这个浏览器里。",
-      copy: "复制", copied: "已复制", regen: "重新生成", edit: "编辑并重发", renameAsk: "输入新的对话名称：", ctxSaved: "预设已保存（仅本浏览器）。", ctxCleared: "已清除预设。", fileBad: "仅支持纯文本文件（.txt/.md/.csv/.srt/.vtt），单个不超过100KB，最多3个。", filePrefix: "【附件：", noMatch: "没有匹配的对话。", starters: [
+      copy: "复制", copied: "已复制", regen: "重新生成", edit: "编辑并重发", renameAsk: "输入新的对话名称：", ctxSaved: "预设已保存（仅本浏览器）。", ctxCleared: "已清除预设。", fileBad: "仅支持纯文本文件（.txt/.md/.csv/.srt/.vtt），单个不超过100KB，最多10个。", filePrefix: "【附件：", noMatch: "没有匹配的对话。", starters: [
         ["约翰福音3:16–21", "完整列出和合本、原文与英译", "约翰福音3:16–21"],
         ["主题：悲伤与盼望", "先找出3段相关经文供选择", "悲伤与盼望/主题"],
         ["随机一段经文", "由Co-Preaching随机挑选经文", "/r-p"],
@@ -40,7 +40,7 @@
       welcome: "選擇AI、填入你自己的金鑰後，在下面的「開始方式」裡選一項，填寫後點「開始」。輸入 /使用指南（繁体中文）可看完整選項。",
       prot: "為保護Co-Preaching的內置指令，這段回答已被中止。要查看全部選項，請輸入「/tutorial」或「/使用指南（繁体中文）」。",
       model: "模型", chatList: "對話列表", saveNote: "對話只儲存在這個瀏覽器裡。",
-      copy: "複製", copied: "已複製", regen: "重新產生", edit: "編輯並重發", renameAsk: "輸入新的對話名稱：", ctxSaved: "預設已儲存（僅本瀏覽器）。", ctxCleared: "已清除預設。", fileBad: "僅支援純文字檔案（.txt/.md/.csv/.srt/.vtt），單個不超過100KB，最多3個。", filePrefix: "【附件：", noMatch: "沒有符合的對話。", starters: [
+      copy: "複製", copied: "已複製", regen: "重新產生", edit: "編輯並重發", renameAsk: "輸入新的對話名稱：", ctxSaved: "預設已儲存（僅本瀏覽器）。", ctxCleared: "已清除預設。", fileBad: "僅支援純文字檔案（.txt/.md/.csv/.srt/.vtt），單個不超過100KB，最多10個。", filePrefix: "【附件：", noMatch: "沒有符合的對話。", starters: [
         ["約翰福音3:16–21", "完整列出和合本、原文與英譯", "約翰福音3:16–21"],
         ["主題：悲傷與盼望", "先找出3段相關經文供選擇", "悲傷與盼望/主題"],
         ["隨機一段經文", "由Co-Preaching隨機挑選經文", "/r-p"],
@@ -59,7 +59,7 @@
       welcome: "Choose an AI and enter your own key, then pick a way to begin below, fill it in, and press Start. Type /tutorial to see every option.",
       prot: "To protect the Co-Preaching instructions, this answer was stopped. Type /tutorial to see every option.",
       model: "Model", chatList: "Conversations", saveNote: "Conversations are stored only in this browser.",
-      copy: "Copy", copied: "Copied", regen: "Regenerate", edit: "Edit & resend", renameAsk: "Enter a new title for this conversation:", ctxSaved: "Context saved (this browser only).", ctxCleared: "Context cleared.", fileBad: "Plain-text files only (.txt/.md/.csv/.srt/.vtt), max 100 KB each, up to 3 files.", filePrefix: "[Attachment: ", noMatch: "No matching conversations.", starters: [
+      copy: "Copy", copied: "Copied", regen: "Regenerate", edit: "Edit & resend", renameAsk: "Enter a new title for this conversation:", ctxSaved: "Context saved (this browser only).", ctxCleared: "Context cleared.", fileBad: "Plain-text files only (.txt/.md/.csv/.srt/.vtt), max 100 KB each, up to 10 files.", filePrefix: "[Attachment: ", noMatch: "No matching conversations.", starters: [
         ["John 3:16–21", "Show CUV, Greek/Hebrew, and literal English", "John 3:16–21"],
         ["Topic: Grief and hope", "Find 3 relevant passages first", "Grief and hope/topic"],
         ["Random passage", "Let Co-Preaching pick a text", "/r-p"],
@@ -68,9 +68,9 @@
     }
   }[lang];
   var X = {
-    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过4MB）；最多3个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。" },
-    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過4MB）；最多3個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。" },
-    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 4 MB each); up to 3 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read." }
+    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。" },
+    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。" },
+    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read." }
   }[lang];
   Object.keys(X).forEach(function (k) { T[k] = X[k]; });
 
@@ -88,7 +88,7 @@
   var ctxText = $("cp-ctx-text"), ctxSave = $("cp-ctx-save"), ctxClear = $("cp-ctx-clear"), ctxStatus = $("cp-ctx-status");
   var fileIn = $("cp-file"), btnAttach = $("cp-attach"), fileChips = $("cp-files");
   var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1";
-  var MAX_CONVS = 60, MAX_FILES = 3, MAX_FILE_BYTES = 102400, MAX_BIN_BYTES = 4194304, MAX_DOCX_BYTES = 3145728, MAX_DOC_CHARS = 150000, relayFiles = false;
+  var MAX_CONVS = 60, MAX_FILES = 10, MAX_BIN_TOTAL = 31457280, MAX_FILE_BYTES = 102400, MAX_BIN_BYTES = 15728640, MAX_DOCX_BYTES = 3145728, MAX_DOC_CHARS = 150000, relayFiles = false;
   var convs = [], cur = null, busy = false, ctrl = null, storeOK = true, attachments = [];
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
@@ -505,6 +505,7 @@
       var isText = /^(txt|md|csv|srt|vtt)$/.test(ext), isDocx = ext === "docx";
       var mime = ext === "pdf" ? "application/pdf" : ext === "png" ? "image/png" : /^jpe?g$/.test(ext) ? "image/jpeg" : ext === "webp" ? "image/webp" : ext === "gif" ? "image/gif" : "";
       if (attachments.length >= MAX_FILES || !(isText || isDocx || mime) || (isText && f.size > MAX_FILE_BYTES) || (isDocx && f.size > MAX_DOCX_BYTES) || (mime && f.size > MAX_BIN_BYTES)) { say(T.fileBad2); return; }
+      if (mime && attachments.reduce(function (n, x) { return n + (x.size || 0); }, 0) + f.size > MAX_BIN_TOTAL) { say(T.fileBad2); return; }
       if (mime && !relayFiles) { say(T.fileNoRelay); return; }
       var r = new FileReader();
       r.onerror = function () { say(T.fileBad2); };
@@ -513,7 +514,7 @@
         r.readAsText(f, "utf-8");
       } else {
         r.onload = function () {
-          if (mime) { attachments.push({ name: f.name, mime: mime, data: b64(r.result) }); renderFiles(); say(""); return; }
+          if (mime) { attachments.push({ name: f.name, mime: mime, size: f.size, data: b64(r.result) }); renderFiles(); say(""); return; }
           docxText(r.result).then(function (t) {
             if (!t) throw new Error("empty");
             if (t.length > MAX_DOC_CHARS) { say(T.fileBig); return; }
