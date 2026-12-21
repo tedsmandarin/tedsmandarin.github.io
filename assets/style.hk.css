@@ -7835,3 +7835,27 @@ html.dark .gv-voices { background: rgba(255,255,255,.04); }
 body{font-kerning:normal;font-optical-sizing:auto}
 h1,h2,h3,.serif{font-optical-sizing:auto}
 .ftable td{font-variant-numeric:tabular-nums}
+/* Co-Preaching GPTs-parity controls (starters, context, attachments, search, message actions) */
+.cp-ctx{margin:12px 0 8px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.cp-ctx summary{cursor:pointer;font:600 .9375rem/1.4 var(--sans);color:var(--navy);list-style-position:outside}
+.cp-ctx textarea{margin-top:8px;min-height:64px}
+.cp-ctx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.cp-search-conv{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font:400 .875rem/1.4 var(--sans);color:var(--ink)}
+.cp-attach-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.cp-attach-row .cp-lab{margin:0}
+.cp-file-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.cp-file-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;font-size:.8125rem;color:var(--navy)}
+.cp-file-chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:0 2px}
+.cp-file-chip button:hover{color:#8a2a1f}
+.cp-starters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.cp-starter{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;text-align:left;cursor:pointer;color:var(--ink);font:400 .875rem/1.45 var(--sans);transition:border-color .15s ease,background .15s ease}
+.cp-starter strong{color:var(--navy);font-size:.9375rem}
+.cp-starter span{color:var(--muted);font-size:.8125rem}
+.cp-starter:hover,.cp-starter:focus-visible{border-color:var(--navy);background:#f6f8fc}
+.cp-msg-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cp-msg-acts .copy-btn{font-size:.75rem;padding:4px 10px;min-height:28px}
+html.dark .cp-ctx,html.dark .cp-search-conv,html.dark .cp-starter{background:rgba(255,255,255,.04);border-color:var(--line);color:#e8eef8}
+html.dark .cp-ctx summary,html.dark .cp-starter strong{color:#e3bc68}
+html.dark .cp-starter:hover,html.dark .cp-starter:focus-visible{border-color:#e3bc68;background:rgba(255,255,255,.08)}
+html.dark .cp-file-chip{background:rgba(255,255,255,.07);border-color:var(--line);color:#f6e2b3}
+@media (max-width:640px){.cp-starters{grid-template-columns:1fr}}

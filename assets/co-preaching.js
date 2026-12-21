@@ -12,7 +12,7 @@
     zh: {
       best: "最强", cheap: "最便宜", newChat: "新对话", untitled: "新对话", none: "还没有对话。写下第一句话，就会出现在这里。",
       del: "删除", delThis: "删除这个对话", delAll: "清空全部对话", delAsk: "确定删除这个对话？删除后无法恢复。", delAllAsk: "确定清空这个浏览器里的全部对话？删除后无法恢复。",
-      exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", svgDl: "下載SVG", svgDl: "下载SVG", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
+      exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", svgDl: "下载SVG", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
       keyMissing: "请先在上方填入你的API金钥。", empty: "请先输入内容。",
       netErr: "无法连上服务。请检查网络；在部分网络环境，例如中国大陆，可能无法使用。",
       http: "出错了：", badKey: "金钥无效或没有权限，请检查金钥和所选的AI是否一致。", tooLong: "这个对话已经很长，请开一个新对话继续。",
@@ -20,7 +20,13 @@
       keyForgot: "已清除本浏览器里保存的金钥。", keySaved: "金钥已保存在本浏览器，可随时清除。", noStore: "这个浏览器不允许保存数据，对话在关闭页面后会消失。",
       welcome: "选择AI、填入你自己的金钥后，在下面的“开始方式”里选一项，填写后点“开始”。输入 /使用指南（简体中文）可看完整选项。",
       prot: "为保护Co-Preaching的内置指令，这段回答已被中止。要查看全部选项，请输入“/tutorial”或“/使用指南（简体中文）”。",
-      model: "模型", chatList: "对话列表", saveNote: "对话只保存在这个浏览器里。"
+      model: "模型", chatList: "对话列表", saveNote: "对话只保存在这个浏览器里。",
+      copy: "复制", copied: "已复制", regen: "重新生成", edit: "编辑并重发", renameAsk: "输入新的对话名称：", ctxSaved: "预设已保存（仅本浏览器）。", ctxCleared: "已清除预设。", fileBad: "仅支持纯文本文件（.txt/.md/.csv/.srt/.vtt），单个不超过100KB，最多3个。", filePrefix: "【附件：", noMatch: "没有匹配的对话。", starters: [
+        ["约翰福音3:16–21", "完整列出和合本、原文与英译", "约翰福音3:16–21"],
+        ["主题：悲伤与盼望", "先找出3段相关经文供选择", "悲伤与盼望/主题"],
+        ["随机一段经文", "由Co-Preaching随机挑选经文", "/r-p"],
+        ["使用指南", "查看全部选项与命令清单", "/使用指南（简体中文）"]
+      ]
     },
     hk: {
       best: "最強", cheap: "最便宜", newChat: "新對話", untitled: "新對話", none: "還沒有對話。寫下第一句話，就會出現在這裡。",
@@ -33,7 +39,13 @@
       keyForgot: "已清除本瀏覽器裡儲存的金鑰。", keySaved: "金鑰已儲存在本瀏覽器，可隨時清除。", noStore: "這個瀏覽器不允許儲存資料，對話在關閉頁面後會消失。",
       welcome: "選擇AI、填入你自己的金鑰後，在下面的「開始方式」裡選一項，填寫後點「開始」。輸入 /使用指南（繁体中文）可看完整選項。",
       prot: "為保護Co-Preaching的內置指令，這段回答已被中止。要查看全部選項，請輸入「/tutorial」或「/使用指南（繁体中文）」。",
-      model: "模型", chatList: "對話列表", saveNote: "對話只儲存在這個瀏覽器裡。"
+      model: "模型", chatList: "對話列表", saveNote: "對話只儲存在這個瀏覽器裡。",
+      copy: "複製", copied: "已複製", regen: "重新產生", edit: "編輯並重發", renameAsk: "輸入新的對話名稱：", ctxSaved: "預設已儲存（僅本瀏覽器）。", ctxCleared: "已清除預設。", fileBad: "僅支援純文字檔案（.txt/.md/.csv/.srt/.vtt），單個不超過100KB，最多3個。", filePrefix: "【附件：", noMatch: "沒有符合的對話。", starters: [
+        ["約翰福音3:16–21", "完整列出和合本、原文與英譯", "約翰福音3:16–21"],
+        ["主題：悲傷與盼望", "先找出3段相關經文供選擇", "悲傷與盼望/主題"],
+        ["隨機一段經文", "由Co-Preaching隨機挑選經文", "/r-p"],
+        ["使用指南", "檢視全部選項與指令清單", "/使用指南（繁体中文）"]
+      ]
     },
     en: {
       best: "Best", cheap: "Cheapest", newChat: "New conversation", untitled: "New conversation", none: "No conversations yet. Send a first message and it will appear here.",
@@ -46,7 +58,13 @@
       keyForgot: "The key saved in this browser has been removed.", keySaved: "The key is saved in this browser. You can remove it at any time.", noStore: "This browser does not allow saving data, so conversations disappear when you close the page.",
       welcome: "Choose an AI and enter your own key, then pick a way to begin below, fill it in, and press Start. Type /tutorial to see every option.",
       prot: "To protect the Co-Preaching instructions, this answer was stopped. Type /tutorial to see every option.",
-      model: "Model", chatList: "Conversations", saveNote: "Conversations are stored only in this browser."
+      model: "Model", chatList: "Conversations", saveNote: "Conversations are stored only in this browser.",
+      copy: "Copy", copied: "Copied", regen: "Regenerate", edit: "Edit & resend", renameAsk: "Enter a new title for this conversation:", ctxSaved: "Context saved (this browser only).", ctxCleared: "Context cleared.", fileBad: "Plain-text files only (.txt/.md/.csv/.srt/.vtt), max 100 KB each, up to 3 files.", filePrefix: "[Attachment: ", noMatch: "No matching conversations.", starters: [
+        ["John 3:16–21", "Show CUV, Greek/Hebrew, and literal English", "John 3:16–21"],
+        ["Topic: Grief and hope", "Find 3 relevant passages first", "Grief and hope/topic"],
+        ["Random passage", "Let Co-Preaching pick a text", "/r-p"],
+        ["Tutorial", "See every option and command", "/tutorial"]
+      ]
     }
   }[lang];
 
@@ -60,8 +78,12 @@
   var langSel = $("cp-lang"), LH = { zh: "Simplified Chinese", hk: "Traditional Chinese (Hong Kong usage)", en: "English" };
   var log = $("cp-log"), input = $("cp-input"), send = $("cp-send"), stop = $("cp-stop"), status = $("cp-status");
   var list = $("cp-convs"), btnNew = $("cp-new"), btnDelAll = $("cp-delall"), btnDel = $("cp-del"), btnExp = $("cp-exp");
-  var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1";
-  var MAX_CONVS = 60, convs = [], cur = null, busy = false, ctrl = null, storeOK = true;
+  var btnExpMd = $("cp-exp-md"), btnRename = $("cp-rename"), searchConv = $("cp-search-conv");
+  var ctxText = $("cp-ctx-text"), ctxSave = $("cp-ctx-save"), ctxClear = $("cp-ctx-clear"), ctxStatus = $("cp-ctx-status");
+  var fileIn = $("cp-file"), btnAttach = $("cp-attach"), fileChips = $("cp-files");
+  var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1";
+  var MAX_CONVS = 60, MAX_FILES = 3, MAX_FILE_BYTES = 102400;
+  var convs = [], cur = null, busy = false, ctrl = null, storeOK = true, attachments = [];
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   function say(m) { status.textContent = m || ""; }
@@ -205,7 +227,13 @@
   function renderList() {
     while (list.firstChild) list.removeChild(list.firstChild);
     if (!convs.length) { list.appendChild(el("li", "cp-empty", T.none)); return; }
-    convs.forEach(function (c) {
+    var q = searchConv ? searchConv.value.trim().toLowerCase() : "";
+    var shown = q ? convs.filter(function (c) {
+      if ((c.title || "").toLowerCase().indexOf(q) >= 0) return true;
+      return c.messages.some(function (m) { return (m.content || "").toLowerCase().indexOf(q) >= 0; });
+    }) : convs;
+    if (!shown.length) { list.appendChild(el("li", "cp-empty", T.noMatch)); return; }
+    shown.forEach(function (c) {
       var li = el("li", c === cur ? "on" : "");
       var b = el("button", "cp-conv", c.title || T.untitled); b.type = "button";
       if (c === cur) b.setAttribute("aria-current", "true");
@@ -213,17 +241,62 @@
       li.appendChild(b); list.appendChild(li);
     });
   }
+  function renderStarters() {
+    var grid = el("div", "cp-starters");
+    T.starters.forEach(function (s) {
+      var b = el("button", "cp-starter"); b.type = "button";
+      b.appendChild(el("strong", "", s[0]));
+      b.appendChild(el("span", "", s[1]));
+      b.addEventListener("click", function () { submit(s[2]); });
+      grid.appendChild(b);
+    });
+    return grid;
+  }
+  function copyText(text, btn) {
+    function done() { var old = btn.textContent; btn.textContent = T.copied; setTimeout(function () { btn.textContent = old; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(function () {});
+  }
+  function regenerateLast() {
+    if (busy || !cur || cur.messages.length < 2) return;
+    var last = cur.messages[cur.messages.length - 1];
+    if (last.role === "assistant") cur.messages.pop();
+    var prev = cur.messages[cur.messages.length - 1];
+    if (!prev || prev.role !== "user") return;
+    cur.messages.pop(); saveConvs(); renderLog();
+    submit(prev.content);
+  }
   function renderLog() {
     while (log.firstChild) log.removeChild(log.firstChild);
-    if (!cur || !cur.messages.length) { log.appendChild(el("p", "cp-note", T.welcome)); return; }
-    cur.messages.forEach(function (m) { addMsg(m.role === "user" ? "user" : "bot", m.content); });
+    if (!cur || !cur.messages.length) { log.appendChild(el("p", "cp-note", T.welcome)); log.appendChild(renderStarters()); return; }
+    var lastBotIdx = -1;
+    cur.messages.forEach(function (m, i) { if (m.role === "assistant") lastBotIdx = i; });
+    cur.messages.forEach(function (m, i) {
+      addMsg(m.role === "user" ? "user" : "bot", m.content, i === lastBotIdx);
+    });
   }
-  function addMsg(who, text) {
+  function addMsg(who, text, isLastBot) {
     var wrap = el("div", "cp-msg " + (who === "user" ? "cp-u" : "cp-b"));
     wrap.appendChild(el("b", "cp-who", who === "user" ? T.you : T.bot));
     var body = el("div", "cp-body");
     if (who === "user") body.textContent = text; else render(body, text);
-    wrap.appendChild(body); log.appendChild(wrap); log.scrollTop = log.scrollHeight;
+    wrap.appendChild(body);
+    if (text && text !== T.thinking) {
+      var acts = el("div", "cp-msg-acts");
+      var bc = el("button", "copy-btn", T.copy); bc.type = "button";
+      bc.addEventListener("click", function () { copyText(text, bc); });
+      acts.appendChild(bc);
+      if (who === "bot" && isLastBot) {
+        var br = el("button", "copy-btn", T.regen); br.type = "button";
+        br.addEventListener("click", regenerateLast);
+        acts.appendChild(br);
+      } else if (who === "user") {
+        var be = el("button", "copy-btn", T.edit); be.type = "button";
+        be.addEventListener("click", function () { if (!busy) { input.value = text; input.focus(); } });
+        acts.appendChild(be);
+      }
+      wrap.appendChild(acts);
+    }
+    log.appendChild(wrap); log.scrollTop = log.scrollHeight;
     return body;
   }
   function removeCur() {
@@ -243,15 +316,24 @@
     });
   }
   function setBusy(b) { busy = b; send.disabled = b; stop.hidden = !b; input.disabled = b; if (!b) input.focus(); }
+  function getCtx() { var c = lsGet(LS_X); return typeof c === "string" ? c.trim() : ""; }
   function wire(conv) {
     var m = conv.messages.map(function (x) { return { role: x.role, content: x.content }; }), last = m[m.length - 1];
-    if (last && last.role === "user" && !/^\s*\/(使用指南|tutorial)/i.test(last.content)) last.content += "\n\n[Reply language: " + (LH[langSel.value] || LH.en) + "]";
+    if (last && last.role === "user" && !/^\s*\/(使用指南|tutorial)/i.test(last.content)) {
+      var ctx = getCtx();
+      if (ctx) last.content += "\n\n[Preacher context: " + ctx + "]";
+      last.content += "\n\n[Reply language: " + (LH[langSel.value] || LH.en) + "]";
+    }
     return m;
   }
 
   function submit(text) {
     text = (text || "").trim();
     if (busy) return;
+    if (attachments.length) {
+      var attText = attachments.map(function (a) { return T.filePrefix + a.name + "\n" + a.text; }).join("\n\n");
+      text = (text ? text + "\n\n" : "") + attText;
+    }
     if (!text) { say(T.empty); return; }
     var k = key.value.trim();
     if (!k) { say(T.keyMissing); key.focus(); return; }
@@ -262,7 +344,9 @@
     if (!cur.title) cur.title = titleOf(text);
     if (cur.fresh) { delete cur.fresh; convs.unshift(cur); }
     cur.updated = Date.now(); saveConvs(); renderList();
+    var oldSt = log.querySelector(".cp-starters"); if (oldSt) log.removeChild(oldSt);
     if (log.querySelector(".cp-note")) log.removeChild(log.querySelector(".cp-note"));
+    attachments = []; renderFiles();
     addMsg("user", text); input.value = "";
     var conv = cur, body = addMsg("bot", T.thinking), acc = "", failed = null;
     var shown = 0, raf = 0, t0 = Date.now(), waitTimer = setInterval(function () {
@@ -311,7 +395,7 @@
       failed = (e && e.message && e.name !== "TypeError") ? e.message : T.netErr;
     }).then(function () {
       finish(); if (acc && !failed && !(ctrl && ctrl.signal.aborted)) { render(body, acc); log.scrollTop = log.scrollHeight; }
-      if (acc) { conv.messages.push({ role: "assistant", content: acc }); conv.updated = Date.now(); saveConvs(); renderList(); }
+      if (acc) { conv.messages.push({ role: "assistant", content: acc }); conv.updated = Date.now(); saveConvs(); renderList(); if (!failed && !(ctrl && ctrl.signal.aborted)) renderLog(); }
       else {
         conv.messages.pop();
         if (!conv.messages.length) { convs = convs.filter(function (c) { return c !== conv; }); conv.fresh = true; conv.title = ""; }
@@ -322,11 +406,38 @@
     });
   }
 
+  function renderFiles() {
+    if (!fileChips) return;
+    while (fileChips.firstChild) fileChips.removeChild(fileChips.firstChild);
+    attachments.forEach(function (a, i) {
+      var chip = el("span", "cp-file-chip");
+      chip.appendChild(el("span", "", a.name));
+      var x = el("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", T.del + " " + a.name);
+      x.addEventListener("click", function () { attachments.splice(i, 1); renderFiles(); });
+      chip.appendChild(x); fileChips.appendChild(chip);
+    });
+  }
+  function handleFiles(fileList) {
+    var arr = Array.prototype.slice.call(fileList || []);
+    arr.forEach(function (f) {
+      if (attachments.length >= MAX_FILES || f.size > MAX_FILE_BYTES || !/\.(txt|md|csv|srt|vtt)$/i.test(f.name)) { say(T.fileBad); return; }
+      var r = new FileReader();
+      r.onload = function () { attachments.push({ name: f.name, text: String(r.result || "") }); renderFiles(); say(""); };
+      r.readAsText(f, "utf-8");
+    });
+  }
   function exportConv() {
     if (!cur || !cur.messages.length) return;
     var out = cur.messages.map(function (m) { return (m.role === "user" ? T.you : T.bot) + "\n" + m.content; }).join("\n\n----\n\n");
     var a = el("a"); var url = URL.createObjectURL(new Blob([out], { type: "text/plain;charset=utf-8" }));
     a.href = url; a.download = "co-preaching-" + new Date().toISOString().slice(0, 10) + ".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function exportConvMd() {
+    if (!cur || !cur.messages.length) return;
+    var out = "# " + (cur.title || T.untitled) + "\n\n" + cur.messages.map(function (m) { return "## " + (m.role === "user" ? T.you : T.bot) + "\n\n" + m.content; }).join("\n\n---\n\n");
+    var a = el("a"); var url = URL.createObjectURL(new Blob([out], { type: "text/markdown;charset=utf-8" }));
+    a.href = url; a.download = "co-preaching-" + new Date().toISOString().slice(0, 10) + ".md";
     document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
@@ -347,6 +458,22 @@
   btnDel.addEventListener("click", function () { if (!busy && cur && window.confirm(T.delAsk)) removeCur(); });
   btnDelAll.addEventListener("click", function () { if (!busy && window.confirm(T.delAllAsk)) { convs = []; cur = null; saveConvs(); newConv(); } });
   btnExp.addEventListener("click", exportConv);
+  if (btnExpMd) btnExpMd.addEventListener("click", exportConvMd);
+  if (btnRename) btnRename.addEventListener("click", function () {
+    if (busy || !cur) return;
+    var name = window.prompt(T.renameAsk, cur.title || "");
+    if (name !== null && name.trim()) { cur.title = name.trim().slice(0, 60); saveConvs(); renderList(); }
+  });
+  if (searchConv) searchConv.addEventListener("input", renderList);
+  if (btnAttach && fileIn) {
+    btnAttach.addEventListener("click", function () { fileIn.click(); });
+    fileIn.addEventListener("change", function () { handleFiles(fileIn.files); fileIn.value = ""; });
+  }
+  if (ctxText) {
+    ctxText.value = getCtx();
+    if (ctxSave) ctxSave.addEventListener("click", function () { lsSet(LS_X, ctxText.value.trim()); if (ctxStatus) ctxStatus.textContent = T.ctxSaved; });
+    if (ctxClear) ctxClear.addEventListener("click", function () { ctxText.value = ""; lsSet(LS_X, ""); if (ctxStatus) ctxStatus.textContent = T.ctxCleared; });
+  }
   var fromSel = $("cp-from"), fromIn = $("cp-from-in"), fnSel = $("cp-fn");
   function syncFrom() {
     var o = fromSel.options[fromSel.selectedIndex], c = o.getAttribute("data-cmd");
