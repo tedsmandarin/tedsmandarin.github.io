@@ -833,7 +833,7 @@
   var s = lsGet(LS_S);
   if (s && MODELS[s.provider]) provider.value = s.provider;
   langSel.value = (s && LH[s.lang]) ? s.lang : lang;
-  if (s && s.search === true) searchBox.checked = true;
+  searchBox.checked = !(s && s.search === false);
   fillTiers();
   if (s && (s.tier === "cheap" || s.tier === "best")) tier.value = s.tier;
   loadKeyFor(); loadConvs();
