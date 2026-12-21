@@ -68,9 +68,9 @@
     }
   }[lang];
   var X = {
-    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", searching: "正在联网搜索", searchFail: "联网搜索没有成功，这段回答可能不是最新的。", sources: "来源", addFiles: "添加文件或图片", addDir: "添加文件夹", attachLbl: "附件", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
-    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", searching: "正在聯網搜尋", searchFail: "聯網搜尋沒有成功，這段回答可能不是最新的。", sources: "來源", addFiles: "新增檔案或圖片", addDir: "新增資料夾", attachLbl: "附件", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
-    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", searching: "Searching the web", searchFail: "The web search did not work, so this answer may not be up to date.", sources: "Sources", addFiles: "Add files or photos", addDir: "Add folder", attachLbl: "Attach", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
+    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", searching: "正在联网搜索", libOpen: "我的资料库", libEmpty: "资料库还是空的。先上传一份讲章或笔记，点文件旁边的“存入资料库”。", libAdd: "存入资料库", libUse: "带上", libDel: "删除", libSaved: "已存入资料库。", libFull: "资料库已满（最多20份，合计不超过40万字），请先删除一些。", libNote: "资料只保存在这个浏览器里，只收文字类文件。带上的内容会随提问发给你选的AI，按字数消耗额度。", libChars: "字", libClose: "关闭", canvasOpen: "在编辑区打开", canvasTitle: "编辑区", canvasSave: "保存到对话", canvasClose: "关闭", canvasMd: "下载（.md）", canvasSaved: "已保存到对话，之后的提问会以修改后的版本为准。", canvasChars: "字", searchFail: "联网搜索没有成功，这段回答可能不是最新的。", sources: "来源", addFiles: "添加文件或图片", addDir: "添加文件夹", attachLbl: "附件", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
+    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", searching: "正在聯網搜尋", libOpen: "我的資料庫", libEmpty: "資料庫還是空的。先上傳一份講章或筆記，點檔案旁邊的「存入資料庫」。", libAdd: "存入資料庫", libUse: "帶上", libDel: "刪除", libSaved: "已存入資料庫。", libFull: "資料庫已滿（最多20份，合計不超過40萬字），請先刪除一些。", libNote: "資料只儲存在這個瀏覽器裡，只收文字類檔案。帶上的內容會隨提問發給你選的AI，按字數消耗額度。", libChars: "字", libClose: "關閉", canvasOpen: "在編輯區開啟", canvasTitle: "編輯區", canvasSave: "儲存到對話", canvasClose: "關閉", canvasMd: "下載（.md）", canvasSaved: "已儲存到對話，之後的提問會以修改後的版本為準。", canvasChars: "字", searchFail: "聯網搜尋沒有成功，這段回答可能不是最新的。", sources: "來源", addFiles: "新增檔案或圖片", addDir: "新增資料夾", attachLbl: "附件", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
+    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", searching: "Searching the web", libOpen: "My library", libEmpty: "Your library is empty. Upload a draft or notes first, then press “Save to library” beside the file.", libAdd: "Save to library", libUse: "Attach", libDel: "Delete", libSaved: "Saved to your library.", libFull: "The library is full (up to 20 items and 400,000 characters in all). Please delete some first.", libNote: "Items stay in this browser only, and only text files are kept. What you attach is sent to the AI you chose with your question and counts toward your usage by length.", libChars: "characters", libClose: "Close", canvasOpen: "Open in editor", canvasTitle: "Editor", canvasSave: "Save to conversation", canvasClose: "Close", canvasMd: "Download (.md)", canvasSaved: "Saved to the conversation. Later questions will use your edited version.", canvasChars: "characters", searchFail: "The web search did not work, so this answer may not be up to date.", sources: "Sources", addFiles: "Add files or photos", addDir: "Add folder", attachLbl: "Attach", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
   }[lang];
   Object.keys(X).forEach(function (k) { T[k] = X[k]; });
 
@@ -87,7 +87,7 @@
   var btnExpMd = $("cp-exp-md"), btnRename = $("cp-rename"), searchConv = $("cp-search-conv");
   var ctxText = $("cp-ctx-text"), ctxSave = $("cp-ctx-save"), ctxClear = $("cp-ctx-clear"), ctxStatus = $("cp-ctx-status");
   var fileIn = $("cp-file"), btnAttach = $("cp-attach"), fileChips = $("cp-files");
-  var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1";
+  var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1", LS_L = "teds-cp-lib-v1";
   var MAX_CONVS = 60, MAX_FILES = 10, MAX_BIN_TOTAL = 31457280, MAX_BIN_CLAUDE = 23068672, MAX_IMG_CLAUDE = 7340032, MAX_FILE_BYTES = 102400, MAX_BIN_BYTES = 15728640, MAX_DOCX_BYTES = 3145728, MAX_DOC_CHARS = 150000, relayFiles = false;
   var convs = [], cur = null, busy = false, ctrl = null, storeOK = true, attachments = [];
 
@@ -274,6 +274,7 @@
   }
   function renderLog() {
     stopSpeak();
+    if (canvas && (!cur || canvas.getAttribute("data-c") !== cur.id)) closeCanvas();
     while (log.firstChild) log.removeChild(log.firstChild);
     if (!cur || !cur.messages.length) { log.appendChild(el("p", "cp-note", T.welcome)); log.appendChild(renderStarters()); return; }
     var lastBotIdx = -1;
@@ -310,10 +311,40 @@
     a.href = url; a.download = "co-preaching-" + new Date().toISOString().slice(0, 10) + ".doc";
     document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
+  var canvas = null;
+  function closeCanvas() { if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas); canvas = null; }
+  function openCanvas(idx) {
+    if (busy || !cur || !cur.messages[idx]) return;
+    closeCanvas();
+    var m = cur.messages[idx], box = el("section", "cp-canvas"); box.setAttribute("aria-label", T.canvasTitle);
+    var head = el("div", "cp-canvas-head"); head.appendChild(el("b", "", T.canvasTitle));
+    var count = el("span", "cp-canvas-count"); head.appendChild(count); box.appendChild(head);
+    var ta = el("textarea"); ta.rows = 18; ta.value = m.content; ta.setAttribute("aria-label", T.canvasTitle);
+    function recount() { count.textContent = ta.value.replace(/\s/g, "").length + T.canvasChars; } recount();
+    ta.addEventListener("input", recount); box.appendChild(ta);
+    var bar = el("div", "cp-msg-acts");
+    function mk(label, fn) { var b = el("button", "copy-btn", label); b.type = "button"; b.addEventListener("click", function () { fn(b); }); bar.appendChild(b); }
+    mk(T.copy, function (b) { copyText(ta.value, b); });
+    mk(T.word, function () { downloadWord(ta.value); });
+    mk(T.canvasMd, function () {
+      var a = el("a"), url = URL.createObjectURL(new Blob([ta.value], { type: "text/markdown;charset=utf-8" }));
+      a.href = url; a.download = "co-preaching-" + new Date().toISOString().slice(0, 10) + ".md";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    });
+    mk(T.canvasSave, function () {
+      if (busy || !cur || cur.messages[idx] !== m || !ta.value.trim()) return;
+      m.content = ta.value; cur.updated = Date.now(); saveConvs(); renderLog(); say(T.canvasSaved);
+    });
+    mk(T.canvasClose, closeCanvas);
+    box.appendChild(bar);
+    box.setAttribute("data-c", cur.id); log.parentNode.insertBefore(box, log.nextSibling); canvas = box; ta.focus();
+    box.scrollIntoView({ block: "nearest" });
+  }
   function botActs(acts, text, idx) {
     function mk(label, fn) { var b = el("button", "copy-btn", label); b.type = "button"; b.addEventListener("click", function () { fn(b); }); acts.appendChild(b); return b; }
     if (window.speechSynthesis && window.SpeechSynthesisUtterance) mk(T.speak, function (b) { speak(text, b); });
     mk(T.word, function () { downloadWord(text); });
+    if (typeof idx === "number") mk(T.canvasOpen, function () { openCanvas(idx); });
     if (navigator.share) mk(T.share, function () { navigator.share({ title: "Co-Preaching", text: text }).catch(function () {}); });
     if (typeof idx === "number" && cur && cur.messages[idx]) {
       var m = cur.messages[idx], bu, bd;
@@ -486,6 +517,11 @@
       chip.appendChild(el("span", "", a.name));
       var x = el("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", T.del + " " + a.name);
       x.addEventListener("click", function () { attachments.splice(i, 1); renderFiles(); });
+      if (a.text !== undefined && !a.lib) {
+        var sv = el("button", "cp-save", T.libAdd); sv.type = "button";
+        sv.addEventListener("click", function () { libSave(a); });
+        chip.insertBefore(sv, chip.firstChild.nextSibling);
+      }
       chip.appendChild(x); fileChips.appendChild(chip);
     });
   }
@@ -515,6 +551,48 @@
       p += 46 + nl + xl + cl;
     }
     return Promise.reject(new Error("zip"));
+  }
+  /* ---- my library: text files kept in this browser only ---- */
+  var lib = null, libPanel = null, LIB_MAX = 20, LIB_CHARS = 400000;
+  function libLoad() { var r = lsGet(LS_L); return Array.isArray(r) ? r.filter(function (x) { return x && typeof x.id === "string" && typeof x.name === "string" && typeof x.text === "string"; }) : []; }
+  function libTotal(l) { return l.reduce(function (n, x) { return n + x.text.length; }, 0); }
+  function libSave(a) {
+    var l = libLoad();
+    if (l.length >= LIB_MAX || libTotal(l) + a.text.length > LIB_CHARS) { say(T.libFull); return; }
+    l.unshift({ id: uid(), name: a.name, text: a.text, added: Date.now() });
+    if (lsSet(LS_L, l)) say(T.libSaved); else say(T.noStore);
+    if (libPanel) libRender();
+  }
+  function libRender() {
+    if (!libPanel) return;
+    while (libPanel.firstChild) libPanel.removeChild(libPanel.firstChild);
+    var head = el("div", "cp-canvas-head"); head.appendChild(el("b", "", T.libOpen));
+    var cb = el("button", "copy-btn", T.libClose); cb.type = "button"; cb.addEventListener("click", libClose); head.appendChild(cb); libPanel.appendChild(head);
+    var l = libLoad();
+    if (!l.length) libPanel.appendChild(el("p", "cp-note", T.libEmpty));
+    else {
+      var ul = el("ul", "cp-lib-list");
+      l.forEach(function (x) {
+        var li = el("li"); li.appendChild(el("span", "cp-lib-name", x.name)); li.appendChild(el("span", "cp-lib-n", x.text.length + T.libChars));
+        var use = el("button", "copy-btn", T.libUse); use.type = "button";
+        use.addEventListener("click", function () {
+          if (attachments.length >= MAX_FILES) { say(T.fileBad2); return; }
+          if (attachments.some(function (a) { return a.libId === x.id; })) return;
+          attachments.push({ name: x.name, text: x.text, lib: true, libId: x.id }); renderFiles(); say("");
+        });
+        var del = el("button", "copy-btn", T.libDel); del.type = "button";
+        del.addEventListener("click", function () { if (window.confirm(T.libDel + "：" + x.name + "？")) { lsSet(LS_L, libLoad().filter(function (y) { return y.id !== x.id; })); libRender(); } });
+        li.appendChild(use); li.appendChild(del); ul.appendChild(li);
+      });
+      libPanel.appendChild(ul);
+    }
+    libPanel.appendChild(el("p", "cp-note", T.libNote));
+  }
+  function libClose() { if (libPanel && libPanel.parentNode) libPanel.parentNode.removeChild(libPanel); libPanel = null; }
+  function libOpen() {
+    if (libPanel) { libClose(); return; }
+    libPanel = el("section", "cp-canvas cp-lib"); libPanel.setAttribute("aria-label", T.libOpen);
+    fileChips.parentNode.insertBefore(libPanel, fileChips.nextSibling); libRender();
   }
   function binCap() { return provider.value === "claude" ? MAX_BIN_CLAUDE : MAX_BIN_TOTAL; }
   function binTotal() { return attachments.reduce(function (n, x) { return n + (x.size || 0); }, 0); }
@@ -607,6 +685,7 @@
     function closeMenu() { menu.hidden = true; btnAttach.setAttribute("aria-expanded", "false"); }
     item(CLIP, T.addFiles, function () { fileIn.click(); });
     item(FOLDER, T.addDir, function () { dirIn.click(); });
+    item("M4 5h12a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zM8 9h6M8 13h6", T.libOpen, libOpen);
     btnAttach.parentNode.appendChild(menu);
     btnAttach.addEventListener("click", function (e) { e.stopPropagation(); var open = menu.hidden; menu.hidden = !open; btnAttach.setAttribute("aria-expanded", String(open)); if (open) menu.firstChild.focus(); });
     document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });

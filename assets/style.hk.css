@@ -7874,3 +7874,13 @@ html.dark .cp-menu{background:#1c2438;border-color:var(--line)}
 .cp-src ul{margin:6px 0 0;padding-left:1.2em}
 .cp-src li{margin:3px 0;overflow-wrap:anywhere}
 .cp-src span{color:var(--muted)}
+.cp-canvas{margin:0 0 14px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px}
+.cp-canvas-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}
+.cp-canvas-count{font-size:.8125rem;color:var(--muted)}
+.cp-canvas textarea{width:100%;min-height:320px;padding:12px;font:inherit;font-size:1rem;line-height:1.8;border:1px solid var(--line);border-radius:6px;resize:vertical;box-sizing:border-box}
+html.dark .cp-canvas{background:#1c2438}
+.cp-lib-list{list-style:none;margin:0 0 8px;padding:0}
+.cp-lib-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cp-lib-name{flex:1 1 200px;overflow-wrap:anywhere;font-weight:600;color:var(--navy)}
+.cp-lib-n{font-size:.8125rem;color:var(--muted)}
+.cp-file-chip button.cp-save{font-size:.75rem}
