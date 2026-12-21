@@ -7816,3 +7816,6 @@ html.dark .gv-voices { background: rgba(255,255,255,.04); }
 @media (max-width:760px){
   .ag-guide .ftable td{white-space:normal;flex-direction:column;gap:2px;text-align:left}
 }
+
+/* Home audience paths: three entries */
+@media (min-width:769px){.paths.aud .wrap{grid-template-columns:repeat(3,1fr)}}
