@@ -421,7 +421,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     quickTitle: '常用搜索',
     quick: ['道学硕士', '神学硕士', '学杂费', '奖助学金', '三一教师', '招生说明会'],
     loading: '正在载入搜索索引…',
-    empty: '未找到与“{q}”相关的内容，请尝试其他关键词（如MDiv、学杂费、奖助学金）。',
+    empty: '未找到与“{q}”相关的内容，请尝试其他关键词（如MDiv、学杂费、奖助学金），或浏览网站地图。',
     err: '搜索索引暂时无法载入，请稍后重试。',
     hint: '按↑↓选择，Enter跳转，Esc关闭'
   };
