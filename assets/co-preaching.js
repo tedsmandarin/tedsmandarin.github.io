@@ -68,9 +68,9 @@
     }
   }[lang];
   var X = {
-    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
-    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
-    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
+    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", addFiles: "添加文件或图片", addDir: "添加文件夹", attachLbl: "附件", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
+    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", addFiles: "新增檔案或圖片", addDir: "新增資料夾", attachLbl: "附件", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
+    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", addFiles: "Add files or photos", addDir: "Add folder", attachLbl: "Attach", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
   }[lang];
   Object.keys(X).forEach(function (k) { T[k] = X[k]; });
 
@@ -501,8 +501,10 @@
   }
   function binCap() { return provider.value === "claude" ? MAX_BIN_CLAUDE : MAX_BIN_TOTAL; }
   function binTotal() { return attachments.reduce(function (n, x) { return n + (x.size || 0); }, 0); }
-  function handleFiles(fileList) {
+  var OKEXT = /\.(txt|md|csv|srt|vtt|docx|pdf|png|jpe?g|webp|gif)$/i;
+  function handleFiles(fileList, fromFolder) {
     var arr = Array.prototype.slice.call(fileList || []);
+    if (fromFolder) { arr = arr.filter(function (f) { return OKEXT.test(f.name) && f.name.charAt(0) !== "."; }); if (!arr.length) { say(T.fileBad2); return; } }
     arr.forEach(function (f) {
       var ext = (f.name.match(/\.([A-Za-z0-9]+)$/) || [, ""])[1].toLowerCase();
       var isText = /^(txt|md|csv|srt|vtt)$/.test(ext), isDocx = ext === "docx";
@@ -569,8 +571,31 @@
   });
   if (searchConv) searchConv.addEventListener("input", renderList);
   if (btnAttach && fileIn) {
-    btnAttach.addEventListener("click", function () { fileIn.click(); });
+    var NS = "http://www.w3.org/2000/svg";
+    function icon(d) {
+      var sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("width", "18"); sv.setAttribute("height", "18"); sv.setAttribute("aria-hidden", "true");
+      var pa = document.createElementNS(NS, "path"); pa.setAttribute("d", d); pa.setAttribute("fill", "none"); pa.setAttribute("stroke", "currentColor"); pa.setAttribute("stroke-width", "1.8"); pa.setAttribute("stroke-linecap", "round"); pa.setAttribute("stroke-linejoin", "round");
+      sv.appendChild(pa); return sv;
+    }
+    var CLIP = "M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3", FOLDER = "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z";
+    btnAttach.textContent = ""; btnAttach.appendChild(icon(CLIP)); btnAttach.appendChild(el("span", "", T.attachLbl));
+    btnAttach.setAttribute("aria-haspopup", "menu"); btnAttach.setAttribute("aria-expanded", "false");
+    var dirIn = el("input"); dirIn.type = "file"; dirIn.multiple = true; dirIn.hidden = true; dirIn.setAttribute("webkitdirectory", ""); dirIn.setAttribute("directory", "");
+    btnAttach.parentNode.appendChild(dirIn);
+    var menu = el("div", "cp-menu"); menu.setAttribute("role", "menu"); menu.hidden = true;
+    function item(path, label, fn) {
+      var b = el("button", ""); b.type = "button"; b.setAttribute("role", "menuitem"); b.appendChild(icon(path)); b.appendChild(el("span", "", label));
+      b.addEventListener("click", function () { closeMenu(); fn(); }); menu.appendChild(b);
+    }
+    function closeMenu() { menu.hidden = true; btnAttach.setAttribute("aria-expanded", "false"); }
+    item(CLIP, T.addFiles, function () { fileIn.click(); });
+    item(FOLDER, T.addDir, function () { dirIn.click(); });
+    btnAttach.parentNode.appendChild(menu);
+    btnAttach.addEventListener("click", function (e) { e.stopPropagation(); var open = menu.hidden; menu.hidden = !open; btnAttach.setAttribute("aria-expanded", String(open)); if (open) menu.firstChild.focus(); });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { closeMenu(); btnAttach.focus(); } });
     fileIn.addEventListener("change", function () { handleFiles(fileIn.files); fileIn.value = ""; });
+    dirIn.addEventListener("change", function () { handleFiles(dirIn.files, true); dirIn.value = ""; });
   }
   var btnMic = $("cp-mic"), SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
   if (btnMic && SR) {

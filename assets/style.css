@@ -7861,3 +7861,10 @@ html.dark .cp-file-chip{background:rgba(255,255,255,.07);border-color:var(--line
 @media (max-width:640px){.cp-starters{grid-template-columns:1fr}}
 .cp-msg-acts .copy-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 #cp-mic[aria-pressed="true"]{background:#8a2a1f;color:#fff;border-color:#8a2a1f}
+.cp-attach-row{position:relative}
+#cp-attach{display:inline-flex;align-items:center;gap:6px}
+.cp-menu{position:absolute;z-index:20;top:100%;left:0;margin-top:6px;min-width:230px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,30,60,.14)}
+.cp-menu[hidden]{display:none}
+.cp-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;background:none;border-radius:8px;font:inherit;font-size:1rem;color:var(--navy);cursor:pointer;text-align:left}
+.cp-menu button:hover,.cp-menu button:focus-visible{background:var(--paper-2)}
+html.dark .cp-menu{background:#1c2438;border-color:var(--line)}
