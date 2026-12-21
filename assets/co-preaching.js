@@ -11,7 +11,7 @@
   var T = {
     zh: {
       best: "最强", cheap: "最便宜", newChat: "新对话", untitled: "新对话", none: "还没有对话。写下第一句话，就会出现在这里。",
-      del: "删除", delThis: "删除这个对话", delAll: "清空全部对话", delAsk: "确定删除这个对话？删除后无法恢复。", delAllAsk: "确定清空这个浏览器里的全部对话？删除后无法恢复。",
+      del: "删除", delThis: "删除这个对话", delAll: "清空全部对话", delAsk: "确定删除这个对话？它会先放进回收站，30天后自动永久删除。", delAllAsk: "确定把这个浏览器里的全部对话移入回收站？30天后会自动永久删除。",
       exp: "下载对话（文本）", you: "你", bot: "Co-Preaching", svgDl: "下载SVG", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
       keyMissing: "请先在上方填入你的API金钥。", empty: "请先输入内容。",
       netErr: "无法连上服务。请检查网络；在部分网络环境，例如中国大陆，可能无法使用。",
@@ -30,7 +30,7 @@
     },
     hk: {
       best: "最強", cheap: "最便宜", newChat: "新對話", untitled: "新對話", none: "還沒有對話。寫下第一句話，就會出現在這裡。",
-      del: "刪除", delThis: "刪除這個對話", delAll: "清空全部對話", delAsk: "確定刪除這個對話？刪除後無法恢復。", delAllAsk: "確定清空這個瀏覽器裡的全部對話？刪除後無法恢復。",
+      del: "刪除", delThis: "刪除這個對話", delAll: "清空全部對話", delAsk: "確定刪除這個對話？它會先放進回收桶，30天後自動永久刪除。", delAllAsk: "確定把這個瀏覽器裡的全部對話移入回收桶？30天後會自動永久刪除。",
       exp: "下載對話（文字）", you: "你", bot: "Co-Preaching", svgDl: "下載SVG", thinking: "正在生成…", waitA: "正在生成…（已等待", waitB: "秒）", stopped: "（已停止）",
       keyMissing: "請先在上方填入你的API金鑰。", empty: "請先輸入內容。",
       netErr: "無法連上服務。請檢查網絡；在部分網絡環境，例如中國大陸，可能無法使用。",
@@ -49,7 +49,7 @@
     },
     en: {
       best: "Best", cheap: "Cheapest", newChat: "New conversation", untitled: "New conversation", none: "No conversations yet. Send a first message and it will appear here.",
-      del: "Delete", delThis: "Delete this conversation", delAll: "Delete all conversations", delAsk: "Delete this conversation? This cannot be undone.", delAllAsk: "Delete every conversation stored in this browser? This cannot be undone.",
+      del: "Delete", delThis: "Delete this conversation", delAll: "Delete all conversations", delAsk: "Delete this conversation? It goes to the trash first and is deleted for good after 30 days.", delAllAsk: "Move every conversation in this browser to the trash? They are deleted for good after 30 days.",
       exp: "Download conversation (text)", you: "You", bot: "Co-Preaching", svgDl: "Download SVG", thinking: "Generating…", waitA: "Generating… (waiting ", waitB: " s)", stopped: "(stopped)",
       keyMissing: "Please enter your API key above first.", empty: "Please type something first.",
       netErr: "Could not reach the service. Check your connection; some networks, for example in mainland China, may block it.",
@@ -68,9 +68,9 @@
     }
   }[lang];
   var X = {
-    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", searching: "正在联网搜索", libOpen: "我的资料库", libEmpty: "资料库还是空的。先上传一份讲章或笔记，点文件旁边的“存入资料库”。", libAdd: "存入资料库", libUse: "带上", libDel: "删除", libSaved: "已存入资料库。", libFull: "资料库已满（最多20份，合计不超过40万字），请先删除一些。", libNote: "资料只保存在这个浏览器里，只收文字类文件。带上的内容会随提问发给你选的AI，按字数消耗额度。", libChars: "字", libClose: "关闭", canvasOpen: "在编辑区打开", canvasTitle: "编辑区", canvasSave: "保存到对话", canvasClose: "关闭", canvasMd: "下载（.md）", canvasSaved: "已保存到对话，之后的提问会以修改后的版本为准。", canvasChars: "字", searchFail: "联网搜索没有成功，这段回答可能不是最新的。", sources: "来源", addFiles: "添加文件或图片", addDir: "添加文件夹", attachLbl: "附件", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
-    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", searching: "正在聯網搜尋", libOpen: "我的資料庫", libEmpty: "資料庫還是空的。先上傳一份講章或筆記，點檔案旁邊的「存入資料庫」。", libAdd: "存入資料庫", libUse: "帶上", libDel: "刪除", libSaved: "已存入資料庫。", libFull: "資料庫已滿（最多20份，合計不超過40萬字），請先刪除一些。", libNote: "資料只儲存在這個瀏覽器裡，只收文字類檔案。帶上的內容會隨提問發給你選的AI，按字數消耗額度。", libChars: "字", libClose: "關閉", canvasOpen: "在編輯區開啟", canvasTitle: "編輯區", canvasSave: "儲存到對話", canvasClose: "關閉", canvasMd: "下載（.md）", canvasSaved: "已儲存到對話，之後的提問會以修改後的版本為準。", canvasChars: "字", searchFail: "聯網搜尋沒有成功，這段回答可能不是最新的。", sources: "來源", addFiles: "新增檔案或圖片", addDir: "新增資料夾", attachLbl: "附件", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
-    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", searching: "Searching the web", libOpen: "My library", libEmpty: "Your library is empty. Upload a draft or notes first, then press “Save to library” beside the file.", libAdd: "Save to library", libUse: "Attach", libDel: "Delete", libSaved: "Saved to your library.", libFull: "The library is full (up to 20 items and 400,000 characters in all). Please delete some first.", libNote: "Items stay in this browser only, and only text files are kept. What you attach is sent to the AI you chose with your question and counts toward your usage by length.", libChars: "characters", libClose: "Close", canvasOpen: "Open in editor", canvasTitle: "Editor", canvasSave: "Save to conversation", canvasClose: "Close", canvasMd: "Download (.md)", canvasSaved: "Saved to the conversation. Later questions will use your edited version.", canvasChars: "characters", searchFail: "The web search did not work, so this answer may not be up to date.", sources: "Sources", addFiles: "Add files or photos", addDir: "Add folder", attachLbl: "Attach", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
+    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", searching: "正在联网搜索", binBtn: "回收站", binTitle: "回收站", binEmpty: "回收站是空的。删除的对话会在这里保留30天。", binRestore: "恢复", binPurge: "永久删除", binEmptyAll: "清空回收站", binLeft: "天后自动删除", binAsk: "永久删除后无法恢复，确定吗？", binRestored: "已恢复对话。", imgBtn: "搜索图片", imgTitle: "搜索图片（Wikimedia Commons）", imgPh: "英文关键词效果最好，例如Sea of Galilee", imgGo: "搜索", imgBusy: "搜索中…", imgNone: "没有找到合适的图片。", imgErr: "图片库现在比较忙，请过一会儿再试。", imgNote: "图片来自Wikimedia Commons，授权各不相同。使用前请看授权和作者，并按要求署名。", imgCopy: "复制署名", imgOpen: "查看来源页", imgBy: "作者：", imgLic: "授权：", imgUnk: "未注明", libOpen: "我的资料库", libEmpty: "资料库还是空的。先上传一份讲章或笔记，点文件旁边的“存入资料库”。", libAdd: "存入资料库", libUse: "带上", libDel: "删除", libSaved: "已存入资料库。", libFull: "资料库已满（最多20份，合计不超过40万字），请先删除一些。", libNote: "资料只保存在这个浏览器里，只收文字类文件。带上的内容会随提问发给你选的AI，按字数消耗额度。", libChars: "字", libClose: "关闭", canvasOpen: "在编辑区打开", canvasTitle: "编辑区", canvasSave: "保存到对话", canvasClose: "关闭", canvasMd: "下载（.md）", canvasSaved: "已保存到对话，之后的提问会以修改后的版本为准。", canvasChars: "字", searchFail: "联网搜索没有成功，这段回答可能不是最新的。", sources: "来源", addFiles: "添加文件或图片", addDir: "添加文件夹", attachLbl: "附件", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
+    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", searching: "正在聯網搜尋", binBtn: "回收桶", binTitle: "回收桶", binEmpty: "回收桶是空的。刪除的對話會在這裡保留30天。", binRestore: "恢復", binPurge: "永久刪除", binEmptyAll: "清空回收桶", binLeft: "天後自動刪除", binAsk: "永久刪除後無法恢復，確定嗎？", binRestored: "已恢復對話。", imgBtn: "搜尋圖片", imgTitle: "搜尋圖片（Wikimedia Commons）", imgPh: "英文關鍵詞效果最好，例如Sea of Galilee", imgGo: "搜尋", imgBusy: "搜尋中…", imgNone: "沒有找到合適的圖片。", imgErr: "圖片庫現在比較忙，請過一會兒再試。", imgNote: "圖片來自Wikimedia Commons，授權各不相同。使用前請看授權和作者，並按要求署名。", imgCopy: "複製署名", imgOpen: "檢視來源頁", imgBy: "作者：", imgLic: "授權：", imgUnk: "未註明", libOpen: "我的資料庫", libEmpty: "資料庫還是空的。先上傳一份講章或筆記，點檔案旁邊的「存入資料庫」。", libAdd: "存入資料庫", libUse: "帶上", libDel: "刪除", libSaved: "已存入資料庫。", libFull: "資料庫已滿（最多20份，合計不超過40萬字），請先刪除一些。", libNote: "資料只儲存在這個瀏覽器裡，只收文字類檔案。帶上的內容會隨提問發給你選的AI，按字數消耗額度。", libChars: "字", libClose: "關閉", canvasOpen: "在編輯區開啟", canvasTitle: "編輯區", canvasSave: "儲存到對話", canvasClose: "關閉", canvasMd: "下載（.md）", canvasSaved: "已儲存到對話，之後的提問會以修改後的版本為準。", canvasChars: "字", searchFail: "聯網搜尋沒有成功，這段回答可能不是最新的。", sources: "來源", addFiles: "新增檔案或圖片", addDir: "新增資料夾", attachLbl: "附件", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
+    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", searching: "Searching the web", binBtn: "Trash", binTitle: "Trash", binEmpty: "The trash is empty. Deleted conversations stay here for 30 days.", binRestore: "Restore", binPurge: "Delete forever", binEmptyAll: "Empty trash", binLeft: "days until deleted", binAsk: "This cannot be undone. Delete forever?", binRestored: "Conversation restored.", imgBtn: "Search images", imgTitle: "Search images (Wikimedia Commons)", imgPh: "For example: Sea of Galilee", imgGo: "Search", imgBusy: "Searching…", imgNone: "No suitable images found.", imgErr: "The image library is busy right now. Please try again in a moment.", imgNote: "Images come from Wikimedia Commons, and licenses differ. Check the license and author before use, and give credit as required.", imgCopy: "Copy credit", imgOpen: "View source page", imgBy: "By: ", imgLic: "License: ", imgUnk: "not stated", libOpen: "My library", libEmpty: "Your library is empty. Upload a draft or notes first, then press “Save to library” beside the file.", libAdd: "Save to library", libUse: "Attach", libDel: "Delete", libSaved: "Saved to your library.", libFull: "The library is full (up to 20 items and 400,000 characters in all). Please delete some first.", libNote: "Items stay in this browser only, and only text files are kept. What you attach is sent to the AI you chose with your question and counts toward your usage by length.", libChars: "characters", libClose: "Close", canvasOpen: "Open in editor", canvasTitle: "Editor", canvasSave: "Save to conversation", canvasClose: "Close", canvasMd: "Download (.md)", canvasSaved: "Saved to the conversation. Later questions will use your edited version.", canvasChars: "characters", searchFail: "The web search did not work, so this answer may not be up to date.", sources: "Sources", addFiles: "Add files or photos", addDir: "Add folder", attachLbl: "Attach", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
   }[lang];
   Object.keys(X).forEach(function (k) { T[k] = X[k]; });
 
@@ -87,7 +87,7 @@
   var btnExpMd = $("cp-exp-md"), btnRename = $("cp-rename"), searchConv = $("cp-search-conv");
   var ctxText = $("cp-ctx-text"), ctxSave = $("cp-ctx-save"), ctxClear = $("cp-ctx-clear"), ctxStatus = $("cp-ctx-status");
   var fileIn = $("cp-file"), btnAttach = $("cp-attach"), fileChips = $("cp-files");
-  var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1", LS_L = "teds-cp-lib-v1";
+  var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1", LS_L = "teds-cp-lib-v1", LS_B = "teds-cp-bin-v1", BIN_DAYS = 30, BIN_MAX = 40;
   var MAX_CONVS = 60, MAX_FILES = 10, MAX_BIN_TOTAL = 31457280, MAX_BIN_CLAUDE = 23068672, MAX_IMG_CLAUDE = 7340032, MAX_FILE_BYTES = 102400, MAX_BIN_BYTES = 15728640, MAX_DOCX_BYTES = 3145728, MAX_DOC_CHARS = 150000, relayFiles = false;
   var convs = [], cur = null, busy = false, ctrl = null, storeOK = true, attachments = [];
 
@@ -393,8 +393,56 @@
     log.appendChild(wrap); log.scrollTop = log.scrollHeight;
     return body;
   }
+  /* ---- trash: deleted conversations stay 30 days, then are removed for good ---- */
+  var DAY = 86400000, binPanel = null, btnBin = null;
+  function binLoad() {
+    var r = lsGet(LS_B), now = Date.now();
+    return (Array.isArray(r) ? r : []).filter(function (x) { return x && typeof x.at === "number" && x.conv && Array.isArray(x.conv.messages) && now - x.at < BIN_DAYS * DAY; });
+  }
+  function binSave(l) { l = l.slice(0, BIN_MAX); if (!lsSet(LS_B, l)) say(T.noStore); binLabel(); }
+  function binLabel() { if (btnBin) btnBin.textContent = T.binBtn + "（" + binLoad().length + "）"; }
+  function binAdd(list) {
+    var l = binLoad(), now = Date.now();
+    list.forEach(function (c) { if (c && c.messages && c.messages.length) l.unshift({ at: now, conv: c }); });
+    binSave(l);
+  }
+  function binRender() {
+    if (!binPanel) return;
+    while (binPanel.firstChild) binPanel.removeChild(binPanel.firstChild);
+    var head = el("div", "cp-canvas-head"); head.appendChild(el("b", "", T.binTitle));
+    var cl = el("button", "copy-btn", T.libClose); cl.type = "button"; cl.addEventListener("click", binClose); head.appendChild(cl); binPanel.appendChild(head);
+    var l = binLoad();
+    if (!l.length) { binPanel.appendChild(el("p", "cp-note", T.binEmpty)); return; }
+    var ul = el("ul", "cp-lib-list");
+    l.forEach(function (x) {
+      var li = el("li"), left = Math.max(1, Math.ceil((BIN_DAYS * DAY - (Date.now() - x.at)) / DAY));
+      li.appendChild(el("span", "cp-lib-name", x.conv.title || T.untitled)); li.appendChild(el("span", "cp-lib-n", left + T.binLeft));
+      var rs = el("button", "copy-btn", T.binRestore); rs.type = "button";
+      rs.addEventListener("click", function () {
+        if (busy) return;
+        var c = x.conv; if (convs.some(function (y) { return y.id === c.id; })) c.id = uid();
+        c.updated = Date.now(); convs.unshift(c); saveConvs();
+        binSave(binLoad().filter(function (y) { return y.at !== x.at || y.conv.id !== x.conv.id; }));
+        renderList(); select(c.id); binRender(); say(T.binRestored);
+      });
+      var pg = el("button", "copy-btn", T.binPurge); pg.type = "button";
+      pg.addEventListener("click", function () { if (window.confirm(T.binAsk)) { binSave(binLoad().filter(function (y) { return y.at !== x.at || y.conv.id !== x.conv.id; })); binRender(); } });
+      li.appendChild(rs); li.appendChild(pg); ul.appendChild(li);
+    });
+    binPanel.appendChild(ul);
+    var ea = el("button", "copy-btn", T.binEmptyAll); ea.type = "button";
+    ea.addEventListener("click", function () { if (window.confirm(T.binAsk)) { binSave([]); binRender(); } });
+    binPanel.appendChild(ea);
+  }
+  function binClose() { if (binPanel && binPanel.parentNode) binPanel.parentNode.removeChild(binPanel); binPanel = null; }
+  function binToggle() {
+    if (binPanel) { binClose(); return; }
+    binPanel = el("section", "cp-canvas cp-lib"); binPanel.setAttribute("aria-label", T.binTitle);
+    log.parentNode.insertBefore(binPanel, log); binRender();
+  }
   function removeCur() {
     if (!cur) return;
+    binAdd([cur]);
     convs = convs.filter(function (c) { return c !== cur; });
     saveConvs(); cur = null;
     if (convs.length) select(convs[0].id); else newConv();
@@ -656,7 +704,9 @@
   stop.addEventListener("click", function () { if (ctrl) ctrl.abort(); });
   btnNew.addEventListener("click", function () { if (!busy) newConv(); });
   btnDel.addEventListener("click", function () { if (!busy && cur && window.confirm(T.delAsk)) removeCur(); });
-  btnDelAll.addEventListener("click", function () { if (!busy && window.confirm(T.delAllAsk)) { convs = []; cur = null; saveConvs(); newConv(); } });
+  btnBin = el("button", "copy-btn", ""); btnBin.type = "button"; btnDelAll.parentNode.insertBefore(btnBin, btnDelAll.nextSibling); btnBin.addEventListener("click", binToggle);
+  binSave(binLoad());
+  btnDelAll.addEventListener("click", function () { if (!busy && window.confirm(T.delAllAsk)) { binAdd(convs); convs = []; cur = null; saveConvs(); newConv(); if (binPanel) binRender(); } });
   btnExp.addEventListener("click", exportConv);
   if (btnExpMd) btnExpMd.addEventListener("click", exportConvMd);
   if (btnRename) btnRename.addEventListener("click", function () {
@@ -693,6 +743,53 @@
     fileIn.addEventListener("change", function () { handleFiles(fileIn.files); fileIn.value = ""; });
     dirIn.addEventListener("change", function () { handleFiles(dirIn.files, true); dirIn.value = ""; });
   }
+  /* ---- image search: Wikimedia Commons (free, no key; every file shows its license and author) ---- */
+  var imgPanel = null, WM = "https://commons.wikimedia.org/w/api.php";
+  function commons(params, tries) {
+    var q = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+    return fetch(WM + "?" + q + "&format=json&formatversion=2&origin=*").then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.error && tries > 0) return new Promise(function (ok) { setTimeout(ok, 1800); }).then(function () { return commons(params, tries - 1); });
+      if (!j || j.error || !j.query) throw new Error("busy");
+      return j;
+    });
+  }
+  function plainMeta(h) { return xmlText(String(h || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 120); }
+  function imgSearch(term, out, note) {
+    while (out.firstChild) out.removeChild(out.firstChild); note.textContent = T.imgBusy;
+    commons({ action: "query", list: "search", srnamespace: 6, srlimit: 16, srsearch: term + " filetype:bitmap" }, 2).then(function (j) {
+      var titles = j.query.search.map(function (x) { return x.title; });
+      if (!titles.length) return [];
+      return commons({ action: "query", titles: titles.join("|"), prop: "imageinfo", iiprop: "url|extmetadata|mime", iiurlwidth: 360, iiextmetadatafilter: "LicenseShortName|Artist|AttributionRequired" }, 2).then(function (r) { return r.query.pages || []; });
+    }).then(function (pages) {
+      var found = 0;
+      pages.forEach(function (p) {
+        var ii = p.imageinfo && p.imageinfo[0]; if (!ii || !/^image\/(jpeg|png|gif|webp)$/.test(ii.mime)) return;
+        if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(ii.thumburl || "") || !/^https:\/\/commons\.wikimedia\.org\//.test(ii.descriptionurl || "")) return;
+        var md = ii.extmetadata || {}, lic = plainMeta(md.LicenseShortName && md.LicenseShortName.value) || T.imgUnk, who = plainMeta(md.Artist && md.Artist.value) || T.imgUnk, name = p.title.replace(/^File:/, "").replace(/\.[A-Za-z0-9]+$/, "");
+        var card = el("div", "cp-img"), im = el("img"); im.src = ii.thumburl; im.alt = name; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; card.appendChild(im);
+        card.appendChild(el("p", "cp-img-t", name)); card.appendChild(el("p", "cp-img-m", T.imgLic + lic + " · " + T.imgBy + who));
+        var row = el("div", "cp-msg-acts"), cc = el("button", "copy-btn", T.imgCopy); cc.type = "button";
+        cc.addEventListener("click", function () { copyText(name + " — " + who + ", " + lic + ", Wikimedia Commons: " + ii.descriptionurl, cc); });
+        var a = el("a", "copy-btn", T.imgOpen); a.href = ii.descriptionurl; a.target = "_blank"; a.rel = "noopener noreferrer";
+        row.appendChild(cc); row.appendChild(a); card.appendChild(row); out.appendChild(card); found++;
+      });
+      note.textContent = found ? T.imgNote : T.imgNone;
+    }).catch(function () { note.textContent = T.imgErr; });
+  }
+  function imgToggle() {
+    if (imgPanel) { imgPanel.parentNode.removeChild(imgPanel); imgPanel = null; return; }
+    imgPanel = el("section", "cp-canvas cp-imgs"); imgPanel.setAttribute("aria-label", T.imgTitle);
+    var head = el("div", "cp-canvas-head"); head.appendChild(el("b", "", T.imgTitle));
+    var cl = el("button", "copy-btn", T.libClose); cl.type = "button"; cl.addEventListener("click", imgToggle); head.appendChild(cl); imgPanel.appendChild(head);
+    var row = el("div", "cp-img-row"), inp = el("input"); inp.type = "search"; inp.placeholder = T.imgPh; inp.setAttribute("aria-label", T.imgTitle);
+    var go = el("button", "btn btn-gold", T.imgGo); go.type = "button";
+    var note = el("p", "cp-note", T.imgNote), out = el("div", "cp-img-grid");
+    function run() { var t = inp.value.trim(); if (t) imgSearch(t, out, note); }
+    go.addEventListener("click", run); inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); run(); } });
+    row.appendChild(inp); row.appendChild(go); imgPanel.appendChild(row); imgPanel.appendChild(note); imgPanel.appendChild(out);
+    fileChips.parentNode.insertBefore(imgPanel, fileChips.nextSibling); inp.focus();
+  }
+  if (btnAttach) { var btnImg = el("button", "copy-btn", T.imgBtn); btnImg.type = "button"; btnImg.addEventListener("click", imgToggle); btnAttach.parentNode.insertBefore(btnImg, btnAttach.nextSibling); }
   var btnMic = $("cp-mic"), SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
   if (btnMic && SR) {
     btnMic.hidden = false; btnMic.textContent = T.mic;

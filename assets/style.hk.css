@@ -7884,3 +7884,13 @@ html.dark .cp-canvas{background:#1c2438}
 .cp-lib-name{flex:1 1 200px;overflow-wrap:anywhere;font-weight:600;color:var(--navy)}
 .cp-lib-n{font-size:.8125rem;color:var(--muted)}
 .cp-file-chip button.cp-save{font-size:.75rem}
+.cp-img-row{display:flex;gap:8px;margin:0 0 8px}
+.cp-img-row input{flex:1;min-width:0;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:6px}
+.cp-img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.cp-img{padding:8px;background:var(--paper-2);border-radius:8px;display:flex;flex-direction:column;gap:6px}
+.cp-img img{width:100%;height:160px;object-fit:cover;border-radius:6px;background:#e6e1d6}
+.cp-img p{margin:0}
+.cp-img-t{font-weight:600;font-size:.875rem;overflow-wrap:anywhere}
+.cp-img-m{font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere}
+.cp-img .cp-msg-acts{margin-top:2px}
+.cp-img a.copy-btn{text-decoration:none;display:inline-flex;align-items:center}
