@@ -7819,3 +7819,9 @@ html.dark .gv-voices { background: rgba(255,255,255,.04); }
 
 /* Home audience paths: three entries */
 @media (min-width:769px){.paths.aud .wrap{grid-template-columns:repeat(3,1fr)}}
+/* Windows High Contrast / Forced Colors Mode (Inclusive Design Patterns) */
+@media (forced-colors: active){
+  .btn,.card,.sm-card,.next-card,.gv-card,.gv-voice,.pf-box,.ag-guide{border:1px solid CanvasText}
+  .nav ul a[aria-current=page],.nav ul a.on{outline:2px solid Highlight;outline-offset:-2px}
+  :focus-visible{outline:2px solid Highlight !important;outline-offset:2px}
+}
