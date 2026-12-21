@@ -89,7 +89,7 @@
   var fileIn = $("cp-file"), btnAttach = $("cp-attach"), fileChips = $("cp-files");
   var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1", LS_L = "teds-cp-lib-v1", LS_B = "teds-cp-bin-v1", BIN_DAYS = 30, BIN_MAX = 40;
   var MAX_CONVS = 60, MAX_FILES = 10, MAX_BIN_TOTAL = 31457280, MAX_BIN_CLAUDE = 23068672, MAX_IMG_CLAUDE = 7340032, MAX_FILE_BYTES = 102400, MAX_BIN_BYTES = 15728640, MAX_DOCX_BYTES = 3145728, MAX_DOC_CHARS = 150000, relayFiles = false;
-  var convs = [], cur = null, busy = false, ctrl = null, storeOK = true, attachments = [];
+  var follow = true, convs = [], cur = null, busy = false, ctrl = null, storeOK = true, attachments = [];
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   function say(m) { status.textContent = m || ""; }
@@ -221,7 +221,7 @@
   function titleOf(text) { var t = text.replace(/\s+/g, " ").trim(); return t.length > 30 ? t.slice(0, 30) + "…" : t; }
   function newConv() {
     cur = { id: uid(), title: "", provider: provider.value, tier: tier.value, created: Date.now(), updated: Date.now(), messages: [], fresh: true };
-    renderList(); renderLog(); say(""); saveSettings(); input.focus();
+    follow = true; renderList(); renderLog(); say(""); saveSettings(); input.focus();
   }
   function select(id) {
     if (busy) return;
@@ -229,7 +229,7 @@
     if (!c) return;
     cur = c;
     if (MODELS[c.provider]) { provider.value = c.provider; loadKeyFor(); fillTiers(); tier.value = c.tier === "cheap" ? "cheap" : "best"; }
-    renderList(); renderLog(); say(""); saveSettings();
+    follow = true; renderList(); renderLog(); say(""); saveSettings();
   }
   function renderList() {
     while (list.firstChild) list.removeChild(list.firstChild);
@@ -390,7 +390,7 @@
       }
       wrap.appendChild(acts);
     }
-    log.appendChild(wrap); log.scrollTop = log.scrollHeight;
+    log.appendChild(wrap); if (follow || who === "user") log.scrollTop = log.scrollHeight;
     return body;
   }
   /* ---- trash: deleted conversations stay 30 days, then are removed for good ---- */
@@ -494,7 +494,7 @@
     var oldSt = log.querySelector(".cp-starters"); if (oldSt) log.removeChild(oldSt);
     if (log.querySelector(".cp-note")) log.removeChild(log.querySelector(".cp-note"));
     attachments = []; renderFiles();
-    addMsg("user", text); input.value = "";
+    follow = true; addMsg("user", text); input.value = "";
     var conv = cur, body = addMsg("bot", T.thinking), acc = "", failed = null, srcs = [], seen = {}, searched = false;
     var statEl = el("div", "cp-stat"); statEl.setAttribute("role", "status"); body.parentNode.insertBefore(statEl, body.nextSibling);
     var shown = 0, raf = 0, t0 = Date.now(), waitTimer = setInterval(function () {
@@ -506,7 +506,7 @@
       if (back <= 0) return;
       shown = Math.min(acc.length, shown + Math.max(2, Math.ceil(back / 18)));
       var c = acc.charCodeAt(shown - 1); if (c >= 0xd800 && c <= 0xdbff && shown < acc.length) shown++;
-      render(body, acc.slice(0, shown)); log.scrollTop = log.scrollHeight;
+      render(body, acc.slice(0, shown)); if (follow) log.scrollTop = log.scrollHeight;
       if (shown < acc.length) raf = requestAnimationFrame(tick);
     }
     function kick() { if (!raf) raf = requestAnimationFrame(tick); }
@@ -544,9 +544,9 @@
       if (e && e.name === "AbortError") { if (acc) render(body, acc + "\n\n" + T.stopped); else body.textContent = T.stopped; return; }
       failed = (e && e.message && e.name !== "TypeError") ? e.message : T.netErr;
     }).then(function () {
-      finish(); if (acc && !failed && !(ctrl && ctrl.signal.aborted)) { render(body, acc); log.scrollTop = log.scrollHeight; }
+      finish(); if (acc && !failed && !(ctrl && ctrl.signal.aborted)) { render(body, acc); if (follow) log.scrollTop = log.scrollHeight; }
       if (statEl.textContent !== T.searchFail || !acc) statEl.textContent = "";
-      if (acc) { var am = { role: "assistant", content: acc }; if (srcs.length) am.sources = srcs; conv.messages.push(am); conv.updated = Date.now(); saveConvs(); renderList(); if (!failed && !(ctrl && ctrl.signal.aborted)) renderLog(); }
+      if (acc) { var am = { role: "assistant", content: acc }; if (srcs.length) am.sources = srcs; conv.messages.push(am); conv.updated = Date.now(); saveConvs(); renderList(); if (!failed && !(ctrl && ctrl.signal.aborted)) { var keepTop = log.scrollTop; renderLog(); if (!follow) log.scrollTop = keepTop; } }
       else {
         conv.messages.pop();
         if (!conv.messages.length) { convs = convs.filter(function (c) { return c !== conv; }); conv.fresh = true; conv.title = ""; }
@@ -701,6 +701,12 @@
   });
   send.addEventListener("click", function () { submit(input.value); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(input.value); } });
+  /* Stop following the answer the moment the reader scrolls up; follow again once they are back at the bottom. */
+  log.addEventListener("scroll", function () { if (log.scrollHeight - log.scrollTop - log.clientHeight < 4) follow = true; });
+  log.addEventListener("wheel", function (e) { if (e.deltaY < 0) follow = false; }, { passive: true });
+  log.addEventListener("touchstart", function () { follow = false; }, { passive: true });
+  log.addEventListener("mousedown", function () { follow = false; });
+  log.addEventListener("keydown", function (e) { if (/^(ArrowUp|PageUp|Home)$/.test(e.key)) follow = false; });
   stop.addEventListener("click", function () { if (ctrl) ctrl.abort(); });
   btnNew.addEventListener("click", function () { if (!busy) newConv(); });
   btnDel.addEventListener("click", function () { if (!busy && cur && window.confirm(T.delAsk)) removeCur(); });
