@@ -7825,3 +7825,9 @@ html.dark .gv-voices { background: rgba(255,255,255,.04); }
   .nav ul a[aria-current=page],.nav ul a.on{outline:2px solid Highlight;outline-offset:-2px}
   :focus-visible{outline:2px solid Highlight !important;outline-offset:2px}
 }
+
+/* Give page: "after you give" table (text table, left aligned) */
+#after-give .ftable th,#after-give .ftable td{text-align:left;vertical-align:top}
+#after-give .ftable td{white-space:normal;overflow-wrap:break-word;line-height:1.7}
+#after-give .ftable tbody th{white-space:normal;width:14em;min-width:10em}
+@media (max-width:760px){#after-give .ftable td{display:block;text-align:left}#after-give .ftable td::before{display:none}#after-give .ftable tbody th{width:auto;min-width:0}}
