@@ -421,7 +421,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     quickTitle: '常用搜尋',
     quick: ['道學碩士', '神學碩士', '學雜費', '獎助學金', '三一教師', '招生說明會'],
     loading: '正在載入搜尋索引…',
-    empty: '未找到與「{q}」相關的內容，請嘗試其他關鍵詞（如MDiv、學雜費、獎助學金）。',
+    empty: '未找到與「{q}」相關的內容，請嘗試其他關鍵詞（如MDiv、學雜費、獎助學金），或瀏覽網站地圖。',
     err: '搜尋索引暫時無法載入，請稍後重試。',
     hint: '按↑↓選擇，Enter跳轉，Esc關閉'
   };

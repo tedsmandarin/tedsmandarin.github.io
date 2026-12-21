@@ -421,7 +421,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     quickTitle: 'Popular searches',
     quick: ['MDiv', 'ThM', 'Tuition', 'Scholarships', 'Faculty', 'Cantonese'],
     loading: 'Loading search index…',
-    empty: 'No results for “{q}”. Try another keyword such as MDiv, tuition, or scholarships.',
+    empty: 'No results for “{q}”. Try another keyword such as MDiv, tuition, or scholarships, or browse the Site Map.',
     err: 'Unable to load the search index right now. Please try again.',
     hint: 'Use ↑ ↓ to select, Enter to open, Esc to close'
   };
