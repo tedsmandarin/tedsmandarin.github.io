@@ -67,6 +67,12 @@
       ]
     }
   }[lang];
+  var X = {
+    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过4MB）；最多3个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。" },
+    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過4MB）；最多3個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。" },
+    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 4 MB each); up to 3 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read." }
+  }[lang];
+  Object.keys(X).forEach(function (k) { T[k] = X[k]; });
 
   var MODELS = {
     claude: { best: "Claude Fable 5.2", cheap: "Claude Haiku 5.5" },
@@ -82,7 +88,7 @@
   var ctxText = $("cp-ctx-text"), ctxSave = $("cp-ctx-save"), ctxClear = $("cp-ctx-clear"), ctxStatus = $("cp-ctx-status");
   var fileIn = $("cp-file"), btnAttach = $("cp-attach"), fileChips = $("cp-files");
   var LS_C = "teds-cp-convs-v1", LS_S = "teds-cp-set-v1", LS_K = "teds-cp-keys-v1", LS_X = "teds-cp-ctx-v1";
-  var MAX_CONVS = 60, MAX_FILES = 3, MAX_FILE_BYTES = 102400;
+  var MAX_CONVS = 60, MAX_FILES = 3, MAX_FILE_BYTES = 102400, MAX_BIN_BYTES = 4194304, MAX_DOCX_BYTES = 3145728, MAX_DOC_CHARS = 150000, relayFiles = false;
   var convs = [], cur = null, busy = false, ctrl = null, storeOK = true, attachments = [];
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
@@ -209,7 +215,8 @@
   function saveConvs() {
     convs.sort(function (a, b) { return b.updated - a.updated; });
     if (convs.length > MAX_CONVS) convs.length = MAX_CONVS;
-    if (!lsSet(LS_C, convs)) say(T.noStore);
+    var slim = convs.map(function (c) { return Object.assign({}, c, { messages: c.messages.map(function (m) { if (!m.files) return m; var o = Object.assign({}, m); delete o.files; return o; }) }); });
+    if (!lsSet(LS_C, slim)) say(T.noStore);
   }
   function titleOf(text) { var t = text.replace(/\s+/g, " ").trim(); return t.length > 30 ? t.slice(0, 30) + "…" : t; }
   function newConv() {
@@ -263,18 +270,60 @@
     var prev = cur.messages[cur.messages.length - 1];
     if (!prev || prev.role !== "user") return;
     cur.messages.pop(); saveConvs(); renderLog();
-    submit(prev.content);
+    submit(prev.content, prev.files);
   }
   function renderLog() {
+    stopSpeak();
     while (log.firstChild) log.removeChild(log.firstChild);
     if (!cur || !cur.messages.length) { log.appendChild(el("p", "cp-note", T.welcome)); log.appendChild(renderStarters()); return; }
     var lastBotIdx = -1;
     cur.messages.forEach(function (m, i) { if (m.role === "assistant") lastBotIdx = i; });
     cur.messages.forEach(function (m, i) {
-      addMsg(m.role === "user" ? "user" : "bot", m.content, i === lastBotIdx);
+      addMsg(m.role === "user" ? "user" : "bot", m.content, i === lastBotIdx, i);
     });
   }
-  function addMsg(who, text, isLastBot) {
+  /* ---- per-answer actions: read aloud, Word, share, feedback ---- */
+  var speaking = null;
+  function plain(t) {
+    return t.replace(/```[\s\S]*?```/g, " ").replace(/<svg[\s\S]*?<\/svg>/gi, " ").replace(/^#{1,6}\s*/gm, "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/^\s*[-*]\s+/gm, "").trim();
+  }
+  function stopSpeak() { if (window.speechSynthesis) window.speechSynthesis.cancel(); if (speaking) { speaking.textContent = T.speak; speaking = null; } }
+  function speak(text, btn) {
+    var again = speaking === btn; stopSpeak(); if (again) return;
+    var parts = plain(text).match(/[^。！？.!?\n]+[。！？.!?]?\s*/g) || [], q = [], cur2 = "";
+    parts.forEach(function (x) { if ((cur2 + x).length > 180) { if (cur2) q.push(cur2); cur2 = x; } else cur2 += x; }); if (cur2) q.push(cur2);
+    speaking = btn; btn.textContent = T.speakStop;
+    q.forEach(function (c, i) {
+      var u = new SpeechSynthesisUtterance(c); u.lang = langSel.value === "en" ? "en-US" : langSel.value === "hk" ? "zh-HK" : "zh-CN";
+      if (i === q.length - 1) u.onend = function () { if (speaking === btn) { btn.textContent = T.speak; speaking = null; } };
+      window.speechSynthesis.speak(u);
+    });
+  }
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function downloadWord(text) {
+    var body = text.split(/\n/).map(function (l) {
+      var h = l.match(/^(#{1,4})\s*(.*)$/); if (h) return "<h" + h[1].length + ">" + esc(h[2]) + "</h" + h[1].length + ">";
+      return l.trim() ? "<p>" + esc(l).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>") + "</p>" : "";
+    }).join("");
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Co-Preaching</title></head><body style="font-family:serif;line-height:1.7">' + body + "</body></html>";
+    var a = el("a"), url = URL.createObjectURL(new Blob(["\ufeff", html], { type: "application/msword" }));
+    a.href = url; a.download = "co-preaching-" + new Date().toISOString().slice(0, 10) + ".doc";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function botActs(acts, text, idx) {
+    function mk(label, fn) { var b = el("button", "copy-btn", label); b.type = "button"; b.addEventListener("click", function () { fn(b); }); acts.appendChild(b); return b; }
+    if (window.speechSynthesis && window.SpeechSynthesisUtterance) mk(T.speak, function (b) { speak(text, b); });
+    mk(T.word, function () { downloadWord(text); });
+    if (navigator.share) mk(T.share, function () { navigator.share({ title: "Co-Preaching", text: text }).catch(function () {}); });
+    if (typeof idx === "number" && cur && cur.messages[idx]) {
+      var m = cur.messages[idx], bu, bd;
+      function paint() { bu.setAttribute("aria-pressed", m.fb === "up"); bd.setAttribute("aria-pressed", m.fb === "down"); bu.classList.toggle("on", m.fb === "up"); bd.classList.toggle("on", m.fb === "down"); }
+      bu = mk("👍 " + T.up, function () { m.fb = m.fb === "up" ? "" : "up"; saveConvs(); paint(); say(m.fb ? T.upDone : ""); });
+      bd = mk("👎 " + T.down, function () { m.fb = m.fb === "down" ? "" : "down"; saveConvs(); paint(); say(m.fb ? T.downDone : ""); });
+      paint();
+    }
+  }
+  function addMsg(who, text, isLastBot, idx) {
     var wrap = el("div", "cp-msg " + (who === "user" ? "cp-u" : "cp-b"));
     wrap.appendChild(el("b", "cp-who", who === "user" ? T.you : T.bot));
     var body = el("div", "cp-body");
@@ -285,6 +334,7 @@
       var bc = el("button", "copy-btn", T.copy); bc.type = "button";
       bc.addEventListener("click", function () { copyText(text, bc); });
       acts.appendChild(bc);
+      if (who === "bot") botActs(acts, text, idx);
       if (who === "bot" && isLastBot) {
         var br = el("button", "copy-btn", T.regen); br.type = "button";
         br.addEventListener("click", regenerateLast);
@@ -318,7 +368,8 @@
   function setBusy(b) { busy = b; send.disabled = b; stop.hidden = !b; input.disabled = b; if (!b) input.focus(); }
   function getCtx() { var c = lsGet(LS_X); return typeof c === "string" ? c.trim() : ""; }
   function wire(conv) {
-    var m = conv.messages.map(function (x) { return { role: x.role, content: x.content }; }), last = m[m.length - 1];
+    var lastF = -1; conv.messages.forEach(function (x, i) { if (x.files && x.files.length) lastF = i; });
+    var m = conv.messages.map(function (x, i) { var o = { role: x.role, content: x.content }; if (i === lastF) o.files = x.files; return o; }), last = m[m.length - 1];
     if (last && last.role === "user" && !/^\s*\/(使用指南|tutorial)/i.test(last.content)) {
       var ctx = getCtx();
       if (ctx) last.content += "\n\n[Preacher context: " + ctx + "]";
@@ -327,20 +378,23 @@
     return m;
   }
 
-  function submit(text) {
+  function submit(text, again) {
     text = (text || "").trim();
     if (busy) return;
+    var files = again && again.length ? again : attachments.filter(function (a) { return a.data; }).map(function (a) { return { name: a.name, mime: a.mime, data: a.data }; });
     if (attachments.length) {
-      var attText = attachments.map(function (a) { return T.filePrefix + a.name + "\n" + a.text; }).join("\n\n");
+      var attText = attachments.map(function (a) { return T.filePrefix + a.name + (a.data ? "" : "\n" + a.text); }).join("\n\n");
       text = (text ? text + "\n\n" : "") + attText;
     }
+    if (!text && files.length) text = T.fileOnly;
     if (!text) { say(T.empty); return; }
     var k = key.value.trim();
     if (!k) { say(T.keyMissing); key.focus(); return; }
     if (!cur) newConv();
     say(""); saveKey();
     cur.provider = provider.value; cur.tier = tier.value;
-    cur.messages.push({ role: "user", content: text });
+    var um = { role: "user", content: text }; if (files.length) um.files = files;
+    cur.messages.push(um);
     if (!cur.title) cur.title = titleOf(text);
     if (cur.fresh) { delete cur.fresh; convs.unshift(cur); }
     cur.updated = Date.now(); saveConvs(); renderList();
@@ -417,13 +471,57 @@
       chip.appendChild(x); fileChips.appendChild(chip);
     });
   }
+  function b64(buf) {
+    var b = new Uint8Array(buf), parts = [], step = 0x8000;
+    for (var i = 0; i < b.length; i += step) parts.push(String.fromCharCode.apply(null, b.subarray(i, i + step)));
+    return btoa(parts.join(""));
+  }
+  function u16(v, o) { return v.getUint16(o, true); } function u32(v, o) { return v.getUint32(o, true); }
+  function docxText(buf) {
+    var v = new DataView(buf), e = -1, i;
+    for (i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (u32(v, i) === 0x06054b50) { e = i; break; }
+    if (e < 0) return Promise.reject(new Error("zip"));
+    var n = u16(v, e + 10), p = u32(v, e + 16), bytes = new Uint8Array(buf);
+    for (i = 0; i < n; i++) {
+      if (u32(v, p) !== 0x02014b50) break;
+      var method = u16(v, p + 10), csize = u32(v, p + 20), nl = u16(v, p + 28), xl = u16(v, p + 30), cl = u16(v, p + 32), lo = u32(v, p + 42);
+      var name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nl));
+      if (name === "word/document.xml") {
+        var ds = lo + 30 + u16(v, lo + 26) + u16(v, lo + 28), data = bytes.subarray(ds, ds + csize);
+        var raw = method === 0 ? Promise.resolve(data) : method === 8 && window.DecompressionStream ? new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer().then(function (a) { return new Uint8Array(a); }) : Promise.reject(new Error("zip"));
+        return raw.then(function (u) {
+          var x = new TextDecoder().decode(u).replace(/<w:tab\/>/g, "\t").replace(/<w:br\/>/g, "\n").replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, "");
+          return xmlText(x).replace(/\n{3,}/g, "\n\n").trim();
+        });
+      }
+      p += 46 + nl + xl + cl;
+    }
+    return Promise.reject(new Error("zip"));
+  }
   function handleFiles(fileList) {
     var arr = Array.prototype.slice.call(fileList || []);
     arr.forEach(function (f) {
-      if (attachments.length >= MAX_FILES || f.size > MAX_FILE_BYTES || !/\.(txt|md|csv|srt|vtt)$/i.test(f.name)) { say(T.fileBad); return; }
+      var ext = (f.name.match(/\.([A-Za-z0-9]+)$/) || [, ""])[1].toLowerCase();
+      var isText = /^(txt|md|csv|srt|vtt)$/.test(ext), isDocx = ext === "docx";
+      var mime = ext === "pdf" ? "application/pdf" : ext === "png" ? "image/png" : /^jpe?g$/.test(ext) ? "image/jpeg" : ext === "webp" ? "image/webp" : ext === "gif" ? "image/gif" : "";
+      if (attachments.length >= MAX_FILES || !(isText || isDocx || mime) || (isText && f.size > MAX_FILE_BYTES) || (isDocx && f.size > MAX_DOCX_BYTES) || (mime && f.size > MAX_BIN_BYTES)) { say(T.fileBad2); return; }
+      if (mime && !relayFiles) { say(T.fileNoRelay); return; }
       var r = new FileReader();
-      r.onload = function () { attachments.push({ name: f.name, text: String(r.result || "") }); renderFiles(); say(""); };
-      r.readAsText(f, "utf-8");
+      r.onerror = function () { say(T.fileBad2); };
+      if (isText) {
+        r.onload = function () { attachments.push({ name: f.name, text: String(r.result || "") }); renderFiles(); say(""); };
+        r.readAsText(f, "utf-8");
+      } else {
+        r.onload = function () {
+          if (mime) { attachments.push({ name: f.name, mime: mime, data: b64(r.result) }); renderFiles(); say(""); return; }
+          docxText(r.result).then(function (t) {
+            if (!t) throw new Error("empty");
+            if (t.length > MAX_DOC_CHARS) { say(T.fileBig); return; }
+            attachments.push({ name: f.name, text: t }); renderFiles(); say("");
+          }).catch(function () { say(T.docBad); });
+        };
+        r.readAsArrayBuffer(f);
+      }
     });
   }
   function exportConv() {
@@ -469,6 +567,19 @@
     btnAttach.addEventListener("click", function () { fileIn.click(); });
     fileIn.addEventListener("change", function () { handleFiles(fileIn.files); fileIn.value = ""; });
   }
+  var btnMic = $("cp-mic"), SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+  if (btnMic && SR) {
+    btnMic.hidden = false; btnMic.textContent = T.mic;
+    btnMic.addEventListener("click", function () {
+      if (rec) { rec.stop(); return; }
+      var base = input.value ? input.value.replace(/\s*$/, " ") : "";
+      rec = new SR(); rec.lang = langSel.value === "en" ? "en-US" : langSel.value === "hk" ? "zh-HK" : "zh-CN"; rec.interimResults = true; rec.continuous = true;
+      rec.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; input.value = base + t; };
+      rec.onerror = function (e) { if (e.error !== "no-speech" && e.error !== "aborted") say(T.micErr); };
+      rec.onend = function () { rec = null; btnMic.textContent = T.mic; btnMic.setAttribute("aria-pressed", "false"); };
+      try { rec.start(); btnMic.textContent = T.micStop; btnMic.setAttribute("aria-pressed", "true"); } catch (e) { rec = null; say(T.micErr); }
+    });
+  }
   if (ctxText) {
     ctxText.value = getCtx();
     if (ctxSave) ctxSave.addEventListener("click", function () { lsSet(LS_X, ctxText.value.trim()); if (ctxStatus) ctxStatus.textContent = T.ctxSaved; });
@@ -509,6 +620,7 @@
 
   if (API) fetch(API + "/models").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j) return;
+    relayFiles = !!(j._features && j._features.files);
     Object.keys(MODELS).forEach(function (p) {
       if (j[p] && j[p].models) ["best", "cheap"].forEach(function (t) { if (j[p].models[t] && j[p].models[t].label) MODELS[p][t] = j[p].models[t].label; });
     });

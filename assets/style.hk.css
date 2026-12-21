@@ -7859,3 +7859,5 @@ html.dark .cp-ctx summary,html.dark .cp-starter strong{color:#e3bc68}
 html.dark .cp-starter:hover,html.dark .cp-starter:focus-visible{border-color:#e3bc68;background:rgba(255,255,255,.08)}
 html.dark .cp-file-chip{background:rgba(255,255,255,.07);border-color:var(--line);color:#f6e2b3}
 @media (max-width:640px){.cp-starters{grid-template-columns:1fr}}
+.cp-msg-acts .copy-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#cp-mic[aria-pressed="true"]{background:#8a2a1f;color:#fff;border-color:#8a2a1f}
