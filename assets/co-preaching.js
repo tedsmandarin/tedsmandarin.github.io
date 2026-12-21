@@ -68,9 +68,9 @@
     }
   }[lang];
   var X = {
-    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", addFiles: "添加文件或图片", addDir: "添加文件夹", attachLbl: "附件", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
-    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", addFiles: "新增檔案或圖片", addDir: "新增資料夾", attachLbl: "附件", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
-    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", addFiles: "Add files or photos", addDir: "Add folder", attachLbl: "Attach", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
+    zh: { mic: "语音输入", micStop: "停止录音", micErr: "无法使用麦克风。请在浏览器里允许麦克风，或改用键盘输入。", speak: "朗读", speakStop: "停止朗读", share: "分享", word: "下载Word", up: "有帮助", down: "没帮助", upDone: "已标记：有帮助", downDone: "已标记：没帮助", fileBad2: "文件不符合要求：支持.txt/.md/.csv/.srt/.vtt/.docx（文字，单个不超过100KB，docx不超过3MB）和PDF／图片（单个不超过15MB，合计不超过30MB）；最多10个。", fileNoRelay: "PDF和图片需要中转服务更新后才能使用，请稍后再试，或先用.txt／.docx。", fileBig: "这个文件的文字太多，请拆成几份再上传。", fileOnly: "请阅读所附文件。", docBad: "无法读取这个.docx文件。", searching: "正在联网搜索", searchFail: "联网搜索没有成功，这段回答可能不是最新的。", sources: "来源", addFiles: "添加文件或图片", addDir: "添加文件夹", attachLbl: "附件", claLimit: "用Claude时，PDF和图片合计不能超过22MB，单张图片不能超过7MB。请减少文件，或换用Gemini或GPT（合计30MB）。" },
+    hk: { mic: "語音輸入", micStop: "停止錄音", micErr: "無法使用麥克風。請在瀏覽器裡允許麥克風，或改用鍵盤輸入。", speak: "朗讀", speakStop: "停止朗讀", share: "分享", word: "下載Word", up: "有幫助", down: "沒幫助", upDone: "已標記：有幫助", downDone: "已標記：沒幫助", fileBad2: "檔案不符合要求：支援.txt/.md/.csv/.srt/.vtt/.docx（文字，單個不超過100KB，docx不超過3MB）和PDF／圖片（單個不超過15MB，合計不超過30MB）；最多10個。", fileNoRelay: "PDF和圖片需要中轉服務更新後才能使用，請稍後再試，或先用.txt／.docx。", fileBig: "這個檔案的文字太多，請拆成幾份再上傳。", fileOnly: "請閱讀所附檔案。", docBad: "無法讀取這個.docx檔案。", searching: "正在聯網搜尋", searchFail: "聯網搜尋沒有成功，這段回答可能不是最新的。", sources: "來源", addFiles: "新增檔案或圖片", addDir: "新增資料夾", attachLbl: "附件", claLimit: "用Claude時，PDF和圖片合計不能超過22MB，單張圖片不能超過7MB。請減少檔案，或換用Gemini或GPT（合計30MB）。" },
+    en: { mic: "Dictate", micStop: "Stop recording", micErr: "The microphone is not available. Allow it in your browser, or type instead.", speak: "Read aloud", speakStop: "Stop reading", share: "Share", word: "Download Word", up: "Helpful", down: "Not helpful", upDone: "Marked helpful", downDone: "Marked not helpful", fileBad2: "That file cannot be used. Supported: .txt/.md/.csv/.srt/.vtt/.docx (text, up to 100 KB; docx up to 3 MB) and PDF or images (up to 15 MB each, 30 MB in total); up to 10 files.", fileNoRelay: "PDF and images need the relay service to be updated first. Try again later, or use .txt or .docx for now.", fileBig: "This file has too much text. Please split it into smaller parts.", fileOnly: "Please read the attached file(s).", docBad: "This .docx file could not be read.", searching: "Searching the web", searchFail: "The web search did not work, so this answer may not be up to date.", sources: "Sources", addFiles: "Add files or photos", addDir: "Add folder", attachLbl: "Attach", claLimit: "With Claude, PDFs and images may total at most 22 MB, and a single image at most 7 MB. Remove some files, or switch to Gemini or GPT (30 MB in total)." }
   }[lang];
   Object.keys(X).forEach(function (k) { T[k] = X[k]; });
 
@@ -279,7 +279,7 @@
     var lastBotIdx = -1;
     cur.messages.forEach(function (m, i) { if (m.role === "assistant") lastBotIdx = i; });
     cur.messages.forEach(function (m, i) {
-      addMsg(m.role === "user" ? "user" : "bot", m.content, i === lastBotIdx, i);
+      addMsg(m.role === "user" ? "user" : "bot", m.content, i === lastBotIdx, i, m.sources);
     });
   }
   /* ---- per-answer actions: read aloud, Word, share, feedback ---- */
@@ -323,12 +323,25 @@
       paint();
     }
   }
-  function addMsg(who, text, isLastBot, idx) {
+  function srcBlock(list) {
+    var box = el("div", "cp-src"); box.appendChild(el("b", "", T.sources));
+    var ul = el("ul");
+    list.forEach(function (x) {
+      if (!x || typeof x.url !== "string" || !/^https?:\/\//i.test(x.url)) return;
+      var host = ""; try { host = new URL(x.url).hostname; } catch (e) { return; }
+      var li = el("li"), a = el("a", "", (x.title || host)); a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      li.appendChild(a); if (x.title && x.title !== host) li.appendChild(el("span", "", " · " + host)); ul.appendChild(li);
+    });
+    if (!ul.firstChild) return null;
+    box.appendChild(ul); return box;
+  }
+  function addMsg(who, text, isLastBot, idx, srcs) {
     var wrap = el("div", "cp-msg " + (who === "user" ? "cp-u" : "cp-b"));
     wrap.appendChild(el("b", "cp-who", who === "user" ? T.you : T.bot));
     var body = el("div", "cp-body");
     if (who === "user") body.textContent = text; else render(body, text);
     wrap.appendChild(body);
+    if (who === "bot" && srcs && srcs.length) { var sb = srcBlock(srcs); if (sb) wrap.appendChild(sb); }
     if (text && text !== T.thinking) {
       var acts = el("div", "cp-msg-acts");
       var bc = el("button", "copy-btn", T.copy); bc.type = "button";
@@ -403,9 +416,10 @@
     if (log.querySelector(".cp-note")) log.removeChild(log.querySelector(".cp-note"));
     attachments = []; renderFiles();
     addMsg("user", text); input.value = "";
-    var conv = cur, body = addMsg("bot", T.thinking), acc = "", failed = null;
+    var conv = cur, body = addMsg("bot", T.thinking), acc = "", failed = null, srcs = [], seen = {}, searched = false;
+    var statEl = el("div", "cp-stat"); statEl.setAttribute("role", "status"); body.parentNode.insertBefore(statEl, body.nextSibling);
     var shown = 0, raf = 0, t0 = Date.now(), waitTimer = setInterval(function () {
-      if (!acc) body.textContent = T.waitA + Math.round((Date.now() - t0) / 1000) + T.waitB;
+      if (!acc && !searched) body.textContent = T.waitA + Math.round((Date.now() - t0) / 1000) + T.waitB;
     }, 1000);
     function tick() {
       raf = 0;
@@ -430,7 +444,9 @@
         blk.split(/\r?\n/).forEach(function (l) {
           if (l.indexOf("data:") !== 0) return;
           var j; try { j = JSON.parse(l.slice(5).trim()); } catch (e) { return; }
-          if (j.t) { acc += j.t; kick(); }
+          if (j.st) { if (j.st === "search") { searched = true; statEl.textContent = T.searching + (j.q && j.q.length ? "：" + j.q.join("、") : "…"); if (!acc) body.textContent = statEl.textContent; } else statEl.textContent = T.searchFail; }
+          else if (j.src) { j.src.forEach(function (x) { if (x && typeof x.url === "string" && !seen[x.url] && srcs.length < 20) { seen[x.url] = 1; srcs.push({ url: x.url, title: String(x.title || "") }); } }); statEl.textContent = ""; }
+          else if (j.t) { if (statEl.textContent && statEl.textContent !== T.searchFail) statEl.textContent = ""; acc += j.t; kick(); }
           else if (j.error) { throw new Error(j.error === "protected" ? T.prot : T.http + j.error); }
         });
       }
@@ -450,7 +466,8 @@
       failed = (e && e.message && e.name !== "TypeError") ? e.message : T.netErr;
     }).then(function () {
       finish(); if (acc && !failed && !(ctrl && ctrl.signal.aborted)) { render(body, acc); log.scrollTop = log.scrollHeight; }
-      if (acc) { conv.messages.push({ role: "assistant", content: acc }); conv.updated = Date.now(); saveConvs(); renderList(); if (!failed && !(ctrl && ctrl.signal.aborted)) renderLog(); }
+      if (statEl.textContent !== T.searchFail || !acc) statEl.textContent = "";
+      if (acc) { var am = { role: "assistant", content: acc }; if (srcs.length) am.sources = srcs; conv.messages.push(am); conv.updated = Date.now(); saveConvs(); renderList(); if (!failed && !(ctrl && ctrl.signal.aborted)) renderLog(); }
       else {
         conv.messages.pop();
         if (!conv.messages.length) { convs = convs.filter(function (c) { return c !== conv; }); conv.fresh = true; conv.title = ""; }

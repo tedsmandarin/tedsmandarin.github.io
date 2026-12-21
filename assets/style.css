@@ -7868,3 +7868,9 @@ html.dark .cp-file-chip{background:rgba(255,255,255,.07);border-color:var(--line
 .cp-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;background:none;border-radius:8px;font:inherit;font-size:1rem;color:var(--navy);cursor:pointer;text-align:left}
 .cp-menu button:hover,.cp-menu button:focus-visible{background:var(--paper-2)}
 html.dark .cp-menu{background:#1c2438;border-color:var(--line)}
+.cp-stat{margin:6px 0 0;font-size:.875rem;color:var(--muted)}
+.cp-stat:empty{display:none}
+.cp-src{margin:10px 0 0;padding:10px 14px;background:var(--paper-2);border-left:3px solid var(--gold);border-radius:6px;font-size:.875rem}
+.cp-src ul{margin:6px 0 0;padding-left:1.2em}
+.cp-src li{margin:3px 0;overflow-wrap:anywhere}
+.cp-src span{color:var(--muted)}
