@@ -7831,3 +7831,7 @@ html.dark .gv-voices { background: rgba(255,255,255,.04); }
 #after-give .ftable td{white-space:normal;overflow-wrap:break-word;line-height:1.7}
 #after-give .ftable tbody th{white-space:normal;width:14em;min-width:10em}
 @media (max-width:760px){#after-give .ftable td{display:block;text-align:left}#after-give .ftable td::before{display:none}#after-give .ftable tbody th{width:auto;min-width:0}}
+/* Micro-typography polish (Better Web Typography, Matej Latin) */
+body{font-kerning:normal;font-optical-sizing:auto}
+h1,h2,h3,.serif{font-optical-sizing:auto}
+.ftable td{font-variant-numeric:tabular-nums}
