@@ -716,7 +716,7 @@ footer .map-p{margin:-2px 0 14px}footer .maplink{color:var(--gold);font-weight:7
 .lang-sw a[aria-current]{background:var(--surface-navy);color:#fff}
 .lang-sw a:not([aria-current]):hover{background:rgba(19,38,74,.12)}
 @media (max-width:640px){.lang-sw{margin-right:0}.lang-sw a{min-width:40px;padding:0 4px;font-size:0.875rem}.nav .wrap{gap:8px}}
-html[lang="en"]{--serif:"Source Serif 4","Noto Serif SC",Georgia,"Times New Roman",serif;--sans:"Inter","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[lang="en"]{--serif:"GrcLocal","Source Serif 4","Noto Serif SC",Georgia,"Times New Roman",serif;--sans:"GrcLocal","Inter","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[lang="en"] body{line-height:1.7}
 html[lang="en"] .letter{font-size:1.125rem;line-height:1.85}
 html[lang="en"] .zoomable::after{content:"Tap to enlarge"}
@@ -1804,9 +1804,9 @@ html[lang="en"] .papers li,.papers li[lang="en"]{font-family:"LatinPunct",var(--
   --line-2: #cec4b1;
 
   /* Three-Voice Editorial Chinese Typography: Display Songti (--serif) + Literary WenKai (--kai) + Crisp UI Sans (--sans) */
-  --serif: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --serif: "GrcLocal", "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
   --kai: "Source Serif 4", "LXGW WenKai", "Kaiti SC", "STKaiti", "BiauKai", Georgia, serif;
-  --sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --sans: "GrcLocal", "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
 
   /* Architectural Geometry & Subtle Elevation */
   --r: 10px;
@@ -1820,15 +1820,15 @@ html[lang="en"] .papers li,.papers li[lang="en"]{font-family:"LatinPunct",var(--
 }
 
 html[lang^="zh-Hant"] {
-  --serif: "Source Serif 4", "Noto Serif TC", "Songti TC", "PMingLiU", "Noto Serif CJK TC", Georgia, serif;
+  --serif: "GrcLocal", "Source Serif 4", "Noto Serif TC", "Songti TC", "PMingLiU", "Noto Serif CJK TC", Georgia, serif;
   --kai: "Source Serif 4", "LXGW WenKai TC", "Kaiti TC", "STKaiti", "BiauKai", Georgia, serif;
-  --sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "微軟正黑體", system-ui, -apple-system, sans-serif;
+  --sans: "GrcLocal", "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "微軟正黑體", system-ui, -apple-system, sans-serif;
 }
 
 html[lang="en"] {
-  --serif: "Source Serif 4", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --serif: "GrcLocal", "Source Serif 4", "Noto Serif SC", Georgia, "Times New Roman", serif;
   --kai: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "GrcLocal", "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* Modular rem Typography Scale (Replaces legacy zoom:1.1/1.26/1.42) */
@@ -7894,3 +7894,7 @@ html.dark .cp-canvas{background:#1c2438}
 .cp-img-m{font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere}
 .cp-img .cp-msg-acts{margin-top:2px}
 .cp-img a.copy-btn{text-decoration:none;display:inline-flex;align-items:center}
+
+/* Greek and polytonic Greek: use a real Greek-capable system font; the CJK fonts' Greek glyphs are spaced unevenly and lack accents. */
+@font-face{font-family:"GrcLocal";font-style:normal;font-weight:400;src:local("Gentium Plus"),local("GentiumPlus"),local("Cardo"),local("SBL Greek"),local("Palatino Linotype"),local("Times New Roman"),local("TimesNewRomanPSMT"),local("Noto Serif"),local("DejaVu Serif"),local("Liberation Serif"),local("Cambria");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"GrcLocal";font-style:normal;font-weight:700;src:local("Gentium Plus Bold"),local("Cardo Bold"),local("Palatino Linotype Bold"),local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Noto Serif Bold"),local("DejaVu Serif Bold"),local("Liberation Serif Bold"),local("Cambria Bold");unicode-range:U+0370-03FF,U+1F00-1FFF}
