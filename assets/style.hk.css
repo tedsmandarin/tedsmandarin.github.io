@@ -7899,8 +7899,10 @@ html.dark .cp-canvas{background:#1c2438}
 @font-face{font-family:"GrcLocal";font-style:normal;font-weight:400;src:local("Gentium Plus"),local("GentiumPlus"),local("Cardo"),local("SBL Greek"),local("Palatino Linotype"),local("Times New Roman"),local("TimesNewRomanPSMT"),local("Noto Serif"),local("DejaVu Serif"),local("Liberation Serif"),local("Cambria");unicode-range:U+0370-03FF,U+1F00-1FFF}
 @font-face{font-family:"GrcLocal";font-style:normal;font-weight:700;src:local("Gentium Plus Bold"),local("Cardo Bold"),local("Palatino Linotype Bold"),local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Noto Serif Bold"),local("DejaVu Serif Bold"),local("Liberation Serif Bold"),local("Cambria Bold");unicode-range:U+0370-03FF,U+1F00-1FFF}
 
-/* home: seasonal greeting video (portrait) */
-.xmas-video{text-align:center}
-.xmas-video video{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;margin:16px auto 0;background:#0e2240;border-radius:8px}
-.xmas-video p{margin-left:auto;margin-right:auto}
+/* home: seasonal greeting video (portrait), shown above the notices */
+.block.xmas-video{padding-top:8px;padding-bottom:56px}
+.xmas-video .xv-row{display:flex;align-items:center;gap:40px}
+.xmas-video video{flex:0 0 auto;width:220px;height:auto;aspect-ratio:9/16;background:#0e2240;border-radius:8px}
+.xmas-video .xv-text{min-width:0}
 .xmas-video .xv-dl{margin-top:10px;font-size:.9375rem}
+@media (max-width:640px){.xmas-video .xv-row{flex-direction:column-reverse;gap:16px}.xmas-video video{width:min(100%,280px)}.xmas-video .xv-text{width:100%}}
