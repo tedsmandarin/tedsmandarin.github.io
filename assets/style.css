@@ -7906,3 +7906,26 @@ html.dark .cp-canvas{background:#1c2438}
 .xmas-video .xv-text{min-width:0}
 .xmas-video .xv-dl{margin-top:10px;font-size:.9375rem}
 @media (max-width:640px){.xmas-video .xv-row{flex-direction:column-reverse;gap:16px}.xmas-video video{width:min(100%,280px)}.xmas-video .xv-text{width:100%}}
+
+/* newsletter: ways-to-give as numbered step cards */
+.give-flow{max-width:48em;margin:24px auto 0}
+.give-flow .sub{margin:40px 0 16px}
+.give-flow>p{margin:0 0 16px}
+.give-receipt{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:16px 20px}
+.give-receipt p{margin:0}
+.give-step{margin:0 0 16px;align-items:start}
+.give-step>div{min-width:0}
+.give-step h4{margin:8px 0 12px;font-size:1.25rem}
+.give-step p{margin:0 0 12px}
+.give-step ul{margin:0 0 12px;padding-left:1.2em}
+.give-step .gopt{margin-top:20px}
+.give-step h4+.gopt{margin-top:0}
+.give-step .gnote{font-size:.9375rem;color:var(--muted)}
+.give-step .gv{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 12px;font-weight:700;color:var(--navy);overflow-wrap:anywhere}
+.give-step .gv span{display:block;font-weight:400;font-size:.875rem;color:var(--muted);margin-bottom:2px}
+.give-step figure.photo{margin:12px 0 20px!important}
+.give-step figure.photo img{border:1px solid var(--line);border-radius:8px}
+.give-qr{display:flex;gap:20px;align-items:center;margin:0 0 12px}
+.give-qr img{flex:0 0 auto;width:150px;height:auto}
+#ministry .sub+.note,#community .sub+.note,#programs .sub+.note,#partners .sub+.note{border-top:0;padding-top:0}
+@media (max-width:640px){.give-step{grid-template-columns:1fr;gap:4px;padding:20px 16px}.give-step>b{width:36px;height:36px;font-size:1rem}.give-qr{flex-direction:column;align-items:flex-start}}
