@@ -341,14 +341,14 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 ---
 
 ## 2. 全课程一览对比表｜Programs Quick Comparison Matrix
-课程总览与交互式学费试算器：https://tedsmandarin.ca/programs/ （繁體：https://tedsmandarin.ca/hk/programs/ ｜ EN：https://tedsmandarin.ca/en/programs/）
+课程总览与交互式学费试算器：https://tedsmandarin.ca/programs/ （繁體：https://tedsmandarin.ca/hk/programs/ ｜ EN：https://tedsmandarin.ca/en/programs/ ）
 
 {comp_table}
 
 ---
 
 ## 3. 学位课程详情、学杂费与申请截止日期｜Degree Programs, Tuition & Deadlines
-完整学位课程表：https://tedsmandarin.ca/programs/degree/ （繁體：https://tedsmandarin.ca/hk/programs/degree/ ｜ EN：https://tedsmandarin.ca/en/programs/degree/）
+完整学位课程表：https://tedsmandarin.ca/programs/degree/ （繁體：https://tedsmandarin.ca/hk/programs/degree/ ｜ EN：https://tedsmandarin.ca/en/programs/degree/ ）
 
 {degree_md}
 
@@ -357,20 +357,20 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 - **非学位课程（单科修读与旁听）**：https://tedsmandarin.ca/programs/non-degree/
 - **粤语圣经证书课程（与香港播道神学院合办）**：https://tedsmandarin.ca/programs/cantonese/ （查询：cantonese.teds@twu.ca）
 - **在线申请入口**：https://www.twu.ca/apply-twu
-- **奖助学金总览（项目、条件与申请流程）**：https://tedsmandarin.ca/programs/scholarships/ （繁體：https://tedsmandarin.ca/hk/programs/scholarships/ ｜ EN：https://tedsmandarin.ca/en/programs/scholarships/）
+- **奖助学金总览（项目、条件与申请流程）**：https://tedsmandarin.ca/programs/scholarships/ （繁體：https://tedsmandarin.ca/hk/programs/scholarships/ ｜ EN：https://tedsmandarin.ca/en/programs/scholarships/ ）
 - **奉献支持**：https://tedsmandarin.ca/give/ ｜完整57项常见问题：https://tedsmandarin.ca/about/
 
 ---
 
 ## 4. 师资团队｜Faculty
-完整师资名录：https://tedsmandarin.ca/faculty/ （繁體：https://tedsmandarin.ca/hk/faculty/ ｜ EN：https://tedsmandarin.ca/en/faculty/）
+完整师资名录：https://tedsmandarin.ca/faculty/ （繁體：https://tedsmandarin.ca/hk/faculty/ ｜ EN：https://tedsmandarin.ca/en/faculty/ ）
 
 {faculty_md}
 
 ---
 
 ## 5. 学术出版概览｜Selected Academic Publications
-完整出版清单：https://tedsmandarin.ca/publications/ （繁體：https://tedsmandarin.ca/hk/publications/ ｜ EN：https://tedsmandarin.ca/en/publications/）
+完整出版清单：https://tedsmandarin.ca/publications/ （繁體：https://tedsmandarin.ca/hk/publications/ ｜ EN：https://tedsmandarin.ca/en/publications/ ）
 
 {pubs_md}
 
@@ -389,7 +389,7 @@ Auto-Compiled From Live Site HTML & Structured Data (Zero-Drift Single Source of
 ---
 
 ## 7. 高频常见问题快答｜Key Frequently Asked Questions (From 57-Item Official FAQ)
-完整57项问答：https://tedsmandarin.ca/about/ （繁體：https://tedsmandarin.ca/hk/about/ ｜ EN：https://tedsmandarin.ca/en/about/）
+完整57项问答：https://tedsmandarin.ca/about/ （繁體：https://tedsmandarin.ca/hk/about/ ｜ EN：https://tedsmandarin.ca/en/about/ ）
 
 {faq_md}
 

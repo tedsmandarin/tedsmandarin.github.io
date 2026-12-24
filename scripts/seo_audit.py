@@ -492,6 +492,13 @@ for _fp in list(pages) + sorted(glob.glob('assets/*.js')) + ['llms.txt', 'llms-f
         if _fp.endswith('.html') and not _fp.startswith('en/') and '......' in _raw:
             fail(f"[Typography Gate 15 W3C CLREQ] {_fp}: contains ASCII '......'; use standard Chinese two-em ellipsis '……'")
 
+# Every absolute tedsmandarin.ca URL inside a page (canonical, hreflang, JSON-LD) must resolve to a file (no 404s)
+for _p in pages:
+    for _u in set(re.findall(r'https://tedsmandarin\.ca/([^\s"\'<>)\\?#]*)', open(_p, encoding='utf-8').read())):
+        _t = _u + 'index.html' if (_u == '' or _u.endswith('/')) else _u
+        if not os.path.isfile(_t) and not os.path.isfile(_t + '/index.html'):
+            fail(f"[Gate 11 Broken Absolute URL] {_p}: https://tedsmandarin.ca/{_u} does not exist")
+
 if errors:
     print(f"SEO/GEO/AEO/PR AUDIT FAILED ({len(errors)} issue(s)):")
     for e in errors:
