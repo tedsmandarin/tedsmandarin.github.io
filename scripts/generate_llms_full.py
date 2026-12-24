@@ -192,7 +192,7 @@ def find_latest_newsletter() -> tuple[str, str, str, list[dict]]:
     """Find newest YYYY-MM/index.html issue and extract its Article & Event JSON-LD."""
     issues = sorted(
         d for d in glob.glob("20[0-9][0-9]-[0-1][0-9]/index.html")
-        if not d.startswith("2026-12/")
+        if d
     )
     if not issues:
         return "", "", "", []

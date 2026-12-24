@@ -27,7 +27,7 @@ def display_width(s: str) -> int:
     return sum(2 if ord(c) > 127 else 1 for c in s)
 
 
-SKIP_PREFIXES = ('google', 'tw/', '2026-12/', 'hk/2026-12/', 'en/2026-12/', 'apply/', 'info/', 'forum/', 'fit/')
+SKIP_PREFIXES = ('google', 'tw/', 'apply/', 'info/', 'forum/', 'fit/')
 pages = [
     f for f in sorted(glob.glob('**/*.html', recursive=True))
     if not f.startswith(SKIP_PREFIXES) and '404' not in f
@@ -136,8 +136,8 @@ for f in pages:
     if 'application/atom+xml' not in txt and 'application/rss+xml' not in txt:
         fail(f"[SEO Gate 8 Feed] {f}: missing RSS/Atom <link rel=alternate> auto-discovery")
 
-# SEO Gate 9: Redirect stubs (tw/, 2026-12/) must have noindex + canonical + meta refresh
-stubs = glob.glob('tw/**/*.html', recursive=True) + glob.glob('2026-12/**/*.html', recursive=True)
+# SEO Gate 9: Redirect stubs (tw/) must have noindex + canonical + meta refresh
+stubs = glob.glob('tw/**/*.html', recursive=True)
 for st in sorted(set(stubs)):
     txt = open(st, encoding='utf-8').read()
     if 'noindex' not in txt.lower() or 'rel="canonical"' not in txt.lower():
@@ -332,7 +332,7 @@ for pref in ('hk/', 'en/'):
                 if not clean:
                     continue
                 target = clean.lstrip('/') if clean.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(f), clean))
-                if target.startswith(('assets/', 'downloads/', '2026-11/img')):
+                if target.startswith(('assets/', 'downloads/', '2026-11/img', '2026-12/img')):
                     continue
                 if not target.startswith(pref.rstrip('/')):
                     fail(f"[PR Gate 14 Cross-Lang Leak] {f} ({sec}): {href} escapes {pref}")
