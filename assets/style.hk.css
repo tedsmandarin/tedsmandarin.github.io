@@ -7929,3 +7929,21 @@ html.dark .cp-canvas{background:#1c2438}
 .give-qr img{flex:0 0 auto;width:150px;height:auto}
 #ministry .sub+.note,#community .sub+.note,#programs .sub+.note,#partners .sub+.note{border-top:0;padding-top:0}
 @media (max-width:640px){.give-step{grid-template-columns:1fr;gap:4px;padding:20px 16px}.give-step>b{width:36px;height:36px;font-size:1rem}.give-qr{flex-direction:column;align-items:flex-start}}
+
+/* newsletter: one card per news item */
+.prose.nl .nl-group{margin:48px 0 20px;padding-bottom:12px;border-bottom:2px solid var(--navy)}
+.prose.nl>.nl-group:first-child{margin-top:0}
+.prose.nl .nl-group h3{margin:0;font:700 1.5rem/1.4 var(--serif);color:var(--navy)}
+.prose.nl .nl-group p{margin:2px 0 0;font:700 .875rem/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dd)}
+.prose.nl .nl-item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;box-shadow:var(--shadow);padding:20px 24px;margin:0 0 20px}
+.prose.nl .nl-item>:first-child{margin-top:0}
+.prose.nl .nl-item>:last-child{margin-bottom:0}
+.prose.nl .nl-item h4,.prose.nl .nl-item .nl-title{margin:0 0 10px;font:700 1.1875rem/1.6 var(--serif);color:var(--navy)}
+.prose.nl .nl-item .nl-title strong{font-weight:700}
+.prose.nl .nl-item p{margin:0 0 .8em}
+.prose.nl .nl-item ul{margin:0;padding-left:1.2em}
+.prose.nl .nl-item li+li{margin-top:12px}
+.prose.nl .nl-item figure.photo{margin:16px auto 0!important}
+.prose.nl .nl-item blockquote{margin:12px 0 0}
+.prose.nl h4.nl-label{margin:32px 0 12px;font:700 1rem/1.5 var(--sans);letter-spacing:.06em;color:var(--gold-dd)}
+@media (max-width:640px){.prose.nl .nl-item{padding:16px 16px}}
