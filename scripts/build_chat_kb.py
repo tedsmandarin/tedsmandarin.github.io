@@ -14,7 +14,7 @@ HEAD = {"h1", "h2", "h3", "h4"}
 MAXC = 900
 BASE_PAGES = ["", "about/", "downloads/", "intro/", "mission/", "history/", "notices/", "archive/", "install/", "give/"]
 EXTRA_PAGES = ["programs/", "programs/degree/", "programs/non-degree/", "programs/cantonese/", "programs/tuition/", "programs/scholarships/",
-               "programs/apply/", "programs/register/", "student/", "student/start/", "student/fees/", "student/services/", "events/", "staff/"]
+               "programs/apply/", "programs/register/", "programs/courses/", "student/", "student/start/", "student/fees/", "student/services/", "events/", "staff/"]
 
 
 class Page(HTMLParser):
