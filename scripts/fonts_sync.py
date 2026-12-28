@@ -8,7 +8,8 @@ falls back to a different system font (mixed weights / glyph shapes). Run after 
     scripts/fonts_sync.py           # rebuild the subsets and bump the cache-busting token
 
 Needs fontTools + brotli (project venv: /Users/Zhixi/teds-mandarin-site/tools/fv) and the source
-fonts in /Users/Zhixi/teds-mandarin-site/tools/fontsrc.
+fonts in /Users/Zhixi/teds-mandarin-site/tools/fontsrc. The Kai face (LXGW WenKai, used for lead
+paragraphs and quotes on zh/hk) comes from the v1.530 release TTFs in fontsrc/wenkai-{sc,tc}/.
 """
 import glob, os, re, sys, time
 
@@ -28,6 +29,7 @@ SRC = "/Users/Zhixi/teds-mandarin-site/tools/fontsrc"
 FD = os.path.join(ROOT, "assets", "fonts")
 PUNCT = set("“”‘’、。，；：！？（）《》〈〉【】—…·•–◆↗↑☰▸→←×°℃％＋－／")
 ASCII = {chr(c) for c in range(32, 127)}
+WENKAI = {"SC": "wenkai-sc/LXGWWenKai-Regular.ttf", "TC": "wenkai-tc/LXGWWenKaiTC-Regular.ttf"}
 HEAD = re.compile(r'<(h[1-6]|b|strong|th|figcaption|summary|em|legend|dt|button)\b[^>]*>(.*?)</\1>|'
                   r'<div class="fa-course">(.*?)</div>|<span class="(?:tag|kind[^"]*|pin|ended)">(.*?)</span>|'
                   r'<a class="(?:btn[^"]*|next-card|notice-link|nc-go|maplink)"[^>]*>(.*?)</a>', re.S)
@@ -67,6 +69,7 @@ def wanted():
                 fn = f"{kind}-{reg.lower()}-{w}.woff2"
                 # bold serif is only used for headings/labels: keep that subset small
                 out[fn] = (kind, reg, w, (heads if (kind == "serif" and w == 700) else body))
+        out[f"wenkai-{reg.lower()}-400.woff2"] = ("wenkai", reg, 400, body)
     return out
 
 
@@ -77,10 +80,14 @@ def cjk(c):
 _SRC = {}
 
 
+def src_path(kind, reg):
+    return os.path.join(SRC, WENKAI[reg] if kind == "wenkai" else f"Noto{kind.capitalize()}{reg}.ttf")
+
+
 def src_cmap(kind, reg):
     k = (kind, reg)
     if k not in _SRC:
-        _SRC[k] = TTFont(os.path.join(SRC, f"Noto{kind.capitalize()}{reg}.ttf")).getBestCmap()
+        _SRC[k] = TTFont(src_path(kind, reg)).getBestCmap()
     return _SRC[k]
 
 
@@ -92,14 +99,15 @@ def missing(fn, chars):
 
 
 def build(fn, kind, reg, w, chars):
-    f = TTFont(os.path.join(SRC, f"Noto{kind.capitalize()}{reg}.ttf"))
+    f = TTFont(src_path(kind, reg))
     o = subset.Options()
     o.layout_features = ["kern", "liga", "locl", "ccmp", "mark", "mkmk", "calt"]
     o.name_IDs = [1, 2]; o.notdef_outline = True; o.flavor = "woff2"; o.desubroutinize = True
     s = subset.Subsetter(o)
     keep = set(chars) | {chr(c) for c in TTFont(os.path.join(FD, fn)).getBestCmap()}  # never drop what shipped
     s.populate(unicodes=sorted(ord(c) for c in keep if ord(c) >= 32)); s.subset(f)
-    f = instancer.instantiateVariableFont(f, {"wght": w}, inplace=False)
+    if "fvar" in f:  # the Noto sources are variable; WenKai is a static face
+        f = instancer.instantiateVariableFont(f, {"wght": w}, inplace=False)
     f.flavor = "woff2"; f.save(os.path.join(FD, fn))
 
 
@@ -129,7 +137,7 @@ def main():
         if "/.git/" in f:
             continue
         s = open(f, encoding="utf-8").read()
-        s2 = re.sub(r"((?:sans|serif)-(?:tc|sc)-(?:400|700)\.woff2)(?:\?v=[0-9a-z]+)?(?=[\"')])", r"\g<1>?v=" + tok, s)
+        s2 = re.sub(r"((?:sans|serif|wenkai)-(?:tc|sc)-(?:400|700)\.woff2)(?:\?v=[0-9a-z]+)?(?=[\"')])", r"\g<1>?v=" + tok, s)
         if s2 != s:
             open(f, "w", encoding="utf-8").write(s2)
     print("cache token", tok, "- now run update_sri.py and the audits")
